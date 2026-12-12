@@ -149,7 +149,6 @@
       font-weight: 700;
     }
 
-    /* CONTAINER UTAMA YANG LEGA */
     .content-container {
       max-width: 980px;
       width: 100%;
@@ -215,6 +214,8 @@
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
+      text-decoration: none;
+      color: inherit;
       transition: all 0.2s ease;
     }
 
@@ -222,6 +223,24 @@
       border-color: var(--primary);
       transform: translateY(-3px);
       box-shadow: 0 8px 20px rgba(29, 99, 184, 0.08);
+    }
+
+    .menu-card.disabled-card {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .menu-card.disabled-card:hover {
+      border-color: var(--border);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
     }
 
     .card-icon {
@@ -233,7 +252,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 16px;
+    }
+
+    .badge-soon {
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
     }
 
     .menu-card h3 {
@@ -258,7 +285,7 @@
       gap: 6px;
     }
 
-    /* HALAMAN DETAIL (TERSEMBUNYI SAAT DI DASHBOARD) */
+    /* HALAMAN DETAIL SIMULASI CAT */
     .detail-view {
       display: none;
       animation: fadeIn 0.2s ease;
@@ -317,7 +344,6 @@
       color: var(--text-muted);
     }
 
-    /* LIST PAKET DI DALAM MENU DETAIL */
     .item-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -409,26 +435,26 @@
     <button class="nav-item active" id="nav-dashboard" onclick="openPage('dashboard')">
       <i data-lucide="layout-grid" size="18"></i> Dashboard
     </button>
-    <button class="nav-item" id="nav-ebook" onclick="openPage('ebook')">
-      <i data-lucide="book-open" size="18"></i> E-Book TWK CPNS
-    </button>
-    <button class="nav-item" id="nav-pancasila" onclick="openPage('pancasila')">
+    <div class="nav-item" style="opacity: 0.6; cursor: default;">
+      <i data-lucide="book-open" size="18"></i> E-Book (Coming Soon)
+    </div>
+    <a href="https://online.fliphtml5.com/spbyc/Butir-Pancasila/" target="_blank" class="nav-item">
       <i data-lucide="shield-check" size="18"></i> Butir-Butir Pancasila
-    </button>
-    <button class="nav-item" id="nav-uud" onclick="openPage('uud')">
+    </a>
+    <a href="https://online.fliphtml5.com/xfxci/kmwh/#p=1" target="_blank" class="nav-item">
       <i data-lucide="scale" size="18"></i> UUD NRI Tahun 1945
-    </button>
+    </a>
     <button class="nav-item" id="nav-simulasi" onclick="openPage('simulasi')">
       <i data-lucide="file-check-2" size="18"></i> Simulasi CAT TWK
     </button>
 
     <div class="menu-label" style="margin-top: 16px;">Lainnya</div>
-    <button class="nav-item" id="nav-dukungan" onclick="openPage('dukungan')">
+    <a href="https://sociabuzz.com/wibyfernanda/tribe" target="_blank" class="nav-item">
       <i data-lucide="heart-handshake" size="18"></i> Beri Dukungan
-    </button>
-    <button class="nav-item" id="nav-kontak" onclick="openPage('kontak')">
+    </a>
+    <a href="https://wa.me/6289601259820" target="_blank" class="nav-item">
       <i data-lucide="message-circle" size="18"></i> Kontak Person
-    </button>
+    </a>
   </aside>
 
   <!-- KONTEN UTAMA -->
@@ -452,13 +478,13 @@
     <main class="content-container">
 
       <!-- ==========================================
-           TAMPILAN 1: DASHBOARD UTAMA (BERSIH & RAPI)
+           TAMPILAN 1: DASHBOARD UTAMA
            ========================================== -->
       <section id="page-dashboard" class="detail-view active">
         <div class="hero-banner">
           <div class="hero-text">
             <h2>Selamat Datang di Ruang Belajar TWK</h2>
-            <p>Pilih menu belajar di bawah ini untuk mengakses E-Book, Butir Pancasila, UUD 1945, dan 12 Paket Simulasi CAT CPNS.</p>
+            <p>Pilih menu belajar di bawah ini untuk mengakses Butir Pancasila, UUD 1945, dan 12 Paket Simulasi CAT CPNS.</p>
           </div>
           <div class="hero-icon-circle">
             <i data-lucide="award" size="42" color="white"></i>
@@ -468,177 +494,83 @@
         <div class="section-heading">Pilih Menu Belajar</div>
 
         <div class="menu-grid">
-          <!-- Menu 1 -->
-          <div class="menu-card" onclick="openPage('ebook')">
+          <!-- Menu 1: E-Book (Coming Soon) -->
+          <div class="menu-card disabled-card">
             <div>
-              <div class="card-icon"><i data-lucide="book-open" size="24"></i></div>
+              <div class="card-top-row">
+                <div class="card-icon"><i data-lucide="book-open" size="24"></i></div>
+                <span class="badge-soon">Coming Soon</span>
+              </div>
               <h3>E-Book TWK CPNS</h3>
-              <p>Modul ringkasan materi padat dan bedah kisi-kisi TWK terbaru.</p>
+              <p>Modul ringkasan materi padat dan bedah kisi-kisi TWK terbaru sedang disiapkan.</p>
             </div>
-            <div class="card-action">Buka Menu <i data-lucide="arrow-right" size="16"></i></div>
+            <div class="card-action" style="color: var(--text-muted);">Segera Hadir</div>
           </div>
 
-          <!-- Menu 2 -->
-          <div class="menu-card" onclick="openPage('pancasila')">
+          <!-- Menu 2: Butir Pancasila -->
+          <a href="https://online.fliphtml5.com/spbyc/Butir-Pancasila/" target="_blank" class="menu-card">
             <div>
-              <div class="card-icon"><i data-lucide="shield-check" size="24"></i></div>
+              <div class="card-top-row">
+                <div class="card-icon"><i data-lucide="shield-check" size="24"></i></div>
+              </div>
               <h3>Butir-Butir Pancasila</h3>
-              <p>45 butir pengamalan sila ke-1 hingga ke-5 beserta studi kasus.</p>
+              <p>45 butir pengamalan sila ke-1 hingga ke-5 dalam format Flipbook interaktif.</p>
             </div>
-            <div class="card-action">Buka Menu <i data-lucide="arrow-right" size="16"></i></div>
-          </div>
+            <div class="card-action">Buka Flipbook <i data-lucide="external-link" size="15"></i></div>
+          </a>
 
-          <!-- Menu 3 -->
-          <div class="menu-card" onclick="openPage('uud')">
+          <!-- Menu 3: UUD 1945 -->
+          <a href="https://online.fliphtml5.com/xfxci/kmwh/#p=1" target="_blank" class="menu-card">
             <div>
-              <div class="card-icon"><i data-lucide="scale" size="24"></i></div>
+              <div class="card-top-row">
+                <div class="card-icon"><i data-lucide="scale" size="24"></i></div>
+              </div>
               <h3>UUD NRI Tahun 1945</h3>
-              <p>Naskah lengkap UUD 1945 setelah amandemen & pasal penting.</p>
+              <p>Naskah lengkap UUD 1945 setelah amandemen I–IV dalam format Flipbook.</p>
             </div>
-            <div class="card-action">Buka Menu <i data-lucide="arrow-right" size="16"></i></div>
-          </div>
+            <div class="card-action">Buka Flipbook <i data-lucide="external-link" size="15"></i></div>
+          </a>
 
-          <!-- Menu 4 -->
+          <!-- Menu 4: Simulasi CAT TWK -->
           <div class="menu-card" onclick="openPage('simulasi')">
             <div>
-              <div class="card-icon"><i data-lucide="file-check-2" size="24"></i></div>
+              <div class="card-top-row">
+                <div class="card-icon"><i data-lucide="file-check-2" size="24"></i></div>
+              </div>
               <h3>Simulasi CAT TWK</h3>
-              <p>12 paket latihan tryout sistem CAT berbasis penalaran HOTS.</p>
+              <p>12 paket latihan tryout sistem CAT berbasis penalaran HOTS siap dikerjakan.</p>
             </div>
             <div class="card-action">Lihat 12 Paket <i data-lucide="arrow-right" size="16"></i></div>
           </div>
 
-          <!-- Menu 5 -->
-          <div class="menu-card" onclick="openPage('dukungan')">
+          <!-- Menu 5: Beri Dukungan -->
+          <a href="https://sociabuzz.com/wibyfernanda/tribe" target="_blank" class="menu-card">
             <div>
-              <div class="card-icon"><i data-lucide="heart-handshake" size="24"></i></div>
+              <div class="card-top-row">
+                <div class="card-icon"><i data-lucide="heart-handshake" size="24"></i></div>
+              </div>
               <h3>Beri Dukungan</h3>
-              <p>Dukung pengembangan konten gratis Seputar PPKn via SociaBuzz.</p>
+              <p>Dukung pengembangan konten gratis Seputar PPKn via SociaBuzz Tribe.</p>
             </div>
-            <div class="card-action">Buka Dukungan <i data-lucide="arrow-right" size="16"></i></div>
-          </div>
+            <div class="card-action">Dukung via SociaBuzz <i data-lucide="external-link" size="15"></i></div>
+          </a>
 
-          <!-- Menu 6 -->
-          <div class="menu-card" onclick="openPage('kontak')">
+          <!-- Menu 6: Kontak Person -->
+          <a href="https://wa.me/6289601259820" target="_blank" class="menu-card">
             <div>
-              <div class="card-icon"><i data-lucide="message-circle" size="24"></i></div>
+              <div class="card-top-row">
+                <div class="card-icon"><i data-lucide="message-circle" size="24"></i></div>
+              </div>
               <h3>Kontak Person</h3>
-              <p>Hubungi admin untuk pertanyaan materi, saran, atau kerja sama.</p>
+              <p>Hubungi admin via WhatsApp (0896-0125-9820) untuk tanya materi atau saran.</p>
             </div>
-            <div class="card-action">Hubungi Admin <i data-lucide="arrow-right" size="16"></i></div>
-          </div>
+            <div class="card-action">Chat WhatsApp <i data-lucide="external-link" size="15"></i></div>
+          </a>
         </div>
       </section>
 
       <!-- ==========================================
-           TAMPILAN 2: DETAIL E-BOOK TWK CPNS
-           ========================================== -->
-      <section id="page-ebook" class="detail-view">
-        <button class="btn-back" onclick="openPage('dashboard')">
-          <i data-lucide="arrow-left" size="16"></i> Kembali ke Dashboard
-        </button>
-        <div class="detail-box">
-          <div class="detail-header">
-            <h2>E-Book TWK CPNS</h2>
-            <p>Silakan pilih dan unduh modul E-Book persiapan Tes Wawasan Kebangsaan di bawah ini.</p>
-          </div>
-          <div class="item-grid">
-            <div class="sub-card">
-              <div>
-                <h4>Modul 1: Nasionalisme & Integritas</h4>
-                <span>Format PDF • Ringkasan Materi & Soal</span>
-              </div>
-              <a href="LINK_EBOOK_1" target="_blank" class="btn-blue">Buka PDF</a>
-            </div>
-            <div class="sub-card">
-              <div>
-                <h4>Modul 2: Bela Negara & Pilar Negara</h4>
-                <span>Format PDF • Ringkasan Materi & Soal</span>
-              </div>
-              <a href="LINK_EBOOK_2" target="_blank" class="btn-blue">Buka PDF</a>
-            </div>
-            <div class="sub-card">
-              <div>
-                <h4>Modul 3: Bahasa Negara & Penalaran</h4>
-                <span>Format PDF • PUEBI & Kalimat Efektif</span>
-              </div>
-              <a href="LINK_EBOOK_3" target="_blank" class="btn-blue">Buka PDF</a>
-            </div>
-            <div class="sub-card">
-              <div>
-                <h4>Paket Lengkap E-Book TWK</h4>
-                <span>Semua Materi dalam 1 File PDF</span>
-              </div>
-              <a href="LINK_EBOOK_LENGKAP" target="_blank" class="btn-blue">Download</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================
-           TAMPILAN 3: DETAIL BUTIR-BUTIR PANCASILA
-           ========================================== -->
-      <section id="page-pancasila" class="detail-view">
-        <button class="btn-back" onclick="openPage('dashboard')">
-          <i data-lucide="arrow-left" size="16"></i> Kembali ke Dashboard
-        </button>
-        <div class="detail-box">
-          <div class="detail-header">
-            <h2>Butir-Butir Pengamalan Pancasila</h2>
-            <p>Berdasarkan TAP MPR No. I/MPR/2003 (45 Butir) lengkap dengan kata kunci soal CPNS.</p>
-          </div>
-          <div class="item-grid">
-            <div class="sub-card">
-              <div>
-                <h4>Daftar Lengkap 45 Butir Pancasila</h4>
-                <span>Sila ke-1 sampai Sila ke-5 (PDF/Dokumen)</span>
-              </div>
-              <a href="LINK_45_BUTIR" target="_blank" class="btn-blue">Baca Materi</a>
-            </div>
-            <div class="sub-card">
-              <div>
-                <h4>Trik Membedakan Butir Sila ke-2 & ke-5</h4>
-                <span>Rangkuman Kata Kunci Anti Tertukar</span>
-              </div>
-              <a href="LINK_TRIK_BUTIR" target="_blank" class="btn-blue">Baca Trik</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================
-           TAMPILAN 4: DETAIL UUD NRI TAHUN 1945
-           ========================================== -->
-      <section id="page-uud" class="detail-view">
-        <button class="btn-back" onclick="openPage('dashboard')">
-          <i data-lucide="arrow-left" size="16"></i> Kembali ke Dashboard
-        </button>
-        <div class="detail-box">
-          <div class="detail-header">
-            <h2>UUD NRI Tahun 1945</h2>
-            <p>Naskah resmi Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.</p>
-          </div>
-          <div class="item-grid">
-            <div class="sub-card">
-              <div>
-                <h4>Naskah UUD 1945 (Amandemen I–IV)</h4>
-                <span>Pembukaan, Batang Tubuh & Aturan Tambahan</span>
-              </div>
-              <a href="LINK_NASKAH_UUD" target="_blank" class="btn-blue">Buka Naskah</a>
-            </div>
-            <div class="sub-card">
-              <div>
-                <h4>Daftar Pasal Langganan Ujian CPNS</h4>
-                <span>Ringkasan Pasal HAM, Lembaga Negara & Keuangan</span>
-              </div>
-              <a href="LINK_PASAL_PENTING" target="_blank" class="btn-blue">Lihat Ringkasan</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================
-           TAMPILAN 5: DETAIL SIMULASI CAT TWK (12 PAKET)
+           TAMPILAN 2: DETAIL SIMULASI CAT TWK (12 PAKET)
            ========================================== -->
       <section id="page-simulasi" class="detail-view">
         <button class="btn-back" onclick="openPage('dashboard')">
@@ -647,58 +579,9 @@
         <div class="detail-box">
           <div class="detail-header">
             <h2>Simulasi CAT TWK (12 Paket Tryout)</h2>
-            <p>Pilih salah satu paket simulasi di bawah ini untuk mulai mengerjakan soal.</p>
+            <p>Pilih salah satu paket simulasi di bawah ini untuk langsung memulai ujian CAT.</p>
           </div>
           <div class="item-grid" id="simulasi-list"></div>
-        </div>
-      </section>
-
-      <!-- ==========================================
-           TAMPILAN 6: BERI DUKUNGAN (SOCIABUZZ)
-           ========================================== -->
-      <section id="page-dukungan" class="detail-view">
-        <button class="btn-back" onclick="openPage('dashboard')">
-          <i data-lucide="arrow-left" size="16"></i> Kembali ke Dashboard
-        </button>
-        <div class="detail-box">
-          <div class="detail-header">
-            <h2>Beri Dukungan (SociaBuzz)</h2>
-            <p>Terima kasih sudah belajar bersama Seputar PPKn. Dukunganmu sangat berarti agar kami terus menyediakan latihan soal gratis.</p>
-          </div>
-          <a href="https://sociabuzz.com/" target="_blank" class="btn-blue" style="display:inline-block;">
-            Lanjut ke Halaman SociaBuzz →
-          </a>
-        </div>
-      </section>
-
-      <!-- ==========================================
-           TAMPILAN 7: KONTAK PERSON
-           ========================================== -->
-      <section id="page-kontak" class="detail-view">
-        <button class="btn-back" onclick="openPage('dashboard')">
-          <i data-lucide="arrow-left" size="16"></i> Kembali ke Dashboard
-        </button>
-        <div class="detail-box">
-          <div class="detail-header">
-            <h2>Kontak Person</h2>
-            <p>Ada kendala akses link, pertanyaan seputar materi TWK, atau ingin kerja sama? Hubungi admin melalui kanal berikut:</p>
-          </div>
-          <div class="item-grid">
-            <div class="sub-card">
-              <div>
-                <h4>WhatsApp Admin</h4>
-                <span>Respon cepat di jam kerja</span>
-              </div>
-              <a href="https://wa.me/6281234567890" target="_blank" class="btn-blue">Chat WA</a>
-            </div>
-            <div class="sub-card">
-              <div>
-                <h4>YouTube & TikTok (@seputarppkn)</h4>
-                <span>Video pembahasan soal harian</span>
-              </div>
-              <a href="https://www.youtube.com/@seputarppkn" target="_blank" class="btn-blue">Kunjungi Kanal</a>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -708,23 +591,22 @@
   <script>
     lucide.createIcons();
 
-    // Data 12 Paket Simulasi CAT TWK
+    // SESUAIKAN NAMA FILE HTML SIMULASI KAMU DI SINI (misal: paket1.html, paket2.html, dst.)
     const paketCAT = [
-      { no: "01", judul: "Simulasi CAT TWK — Paket 01", tema: "Nasionalisme & Sejarah (30 Soal)", link: "LINK_PAKET_1" },
-      { no: "02", judul: "Simulasi CAT TWK — Paket 02", tema: "Integritas & Anti Korupsi (30 Soal)", link: "LINK_PAKET_2" },
-      { no: "03", judul: "Simulasi CAT TWK — Paket 03", tema: "Bela Negara & Wawasan (30 Soal)", link: "LINK_PAKET_3" },
-      { no: "04", judul: "Simulasi CAT TWK — Paket 04", tema: "Pilar Negara: Pancasila (30 Soal)", link: "LINK_PAKET_4" },
-      { no: "05", judul: "Simulasi CAT TWK — Paket 05", tema: "Pilar Negara: UUD 1945 (30 Soal)", link: "LINK_PAKET_5" },
-      { no: "06", judul: "Simulasi CAT TWK — Paket 06", tema: "NKRI & Bhinneka Tunggal Ika (30 Soal)", link: "LINK_PAKET_6" },
-      { no: "07", judul: "Simulasi CAT TWK — Paket 07", tema: "Bahasa Negara & Penalaran (30 Soal)", link: "LINK_PAKET_7" },
-      { no: "08", judul: "Simulasi CAT TWK — Paket 08", tema: "Tryout HOTS Campuran A (30 Soal)", link: "LINK_PAKET_8" },
-      { no: "09", judul: "Simulasi CAT TWK — Paket 09", tema: "Tryout HOTS Campuran B (30 Soal)", link: "LINK_PAKET_9" },
-      { no: "10", judul: "Simulasi CAT TWK — Paket 10", tema: "Tryout HOTS Campuran C (30 Soal)", link: "LINK_PAKET_10" },
-      { no: "11", judul: "Simulasi CAT TWK — Paket 11", tema: "Pemantapan Nasional (30 Soal)", link: "LINK_PAKET_11" },
-      { no: "12", judul: "Simulasi CAT TWK — Paket 12", tema: "Grand Final TWK CPNS (30 Soal)", link: "LINK_PAKET_12" }
+      { no: "01", judul: "Simulasi CAT TWK — Paket 01", tema: "Nasionalisme & Sejarah (30 Soal)", link: "paket1.html" },
+      { no: "02", judul: "Simulasi CAT TWK — Paket 02", tema: "Integritas & Anti Korupsi (30 Soal)", link: "paket2.html" },
+      { no: "03", judul: "Simulasi CAT TWK — Paket 03", tema: "Bela Negara & Wawasan (30 Soal)", link: "paket3.html" },
+      { no: "04", judul: "Simulasi CAT TWK — Paket 04", tema: "Pilar Negara: Pancasila (30 Soal)", link: "paket4.html" },
+      { no: "05", judul: "Simulasi CAT TWK — Paket 05", tema: "Pilar Negara: UUD 1945 (30 Soal)", link: "paket5.html" },
+      { no: "06", judul: "Simulasi CAT TWK — Paket 06", tema: "NKRI & Bhinneka Tunggal Ika (30 Soal)", link: "paket6.html" },
+      { no: "07", judul: "Simulasi CAT TWK — Paket 07", tema: "Bahasa Negara & Penalaran (30 Soal)", link: "paket7.html" },
+      { no: "08", judul: "Simulasi CAT TWK — Paket 08", tema: "Tryout HOTS Campuran A (30 Soal)", link: "paket8.html" },
+      { no: "09", judul: "Simulasi CAT TWK — Paket 09", tema: "Tryout HOTS Campuran B (30 Soal)", link: "paket9.html" },
+      { no: "10", judul: "Simulasi CAT TWK — Paket 10", tema: "Tryout HOTS Campuran C (30 Soal)", link: "paket10.html" },
+      { no: "11", judul: "Simulasi CAT TWK — Paket 11", tema: "Pemantapan Nasional (30 Soal)", link: "paket11.html" },
+      { no: "12", judul: "Simulasi CAT TWK — Paket 12", tema: "Grand Final TWK CPNS (30 Soal)", link: "paket12.html" }
     ];
 
-    // Render 12 paket di halaman detail Simulasi CAT
     const simulasiList = document.getElementById("simulasi-list");
     paketCAT.forEach(p => {
       simulasiList.innerHTML += `
@@ -738,34 +620,22 @@
       `;
     });
 
-    // Judul Topbar sesuai halaman
     const pageTitles = {
       dashboard: "Dashboard",
-      ebook: "E-Book TWK CPNS",
-      pancasila: "Butir-Butir Pancasila",
-      uud: "UUD NRI Tahun 1945",
-      simulasi: "Simulasi CAT TWK",
-      dukungan: "Beri Dukungan",
-      kontak: "Kontak Person"
+      simulasi: "Simulasi CAT TWK"
     };
 
-    // Fungsi Pindah Halaman (Dashboard <-> Detail Menu)
     function openPage(pageId) {
-      // Sembunyikan semua halaman
       document.querySelectorAll(".detail-view").forEach(el => el.classList.remove("active"));
-      // Tampilkan halaman yang dipilih
       document.getElementById("page-" + pageId).classList.add("active");
 
-      // Update menu aktif di sidebar
       document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
       const activeNav = document.getElementById("nav-" + pageId);
       if (activeNav) activeNav.classList.add("active");
 
-      // Update judul atas & scroll ke atas
       document.getElementById("topbar-title").innerText = pageTitles[pageId] || "Dashboard";
       window.scrollTo({ top: 0, behavior: "smooth" });
 
-      // Tutup sidebar jika dibuka lewat HP
       if (window.innerWidth <= 768) {
         document.getElementById("sidebar").classList.remove("open");
       }
