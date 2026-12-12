@@ -47,14 +47,21 @@
     }
 
     .brand {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--primary);
-      padding: 0 12px 24px;
+      padding: 0 10px 24px;
       display: flex;
       align-items: center;
       gap: 10px;
       cursor: pointer;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
     }
 
     .menu-label {
@@ -138,8 +145,8 @@
     }
 
     .avatar {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: var(--primary);
       color: white;
@@ -147,6 +154,14 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
+      overflow: hidden;
+      border: 2px solid var(--primary-light);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .content-container {
@@ -156,39 +171,116 @@
       padding: 28px 32px;
     }
 
-    /* HERO BANNER */
+    /* ==========================================
+       HERO BANNER YANG SUDAH DIPOLES + LOGO
+       ========================================== */
     .hero-banner {
-      background: linear-gradient(135deg, #1d63b8 0%, #2b7de0 100%);
-      border-radius: 16px;
-      padding: 28px 32px;
+      background: linear-gradient(135deg, #14498c 0%, #1d63b8 55%, #2c82e8 100%);
+      border-radius: 18px;
+      padding: 32px 36px;
       color: white;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 24px;
       margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(29, 99, 184, 0.18);
     }
 
-    .hero-text h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .hero-text p {
-      font-size: 0.9rem;
-      opacity: 0.92;
-      max-width: 540px;
-    }
-
-    .hero-icon-circle {
-      width: 84px;
-      height: 84px;
-      background: rgba(255, 255, 255, 0.18);
+    /* Efek dekorasi lingkaran halus di background banner */
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: rgba(255, 255, 255, 0.06);
       border-radius: 50%;
+      top: -90px;
+      right: -50px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      z-index: 1;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-content h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-content p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .highlight-chip {
+      background: rgba(0, 0, 0, 0.18);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Bingkai Logo di Kanan Banner */
+    .hero-logo-box {
+      width: 118px;
+      height: 118px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+      z-index: 1;
+    }
+
+    .hero-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    .logo-fallback {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: none;
     }
 
     /* GRID 6 MENU UTAMA DI DASHBOARD */
@@ -416,8 +508,19 @@
       .menu-grid {
         grid-template-columns: 1fr;
       }
-      .hero-icon-circle {
-        display: none;
+      .hero-banner {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        padding: 24px;
+      }
+      .hero-logo-box {
+        width: 76px;
+        height: 76px;
+        border-radius: 16px;
+        padding: 8px;
+      }
+      .hero-content h2 {
+        font-size: 1.35rem;
       }
     }
   </style>
@@ -427,7 +530,8 @@
   <!-- SIDEBAR KIRI -->
   <aside class="sidebar" id="sidebar">
     <div class="brand" onclick="openPage('dashboard')">
-      <i data-lucide="graduation-cap"></i>
+      <!-- Ganti logo.png dengan nama file logomu -->
+      <img src="logo.png" alt="Logo Seputar PPKn" onerror="this.style.display='none'">
       <span>Seputar PPKn</span>
     </div>
 
@@ -471,7 +575,9 @@
           <div style="font-weight: 700;">@seputarppkn</div>
           <div style="font-size: 0.75rem; color: var(--text-muted);">Ruang Belajar CPNS</div>
         </div>
-        <div class="avatar">SP</div>
+        <div class="avatar">
+          <img src="logo.png" alt="Avatar" onerror="this.style.display='none'; this.parentElement.innerText='SP';">
+        </div>
       </div>
     </header>
 
@@ -481,13 +587,20 @@
            TAMPILAN 1: DASHBOARD UTAMA
            ========================================== -->
       <section id="page-dashboard" class="detail-view active">
+        <!-- HERO BANNER YANG SUDAH DIPOLES -->
         <div class="hero-banner">
-          <div class="hero-text">
-            <h2>Selamat Datang di Ruang Belajar TWK</h2>
-            <p>Pilih menu belajar di bawah ini untuk mengakses Butir Pancasila, UUD 1945, dan 12 Paket Simulasi CAT CPNS.</p>
+         <div class="hero-content">
+            <div class="hero-pill">
+              <i data-lucide="sparkles" size="14"></i> Portal Belajar Mandiri CPNS
+            </div>
+            <h2>Selamat Datang di Ruang Belajar Seputar PPKn</h2>
+            <p>Platform belajar mandiri untuk persiapan seleksi CPNS. Silakan pilih menu di bawah ini untuk mengakses bahan bacaan esensial, dokumen referensi, dan latihan simulasi CAT.</p>
           </div>
-          <div class="hero-icon-circle">
-            <i data-lucide="award" size="42" color="white"></i>
+
+          <!-- SLOT LOGO KAMU -->
+          <div class="hero-logo-box">
+            <img src="logo.jpeg" alt="Logo Seputar PPKn" onerror="this.style.display='none'; document.getElementById('fallback-text').style.display='block';">
+            <span id="fallback-text" class="logo-fallback">SP</span>
           </div>
         </div>
 
@@ -502,7 +615,7 @@
                 <span class="badge-soon">Coming Soon</span>
               </div>
               <h3>E-Book TWK CPNS</h3>
-              <p>Modul ringkasan materi padat dan bedah kisi-kisi TWK terbaru sedang disiapkan.</p>
+              <p>Modul ringkasan materi TWK terbaru sedang disiapkan.</p>
             </div>
             <div class="card-action" style="color: var(--text-muted);">Segera Hadir</div>
           </div>
@@ -526,7 +639,7 @@
                 <div class="card-icon"><i data-lucide="scale" size="24"></i></div>
               </div>
               <h3>UUD NRI Tahun 1945</h3>
-              <p>Naskah lengkap UUD 1945 setelah amandemen I–IV dalam format Flipbook.</p>
+              <p>Naskah UUD NRI Tahun 1945 dalam format Flipbook.</p>
             </div>
             <div class="card-action">Buka Flipbook <i data-lucide="external-link" size="15"></i></div>
           </a>
@@ -538,9 +651,9 @@
                 <div class="card-icon"><i data-lucide="file-check-2" size="24"></i></div>
               </div>
               <h3>Simulasi CAT TWK</h3>
-              <p>12 paket latihan tryout sistem CAT berbasis penalaran HOTS siap dikerjakan.</p>
+              <p>paket latihan tryout berbasis CAT.</p>
             </div>
-            <div class="card-action">Lihat 12 Paket <i data-lucide="arrow-right" size="16"></i></div>
+            <div class="card-action">Lihat Paket <i data-lucide="arrow-right" size="16"></i></div>
           </div>
 
           <!-- Menu 5: Beri Dukungan -->
@@ -570,7 +683,7 @@
       </section>
 
       <!-- ==========================================
-           TAMPILAN 2: DETAIL SIMULASI CAT TWK (12 PAKET)
+           TAMPILAN 2: DETAIL SIMULASI CAT TWK
            ========================================== -->
       <section id="page-simulasi" class="detail-view">
         <button class="btn-back" onclick="openPage('dashboard')">
@@ -578,7 +691,7 @@
         </button>
         <div class="detail-box">
           <div class="detail-header">
-            <h2>Simulasi CAT TWK (12 Paket Tryout)</h2>
+            <h2>Simulasi CAT TWK</h2>
             <p>Pilih salah satu paket simulasi di bawah ini untuk langsung memulai ujian CAT.</p>
           </div>
           <div class="item-grid" id="simulasi-list"></div>
@@ -591,7 +704,6 @@
   <script>
     lucide.createIcons();
 
-    // SESUAIKAN NAMA FILE HTML SIMULASI KAMU DI SINI (misal: paket1.html, paket2.html, dst.)
     const paketCAT = [
       { no: "01", judul: "Simulasi CAT TWK — Paket 01", tema: "Bhinneka Tunggal Ika (50 Soal)", link: "paket1.html" },
       { no: "02", judul: "Simulasi CAT TWK — Paket 02", tema: "Integritas & Anti Korupsi (30 Soal)", link: "paket2.html" },
