@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes 45 Butir Pancasila HOTS (50 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes 45 Butir Pengamalan Pancasila — Penalaran &amp; Studi Kasus (50 Soal)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>50 soal pilihan ganda berbasis penalaran &amp; studi kasus (HOTS ala CAT BKN)</b> yang menguji penguasaan <i>45 Butir Pengamalan Pancasila (Tap MPR No. I/MPR/2003)</i> dalam konteks pelayanan publik, dilema kerja ASN, toleransi keberagaman, musyawarah, dan keadilan sosial.</p>
+        <div class="badge-info">
+          <span class="pill">50 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 50 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Passing Grade TWK: 175</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 250 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/50</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">50:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 50 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 50</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 250 Poin • Ambang Batas: 175)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (50)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Pada era Orde Baru dikenal Pedoman Penghayatan dan Pengamalan Pancasila (P4) yang memuat 36 butir pengamalan Pancasila. Memasuki era reformasi, MPR menetapkan penyesuaian butir-butir pengamalan Pancasila menjadi 45 butir yang lebih relevan dengan nilai-nilai hak asasi manusia dan demokrasi. Ketetapan MPR yang menjadi dasar perubahan dari 36 butir menjadi 45 butir Pancasila tersebut adalah...", "a": ["Tap MPR No. XVIII/MPR/1998", "Tap MPR No. I/MPR/2003", "Tap MPR No. II/MPR/1978", "Tap MPR No. III/MPR/2000", "Tap MPR No. IV/MPR/1999"], "k": "B", "e": "Berdasarkan Ketetapan MPR Nomor I/MPR/2003, isi butir-butir pengamalan Pancasila disesuaikan dari yang semula berjumlah 36 butir menjadi 45 butir Pancasila (Sila 1: 7 butir, Sila 2: 10 butir, Sila 3: 7 butir, Sila 4: 10 butir, Sila 5: 11 butir)."}, {"q": "Dalam menjalankan ajaran agamanya, sekelompok pemuda di sebuah lingkungan perumahan kerap menggunakan pengeras suara secara berlebihan hingga larut malam sampai mengganggu warga sekitar yang sedang beristirahat maupun beribadah dengan tenang. Jika dianalisis menggunakan 45 butir Pancasila, perilaku tersebut kurang selaras dengan pengamalan Sila ke-1, khususnya prinsip...", "a": ["Agama menyangkut hubungan pribadi manusia dengan Tuhan Yang Maha Esa", "Percaya dan takwa terhadap Tuhan Yang Maha Esa sesuai agama masing-masing menurut dasar kemanusiaan yang adil dan beradab", "Tidak memaksakan suatu agama dan kepercayaan kepada orang lain", "Mengembangkan sikap hormat-menghormati dan bekerja sama dengan bangsa lain", "Mengutamakan musyawarah mufakat dalam setiap kegiatan sosial"], "k": "B", "e": "Butir ke-2 Sila Pertama menegaskan bahwa manusia Indonesia percaya dan takwa terhadap Tuhan Yang Maha Esa sesuai agama dan kepercayaannya masing-masing menurut dasar kemanusiaan yang adil dan beradab—artinya praktik ibadah harus tetap menjunjung tinggi adab dan tidak mengganggu ketenangan serta hak orang lain."}, {"q": "Menjelang perayaan hari besar keagamaan di sebuah desa majemuk, para pemuda karang taruna yang berbeda-beda agama berinisiatif membentuk panitia gabungan untuk mengatur lalu lintas, menjaga keamanan lingkungan, serta membersihkan area sekitar rumah ibadah agar perayaan berlangsung khidmat dan tertib. Tindakan para pemuda tersebut merupakan wujud pengamalan Sila Pertama butir...", "a": ["Bangsa Indonesia percaya dan takwa terhadap Tuhan Yang Maha Esa", "Mengembangkan sikap hormat-menghormati dan bekerja sama antara pemeluk agama dengan penganut kepercayaan yang berbeda-beda", "Agama dan kepercayaan menyangkut hubungan pribadi manusia dengan Tuhan", "Tidak memaksakan suatu agama kepada orang lain", "Mengembangkan sikap saling mencintai sesama manusia"], "k": "B", "e": "Bekerja sama dalam kegiatan sosial kemasyarakatan untuk menyukseskan kelancaran perayaan keagamaan warga yang berbeda keyakinan mencerminkan butir ke-3 Sila Pertama: mengembangkan sikap hormat-menghormati dan bekerja sama antara pemeluk agama dengan penganut kepercayaan yang berbeda-beda."}, {"q": "Seorang pegawai baru di sebuah kantor pemerintah memilih memeluk agama tertentu yang diakui negara setelah melalui proses pencarian spiritual yang panjang. Sebagian rekan kerjanya sempat mempertanyakan dan mengomentari keputusan pribadi tersebut saat jam istirahat. Sikap rekan kerja yang semestinya ditunjukkan berdasarkan butir ke-5 Sila Pertama Pancasila adalah...", "a": ["Meminta pegawai tersebut kembali ke keyakinannya semula demi keseragaman tim", "Menyadari bahwa agama dan kepercayaan terhadap Tuhan Yang Maha Esa adalah masalah yang menyangkut hubungan pribadi manusia dengan Tuhan", "Mengadakan pemungutan suara di kantor untuk menentukan sikap terhadap pegawai tersebut", "Membatasi ruang gerak pegawai tersebut dalam kegiatan kerja sama tim", "Melaporkan pilihan keyakinan pribadi pegawai tersebut kepada pimpinan instansi"], "k": "B", "e": "Butir ke-5 Sila Pertama menegaskan bahwa agama dan kepercayaan terhadap Tuhan Yang Maha Esa adalah masalah yang menyangkut hubungan pribadi manusia dengan Tuhan Yang Maha Esa, sehingga setiap warga bebas memeluk agama sesuai keyakinannya tanpa intervensi pihak lain."}, {"q": "Seorang manajer di sebuah perusahaan swasta mewajibkan seluruh stafnya mengikuti ritual doa khusus sesuai keyakinan pribadinya setiap pagi sebelum bekerja, dan memberikan sanksi pemotongan insentif bagi pegawai yang berbeda agama apabila tidak ikut serta. Tindakan manajer tersebut melanggar pengamalan Sila Pertama Pancasila, terutama butir...", "a": ["Tidak memaksakan suatu agama dan kepercayaan terhadap Tuhan Yang Maha Esa kepada orang lain", "Mengembangkan sikap tenggang rasa dan tepa selira", "Menjaga keseimbangan antara hak dan kewajiban di tempat kerja", "Mengembangkan rasa cinta kepada tanah air dan bangsa", "Membina persatuan Indonesia atas dasar Bhinneka Tunggal Ika"], "k": "A", "e": "Mewajibkan pemeluk agama lain mengikuti ritual keagamaan tertentu disertai ancaman sanksi merupakan bentuk pemaksaan kehendak beragama yang bertentangan langsung dengan butir ke-7 Sila Pertama: tidak memaksakan suatu agama dan kepercayaan terhadap Tuhan Yang Maha Esa kepada orang lain."}, {"q": "Ketika beredar isu provokatif di media sosial yang berpotensi memecah belah hubungan antarumat beragama di suatu kecamatan, para tokoh lintas agama segera menggelar silaturahmi terbuka dan mengeluarkan pernyataan bersama untuk menenangkan warga agar tidak terprovokasi. Langkah para tokoh lintas agama tersebut merupakan implementasi nyata Sila ke-1 butir...", "a": ["Membina kerukunan hidup di antara sesama umat beragama dan kepercayaan terhadap Tuhan Yang Maha Esa", "Berani membela kebenaran dan keadilan di hadapan hukum", "Memajukan pergaulan demi persatuan dan kesatuan bangsa", "Mengutamakan musyawarah mufakat dalam menyelesaikan sengketa", "Suka melakukan kegiatan dalam rangka mewujudkan kemajuan merata"], "k": "A", "e": "Upaya aktif tokoh dan masyarakat lintas iman dalam menjaga keharmonisan serta meredam konflik bernuansa SARA merupakan wujud butir ke-4 Sila Pertama: membina kerukunan hidup di antara sesama umat beragama dan kepercayaan terhadap Tuhan Yang Maha Esa."}, {"q": "Di sebuah loket pelayanan administrasi kependudukan, seorang petugas melayani warga yang berpenampilan rapi dan berasal dari golongan berada dengan sangat cepat dan ramah, namun bersikap ketus serta memperlambat pelayanan terhadap warga dari kelompok masyarakat adat minoritas. Sikap petugas tersebut secara spesifik melanggar butir ke-2 Sila Kedua Pancasila karena...", "a": ["Tidak gemar melakukan kegiatan kemanusiaan di luar jam kerja", "Tidak mengakui persamaan derajat, persamaan hak, dan kewajiban asasi setiap manusia tanpa membeda-bedakan suku, keturunan, kedudukan sosial, dan sebagainya", "Tidak mengutamakan musyawarah dalam menetapkan standar pelayanan", "Tidak menjaga keseimbangan antara hak dan kewajiban sebagai pegawai", "Tidak mengembangkan rasa bangga bertanah air Indonesia"], "k": "B", "e": "Butir ke-2 Sila Kedua secara rinci menegaskan kewajiban mengakui persamaan derajat, persamaan hak, dan kewajiban asasi setiap manusia tanpa membeda-bedakan suku, keturunan, agama, kepercayaan, jenis kelamin, kedudukan sosial, warna kulit, dan sebagainya."}, {"q": "Di sebuah kompleks perumahan padat penduduk, seorang warga menunda kegiatan renovasi rumahnya yang menimbulkan suara bising karena mengetahui tetangga di sebelah rumahnya sedang merawat anggota keluarga yang sakit keras dan membutuhkan ketenangan. Sikap warga tersebut mencerminkan pengamalan Sila Kedua butir...", "a": ["Berani membela kebenaran dan keadilan", "Mengembangkan sikap saling tenggang rasa dan tepa selira", "Mengembangkan sikap hormat-menghormati dan bekerja sama dengan bangsa lain", "Menempatkan kepentingan bangsa di atas kepentingan pribadi", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan"], "k": "B", "e": "Tenggang rasa dan tepa selira (butir ke-4 Sila Kedua) berarti kemampuan merasakan perasaan orang lain dan menahan diri untuk tidak melakukan hal yang dapat menyakiti atau menyulitkan sesama di sekitar kita."}, {"q": "Seorang pimpinan proyek memotong upah lembur para pekerja harian secara sepihak tanpa dasar perjanjian yang jelas dengan alasan kondisi keuangan perusahaan sedang menurun, sementara hak-hak fasilitas mewah para petinggi perusahaan tetap dibayarkan penuh. Tindakan pimpinan proyek tersebut bertentangan dengan Sila Kedua Pancasila, khususnya butir...", "a": ["Mengembangkan sikap tidak semena-mena terhadap orang lain", "Mengembangkan sikap hormat-menghormati dan bekerja sama dengan bangsa lain", "Bangsa Indonesia merasa dirinya sebagai bagian dari seluruh umat manusia", "Suka menghargai hasil karya orang lain", "Memberikan kepercayaan kepada wakil-wakil yang dipercayai"], "k": "A", "e": "Memperlakukan bawahan atau pekerja secara sewenang-wenang dengan merampas hak yang seharusnya mereka terima merupakan pelanggaran terhadap butir ke-5 Sila Kedua: mengembangkan sikap tidak semena-mena terhadap orang lain."}, {"q": "Setiap akhir pekan, sekelompok ASN muda menyisihkan sebagian penghasilannya dan meluangkan waktu menjadi relawan pengajar serta penyalur bantuan kesehatan bagi anak-anak jalanan dan keluarga prasejahtera di daerah pinggiran kota. Kegiatan rutin yang dilakukan para ASN muda tersebut mencerminkan Sila Kedua butir...", "a": ["Gemar melakukan kegiatan kemanusiaan", "Berani membela kebenaran dan keadilan", "Memelihara ketertiban dunia berdasarkan kemerdekaan", "Suka bekerja keras untuk memenuhi kebutuhan keluarga", "Mengembangkan perbuatan luhur yang mencerminkan kegotongroyongan"], "k": "A", "e": "Konsistensi terlibat dalam aksi sosial membantu sesama yang membutuhkan pertolongan (bantuan kesehatan, pendidikan, kebencanaan) merupakan perwujudan langsung butir ke-7 Sila Kedua: gemar melakukan kegiatan kemanusiaan."}, {"q": "Seorang auditor internal di sebuah instansi pemerintah menemukan bukti adanya manipulasi laporan pertanggungjawaban perjalanan dinas yang dilakukan oleh atasannya sendiri. Meskipun mendapat tekanan dan ancaman mutasi ke daerah terpencil jika melaporkannya, auditor tersebut tetap mencatat temuan itu secara objektif sesuai fakta dan aturan yang berlaku. Sikap auditor tersebut mengamalkan Sila Kedua butir...", "a": ["Mengembangkan sikap saling mencintai sesama manusia", "Berani membela kebenaran dan keadilan", "Mengembangkan sikap saling tenggang rasa dan tepa selira", "Mengakui persamaan derajat setiap warga negara", "Musyawarah dilakukan dengan akal sehat"], "k": "B", "e": "Keteguhan prinsip untuk tidak membenarkan yang salah meskipun menghadapi risiko tekanan jabatan merupakan implementasi butir ke-8 Sila Kedua: berani membela kebenaran dan keadilan."}, {"q": "Ketika terjadi krisis kemanusiaan dan bencana gempa bumi dahsyat di negara sahabat, pemerintah Indonesia mengirimkan tim medis darurat (EMT), logistik pangan, serta bantuan rehabilitasi sebagai wujud solidaritas kemanusiaan internasional. Dalam 45 butir Pancasila, tindakan ini selaras dengan pengamalan Sila Kedua butir...", "a": ["Bangsa Indonesia merasa dirinya sebagai bagian dari seluruh umat manusia serta mengembangkan sikap hormat-menghormati dan bekerja sama dengan bangsa lain", "Mengembangkan rasa kebanggaan berkebangsaan dan bertanah air Indonesia", "Sanggup dan rela berkorban untuk kepentingan negara apabila diperlukan", "Menjaga keseimbangan antara hak dan kewajiban warga negara", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan"], "k": "A", "e": "Butir ke-9 dan ke-10 Sila Kedua menegaskan bahwa bangsa Indonesia merasa dirinya sebagai bagian dari seluruh umat manusia dan mengembangkan sikap hormat-menghormati serta bekerja sama dengan bangsa lain."}, {"q": "Seorang dokter spesialis lulusan universitas ternama mendapat tawaran gaji berkali-kali lipat dari rumah sakit swasta di luar negeri. Namun, ia memilih tetap mengabdi di rumah sakit rujukan daerah tertinggal di Indonesia karena menyadari tingginya kebutuhan tenaga medis di tanah air. Pilihan dokter tersebut mencerminkan Sila Ketiga butir...", "a": ["Mampu menempatkan persatuan, kesatuan, serta kepentingan dan keselamatan bangsa dan negara sebagai kepentingan bersama di atas kepentingan pribadi dan golongan", "Memelihara ketertiban dunia yang berdasarkan kemerdekaan dan perdamaian abadi", "Memajukan pergaulan demi persatuan dan kesatuan bangsa", "Mengembangkan persatuan Indonesia atas dasar Bhinneka Tunggal Ika", "Suka bekerja keras untuk kesejahteraan keluarga"], "k": "A", "e": "Mengesampingkan keuntungan finansial pribadi demi menjawab persoalan dan kebutuhan mendesak bangsa di daerah tertinggal merupakan wujud nyata butir ke-1 Sila Ketiga."}, {"q": "Ketika terjadi kebakaran hutan dan lahan yang mengancam keselamatan permukiman warga serta objek vital negara di sebuah provinsi, puluhan warga sipil secara sukarela bergabung bersama tim pemadam dan TNI-Polri membuka sekat bakar siang dan malam meski mempertaruhkan keselamatan fisik mereka. Sikap para relawan tersebut mencerminkan Sila Ketiga butir...", "a": ["Sanggup dan rela berkorban untuk kepentingan negara dan bangsa apabila diperlukan", "Mengembangkan rasa cinta kepada tanah air dan bangsa", "Memajukan pergaulan demi persatuan dan kesatuan bangsa", "Mengembangkan sikap adil terhadap sesama", "Suka memberi pertolongan agar orang lain berdiri sendiri"], "k": "A", "e": "Kesediaan mengorbankan waktu, tenaga, bahkan keselamatan diri demi menyelamatkan masyarakat dan aset negara saat kondisi darurat merupakan wujud butir ke-2 Sila Ketiga: sanggup dan rela berkorban untuk kepentingan negara dan bangsa apabila diperlukan."}, {"q": "Dalam setiap pengadaan barang dan jasa untuk kebutuhan operasional kantor, sebuah kementerian mewajibkan penggunaan produk-produk dalam negeri bersertifikat TKDN (Tingkat Komponen Dalam Negeri) guna memperkuat ekosistem industri nasional dan menyejahterakan pelaku UMKM lokal. Kebijakan ini mencerminkan pengamalan Sila Ketiga butir...", "a": ["Mengembangkan rasa cinta kepada tanah air dan bangsa", "Memelihara ketertiban dunia berdasarkan kemerdekaan", "Memajukan pergaulan demi persatuan dan kesatuan bangsa", "Memberikan kepercayaan kepada wakil-wakil rakyat", "Tidak menggunakan hak milik untuk pemerasan"], "k": "A", "e": "Mencintai, menghargai, dan memprioritaskan penggunaan produk buatan dalam negeri untuk menyejahterakan perekonomian nasional merupakan contoh konkret butir ke-3 Sila Ketiga: mengembangkan rasa cinta kepada tanah air dan bangsa."}, {"q": "Sebuah komunitas pemuda pencinta alam secara rutin melakukan aksi bersih-bersih kawasan pesisir, menanam ribuan bibit mangrove, dan mengedukasi wisatawan untuk tidak merusak terumbu karang sebagai wujud kepedulian menjaga kekayaan alam Nusantara. Upaya tersebut selaras dengan Sila Ketiga butir...", "a": ["Mengembangkan rasa kebanggaan berkebangsaan dan bertanah air Indonesia", "Memelihara ketertiban dunia berdasarkan perdamaian abadi", "Berani membela kebenaran dan keadilan", "Mengutamakan musyawarah dalam mengambil keputusan bersama", "Menjaga keseimbangan antara hak dan kewajiban"], "k": "A", "e": "Menjaga kelestarian sumber daya alam dan keindahan bumi Indonesia merupakan wujud nyata rasa bangga bertanah air Indonesia (butir ke-4 Sila Ketiga)."}, {"q": "Dalam 45 butir Pancasila, salah satu butir Sila Ketiga berbunyi 'Memelihara ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial'. Dalam lingkup kehidupan bermasyarakat sehari-hari, wujud paling dasar dari pengamalan butir tersebut oleh setiap warga negara adalah...", "a": ["Mematuhi peraturan dan norma hukum yang berlaku di lingkungan sekitar untuk menciptakan ketertiban bersama", "Menolak seluruh kerja sama ekonomi dengan negara-negara maju", "Mengutamakan penggunaan produk impor agar diakui pergaulan internasional", "Membentuk kelompok ronda malam yang bertindak main hakim sendiri", "Menyerahkan seluruh urusan keamanan lingkungan kepada aparat kepolisian semata"], "k": "A", "e": "Ketertiban dunia dimulai dari ketertiban di lingkup terkecil, yakni kepatuhan setiap warga terhadap aturan yang telah ditetapkan bersama di lingkungan masyarakat, sekolah, maupun tempat kerja (butir ke-5 Sila Ketiga)."}, {"q": "Sebuah universitas negeri menyelenggarakan program pertukaran mahasiswa antarpulau dan mewajibkan pembentukan kelompok diskusi lintas daerah asal agar mahasiswa dari berbagai suku dan budaya saling mengenal, berinteraksi aktif, serta membangun jejaring persahabatan nasional. Program ini secara khusus mengamalkan Sila Ketiga butir...", "a": ["Memajukan pergaulan demi persatuan dan kesatuan bangsa", "Sanggup dan rela berkorban untuk kepentingan negara", "Memelihara ketertiban dunia berdasarkan keadilan sosial", "Mengembangkan sikap tidak semena-mena terhadap orang lain", "Suka menghargai hasil karya orang lain"], "k": "A", "e": "Membangun interaksi, komunikasi, dan pergaulan lintas suku, agama, ras, dan daerah guna mempererat ikatan kebangsaan merupakan perwujudan langsung butir ke-7 Sila Ketiga: memajukan pergaulan demi persatuan dan kesatuan bangsa."}, {"q": "Pemerintah daerah membangun sekolah inklusi dan menyediakan akses beasiswa pendidikan yang setara bagi anak-anak dari keluarga kurang mampu maupun penyandang disabilitas di wilayah pelosok agar memiliki kesempatan yang sama meraih masa depan. Kebijakan tersebut mencerminkan Sila Keempat butir...", "a": ["Sebagai warga negara dan warga masyarakat, setiap manusia Indonesia mempunyai kedudukan, hak, dan kewajiban yang sama", "Memberikan kepercayaan kepada wakil-wakil yang dipercayai untuk melaksanakan permusyawaratan", "Musyawarah dilakukan dengan akal sehat dan sesuai dengan hati nurani yang luhur", "Suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri", "Mengembangkan sikap saling tenggang rasa dan tepa selira"], "k": "A", "e": "Butir ke-1 Sila Keempat menegaskan bahwa sebagai warga negara dan warga masyarakat, setiap manusia Indonesia mempunyai kedudukan, hak, dan kewajiban yang sama (termasuk hak memperoleh pendidikan dan pelayanan publik)."}, {"q": "Menjelang pemilihan ketua organisasi kepemudaan, salah satu kandidat membagikan sejumlah uang dan menjanjikan jabatan tertentu kepada anggota agar memilih dirinya serta menekan anggota yang berbeda pilihan. Perilaku kandidat tersebut bertentangan dengan Sila Keempat Pancasila, khususnya butir...", "a": ["Tidak boleh memaksakan kehendak kepada orang lain", "Memberikan kepercayaan kepada wakil-wakil yang dipercayai", "Menghormati dan menjunjung tinggi setiap keputusan musyawarah", "Musyawarah untuk mencapai mufakat diliputi semangat kekeluargaan", "Mengembangkan perbuatan luhur yang mencerminkan kegotongroyongan"], "k": "A", "e": "Praktik suap (money politics) maupun intimidasi untuk memaksakan pilihan kepada orang lain melanggar butir ke-2 Sila Keempat: tidak boleh memaksakan kehendak kepada orang lain."}, {"q": "Dalam rapat pleno instansi, usulan perubahan jam kerja yang diajukan oleh Kepala Subbagian Umum tidak disetujui karena forum menyepakati skema shift kerja demi menjaga kualitas layanan publik. Meskipun usulannya kalah, ia tidak menggerutu, tetap menerima keputusan rapat secara terbuka, dan langsung menyusun jadwal kerja baru dengan penuh tanggung jawab serta keikhlasan. Sikap tersebut mencerminkan Sila Keempat butir...", "a": ["Dengan iktikad baik dan rasa tanggung jawab menerima dan melaksanakan hasil keputusan musyawarah", "Memberikan kepercayaan kepada wakil-wakil yang dipercayai untuk melaksanakan permusyawaratan", "Sebagai warga negara setiap manusia mempunyai kedudukan yang sama", "Suka bekerja keras dan menghargai hasil karya orang lain", "Mengembangkan rasa kebanggaan berkebangsaan Indonesia"], "k": "A", "e": "Butir ke-6 Sila Keempat menekankan sikap ikhlas, beriktikad baik, dan penuh rasa tanggung jawab dalam menerima sekaligus melaksanakan keputusan hasil musyawarah meskipun berbeda dengan pendapat pribadi."}, {"q": "Saat rapat pembahasan alokasi dana desa, seorang anggota BPD yang memiliki usaha material bangunan mengusulkan agar seluruh anggaran desa dialokasikan untuk proyek fisik yang dapat disuplai oleh perusahaannya, meskipun warga desa sebenarnya lebih membutuhkan program air bersih dan posyandu. Usulan anggota BPD tersebut bertentangan dengan Sila Keempat butir...", "a": ["Di dalam musyawarah diutamakan kepentingan bersama di atas kepentingan pribadi dan golongan", "Memberikan kepercayaan kepada wakil-wakil yang dipercayai", "Musyawarah dilakukan dengan akal sehat dan hati nurani", "Menjaga keseimbangan antara hak dan kewajiban", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan"], "k": "A", "e": "Butir ke-7 Sila Keempat menggariskan bahwa di dalam forum musyawarah, setiap peserta wajib mengutamakan kepentingan bersama masyarakat luas di atas kepentingan pribadi maupun golongan."}, {"q": "Ketika rapat warga membahas solusi sengketa batas lahan fasilitas umum memanas dan diwarnai perdebatan emosional, ketua RW mengusulkan skors selama 15 menit agar seluruh peserta dapat menenangkan diri dan kembali berdiskusi dengan kepala dingin, logis, serta mengedepankan nurani demi kebaikan bersama. Langkah ketua RW tersebut selaras dengan Sila Keempat butir...", "a": ["Musyawarah dilakukan dengan akal sehat dan sesuai dengan hati nurani yang luhur", "Memberikan kepercayaan kepada wakil-wakil yang dipercayai", "Sebagai warga negara setiap manusia mempunyai kedudukan yang sama", "Mengembangkan perbuatan luhur yang mencerminkan kegotongroyongan", "Berani membela kebenaran dan keadilan"], "k": "A", "e": "Bermusyawarah dengan kepala dingin, tidak dikuasai emosi, menggunakan pertimbangan rasional (akal sehat), serta berlandaskan hati nurani yang luhur merupakan inti butir ke-8 Sila Keempat."}, {"q": "Dalam merumuskan suatu kebijakan publik di lembaga perwakilan, para pengambil kebijakan tidak cukup hanya mengandalkan dukungan suara terbanyak (voting), tetapi wajib memastikan bahwa keputusan tersebut tidak melanggar nilai-nilai agama, menjunjung tinggi martabat manusia, keadilan, serta menjaga persatuan bangsa. Prinsip ini merupakan penjabaran dari Sila Keempat butir...", "a": ["Keputusan yang diambil harus dapat dipertanggungjawabkan secara moral kepada Tuhan Yang Maha Esa, menjunjung tinggi harkat dan martabat manusia, nilai-nilai kebenaran dan keadilan, serta mengutamakan persatuan dan kesatuan demi kepentingan bersama", "Memberikan kepercayaan kepada wakil-wakil yang dipercayai untuk melaksanakan permusyawaratan", "Musyawarah untuk mencapai mufakat diliputi oleh semangat kekeluargaan", "Tidak boleh memaksakan kehendak kepada orang lain", "Mengutamakan musyawarah dalam mengambil keputusan untuk kepentingan bersama"], "k": "A", "e": "Butir ke-9 Sila Keempat merupakan butir terpanjang yang mengikat seluruh sila: setiap keputusan musyawarah harus dapat dipertanggungjawabkan secara moral kepada Tuhan YME (Sila 1), menjunjung harkat martabat manusia (Sila 2), mengutamakan persatuan (Sila 3), serta menjunjung kebenaran dan keadilan (Sila 5)."}, {"q": "Setelah proses pemilihan anggota Badan Permusyawaratan Desa (BPD) berlangsung secara jujur dan demokratis, warga desa menyerahkan mandat penuh kepada para wakil terpilih tersebut untuk menyampaikan aspirasi dan merumuskan peraturan desa bersama kepala desa, sembari tetap mengawalnya secara konstruktif. Sikap warga desa tersebut mengamalkan Sila Keempat butir...", "a": ["Memberikan kepercayaan kepada wakil-wakil yang dipercayai untuk melaksanakan permusyawaratan", "Sebagai warga negara setiap manusia mempunyai kedudukan yang sama", "Musyawarah dilakukan dengan akal sehat dan hati nurani", "Menghormati dan menjunjung tinggi setiap keputusan musyawarah", "Suka melakukan kegiatan dalam rangka mewujudkan kemajuan merata"], "k": "A", "e": "Butir ke-10 Sila Keempat menjelaskan mekanisme demokrasi perwakilan: memberikan kepercayaan kepada wakil-wakil yang telah dipilih dan dipercayai rakyat untuk melaksanakan permusyawaratan."}, {"q": "Ketika salah satu warga di lingkungan RT tertimpa musibah rumah roboh akibat angin puting beliung, seluruh tetangga secara spontan bahu-membahu mengumpulkan bahan bangunan dan bergotong royong memperbaiki rumah tersebut tanpa mengharapkan imbalan materi. Perilaku warga tersebut mencerminkan pengamalan Sila Kelima butir...", "a": ["Mengembangkan perbuatan yang luhur, yang mencerminkan sikap dan suasana kekeluargaan dan kegotongroyongan", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan", "Suka menghargai hasil karya orang lain yang bermanfaat bagi kemajuan bersama", "Memajukan pergaulan demi persatuan dan kesatuan bangsa", "Mengembangkan sikap hormat-menghormati antarumat beragama"], "k": "A", "e": "Butir ke-1 Sila Kelima adalah mengembangkan perbuatan yang luhur yang mencerminkan sikap dan suasana kekeluargaan serta kegotongroyongan dalam kehidupan bermasyarakat."}, {"q": "Dalam penanganan perkara tindak pidana, aparat penegak hukum menjatuhkan sanksi tegas sesuai undang-undang tanpa pandang bulu, baik terhadap pelaku pencurian kecil maupun terhadap pejabat koruptor yang merugikan keuangan negara miliaran rupiah. Penegakan hukum yang tidak tebang pilih tersebut selaras dengan Sila Kelima butir...", "a": ["Mengembangkan sikap adil terhadap sesama", "Suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan", "Suka bekerja keras", "Menghormati hak orang lain"], "k": "A", "e": "Perlakuan hukum dan perlakuan sosial yang setara serta proporsional tanpa memihak status kekuasaan atau kekayaan merupakan perwujudan butir ke-2 Sila Kelima: mengembangkan sikap adil terhadap sesama."}, {"q": "Setiap pengendara kendaraan bermotor berhak menikmati jalan raya yang aman, tertib, dan nyaman. Namun, hak tersebut hanya dapat terwujud apabila setiap pengendara juga mematuhi batas kecepatan, memakai helm/sabuk pengaman, serta tidak menerobos lampu lalu lintas. Prinsip ini merupakan contoh konkret pengamalan Sila Kelima butir...", "a": ["Menjaga keseimbangan antara hak dan kewajiban", "Suka menghargai hasil karya orang lain", "Tidak menggunakan hak milik untuk usaha-usaha pemerasan", "Suka memberi pertolongan agar orang lain berdiri sendiri", "Mengembangkan perbuatan luhur yang mencerminkan kekeluargaan"], "k": "A", "e": "Menuntut hak atas kenyamanan dan fasilitas umum harus diimbangi dengan pelaksanaan kewajiban menaati aturan yang berlaku, sesuai butir ke-3 Sila Kelima: menjaga keseimbangan antara hak dan kewajiban."}, {"q": "Sebuah badan usaha milik desa (BUMDes) menyalurkan program pinjaman modal bergulir tanpa bunga (0%) disertai pendampingan keterampilan usaha bagi para ibu rumah tangga prasejahtera agar mereka mampu berwirausaha dan meningkatkan pendapatan keluarga secara mandiri. Program ini mengamalkan Sila Kelima butir...", "a": ["Suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan", "Suka menghargai hasil karya orang lain", "Mengembangkan sikap saling tenggang rasa dan tepa selira", "Menjaga keseimbangan antara hak dan kewajiban"], "k": "A", "e": "Memberikan bantuan pemberdayaan (seperti modal tanpa bunga atau pelatihan keterampilan) agar penerima bantuan mampu mandiri dan berdiri sendiri merupakan inti butir ke-5 Sila Kelima."}, {"q": "Seorang pemilik modal memberikan pinjaman uang kepada petani kecil yang sedang gagal panen dengan syarat bunga mencekik hingga berlipat ganda setiap bulannya, serta menyita seluruh lahan pertanian mereka ketika gagal melunasi. Praktik rentenir tersebut melanggar Sila Kelima Pancasila, khususnya butir...", "a": ["Tidak menggunakan hak milik untuk usaha-usaha yang bersifat pemerasan terhadap orang lain", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan dan gaya hidup mewah", "Suka menghargai hasil karya orang lain", "Suka bekerja keras", "Menjaga keseimbangan antara hak dan kewajiban"], "k": "A", "e": "Memanfaatkan kekayaan atau hak milik pribadi untuk menjerat dan memeras pihak lain yang sedang dalam kesulitan ekonomi bertentangan langsung dengan butir ke-6 Sila Kelima."}, {"q": "Meskipun memiliki penghasilan yang sah dari usaha keluarganya, seorang pejabat publik memilih hidup sederhana, tidak memamerkan barang-barang mewah (flexing) di media sosial, serta menyisihkan sebagian hartanya untuk beasiswa anak yatim di sekitar tempat tinggalnya. Sikap pejabat tersebut mengamalkan Sila Kelima butir...", "a": ["Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan dan gaya hidup mewah", "Tidak menggunakan hak milik untuk bertentangan dengan atau merugikan kepentingan umum", "Suka menghargai hasil karya orang lain yang bermanfaat bagi kemajuan bersama", "Berani membela kebenaran dan keadilan", "Mengembangkan rasa cinta kepada tanah air dan bangsa"], "k": "A", "e": "Menjauhi perilaku konsumtif, pemborosan, dan pamer gaya hidup mewah meskipun mampu secara finansial merupakan pengamalan butir ke-7 Sila Kelima: tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan dan gaya hidup mewah."}, {"q": "Seorang pengusaha mendirikan pabrik pengolahan tekstil di atas tanah miliknya sendiri, namun membuang limbah cair pabrik secara langsung ke sungai tanpa instalasi pengolahan air limbah (IPAL) sehingga mencemari sumber air bersih dan merusak lahan pertanian warga sekitar. Tindakan pengusaha tersebut melanggar Sila Kelima butir...", "a": ["Tidak menggunakan hak milik untuk bertentangan dengan atau merugikan kepentingan umum", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan", "Tidak menggunakan hak milik untuk usaha-usaha yang bersifat pemerasan", "Suka menghargai hasil karya orang lain", "Suka bekerja keras"], "k": "A", "e": "Meskipun pabrik berdiri di atas lahan miliknya sendiri, penggunaan hak milik tidak boleh merugikan kepentingan umum dan lingkungan masyarakat sekitar, sesuai butir ke-8 Sila Kelima."}, {"q": "Seorang pegawai negeri tidak pernah mengeluh menghadapi beban target penyelesaian dokumen pelayanan yang tinggi; ia senantiasa mencari metode kerja yang cerdas, disiplin, dan tekun menyelesaikan tugas tepat waktu demi memberikan pelayanan terbaik bagi masyarakat. Sikap pegawai tersebut mencerminkan Sila Kelima butir...", "a": ["Suka bekerja keras", "Suka menghargai hasil karya orang lain", "Menjaga keseimbangan antara hak dan kewajiban", "Tidak menggunakan hak milik untuk pemborosan", "Mengembangkan sikap tenggang rasa"], "k": "A", "e": "Etos kerja tinggi, pantang mengeluh, serta bekerja keras dan cerdas untuk menghasilkan manfaat bagi diri sendiri maupun masyarakat merupakan pengamalan butir ke-9 Sila Kelima: suka bekerja keras."}, {"q": "Dalam menyusun modul pelatihan dan infografis edukasi untuk publik, seorang ASN selalu mencantumkan sumber referensi secara lengkap, meminta izin penggunaan aset visual berhak cipta, serta tidak pernah mengklaim inovasi aplikasi rekan kerjanya sebagai hasil karyanya sendiri. Perilaku ASN tersebut mencerminkan Sila Kelima butir...", "a": ["Suka menghargai hasil karya orang lain yang bermanfaat bagi kemajuan dan kesejahteraan bersama", "Suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri", "Mengembangkan perbuatan yang luhur yang mencerminkan kekeluargaan", "Menghormati hak orang lain dalam beribadah", "Mengembangkan rasa kebanggaan bertanah air Indonesia"], "k": "A", "e": "Menghormati hak kekayaan intelektual (HAKI), tidak melakukan plagiarisme, dan mencantumkan nama pencipta asli merupakan wujud nyata butir ke-10 Sila Kelima: suka menghargai hasil karya orang lain yang bermanfaat bagi kemajuan dan kesejahteraan bersama."}, {"q": "Pemerintah menggencarkan pembangunan infrastruktur konektivitas jalan, jaringan internet, serta fasilitas pendidikan dan kesehatan di wilayah perbatasan dan pulau-pulau terluar agar masyarakat di daerah 3T (Tertinggal, Terdepan, Terluar) merasakan hasil pembangunan yang setara dengan wilayah perkotaan. Kebijakan ini merupakan perwujudan Sila Kelima butir...", "a": ["Suka melakukan kegiatan dalam rangka mewujudkan kemajuan yang merata dan berkeadilan sosial", "Suka menghargai hasil karya orang lain", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan", "Memberikan kepercayaan kepada wakil-wakil rakyat", "Memelihara ketertiban dunia berdasarkan perdamaian abadi"], "k": "A", "e": "Upaya pemerataan hasil pembangunan dan keadilan akses fasilitas publik ke seluruh pelosok wilayah Indonesia mencerminkan butir ke-11 Sila Kelima: suka melakukan kegiatan dalam rangka mewujudkan kemajuan yang merata dan berkeadilan sosial."}, {"q": "Perhatikan dua pernyataan berikut:\n1) Pak Budi menolak membuka usaha bengkel las di teras rumahnya yang sempit karena suara bising dan percikan apinya akan mengganggu kenyamanan tetangga sebelah.\n2) Bu Sari memperlakukan asisten rumah tangganya dengan penuh penghormatan, memberikan waktu istirahat yang layak, dan tidak pernah merendahkannya.\nSecara berturut-turut, sikap Pak Budi dan Bu Sari mencerminkan pengamalan...", "a": ["Sila ke-5 (menghormati hak orang lain) dan Sila ke-2 (mengakui dan memperlakukan manusia sesuai harkat dan martabatnya)", "Sila ke-1 dan Sila ke-3", "Sila ke-3 dan Sila ke-4", "Sila ke-4 dan Sila ke-5", "Sila ke-2 dan Sila ke-1"], "k": "A", "e": "Menghormati hak ketenangan dan kenyamanan tetangga dalam menggunakan ruang/hak milik merupakan pengamalan Sila ke-5 (butir ke-4/ke-8), sedangkan memperlakukan sesama manusia dengan bermartabat tanpa merendahkan status sosialnya merupakan pengamalan Sila ke-2 (butir ke-1)."}, {"q": "Frasa 'mengutamakan kepentingan bersama di atas kepentingan pribadi dan golongan' muncul baik dalam Sila Ketiga maupun Sila Keempat pada 45 butir Pancasila. Perbedaan konteks penekanan di antara keduanya adalah...", "a": ["Pada Sila ke-3 menekankan keselamatan dan keutuhan bangsa dan negara secara luas, sedangkan pada Sila ke-4 menekankan sikap peserta di dalam forum musyawarah", "Pada Sila ke-3 berlaku hanya untuk TNI/Polri, sedangkan pada Sila ke-4 berlaku untuk masyarakat sipil", "Pada Sila ke-3 berkaitan dengan kebebasan beragama, sedangkan pada Sila ke-4 berkaitan dengan pengelolaan harta milik", "Pada Sila ke-3 melarang adanya perbedaan pendapat, sedangkan pada Sila ke-4 mewajibkan voting", "Tidak ada perbedaan konteks sama sekali antara Sila ke-3 dan Sila ke-4"], "k": "A", "e": "Pada Sila ke-3 (butir 1), konteksnya adalah menempatkan persatuan, kesatuan, kepentingan, dan keselamatan bangsa dan negara di atas kepentingan pribadi/golongan. Pada Sila ke-4 (butir 7), konteksnya secara spesifik mengatur etika dalam bermusyawarah agar mengutamakan kepentingan bersama di atas kepentingan pribadi/golongan."}, {"q": "Dalam rapat penetapan penerima bantuan sosial di tingkat kelurahan, seorang ketua RT bersikeras memasukkan nama kerabatnya yang sebenarnya mampu secara ekonomi. Ketua rapat kemudian mengingatkan dengan kepala dingin bahwa rapat harus berlandaskan hati nurani, keadilan, dan data riil warga miskin agar tidak merampas hak warga yang benar-benar membutuhkan. Sikap ketua rapat tersebut memadukan pengamalan...", "a": ["Sila ke-4 (musyawarah dengan akal sehat dan hati nurani luhur) dan Sila ke-5 (bersikap adil serta menghormati hak orang lain)", "Sila ke-1 (kerukunan umat beragama) dan Sila ke-3 (cinta produk dalam negeri)", "Sila ke-2 (kerja sama dengan bangsa lain) dan Sila ke-3 (memelihara ketertiban dunia)", "Sila ke-1 (hubungan pribadi dengan Tuhan) dan Sila ke-5 (tidak bergaya hidup mewah)", "Sila ke-3 (rela berkorban) dan Sila ke-4 (kepercayaan kepada wakil rakyat)"], "k": "A", "e": "Mengajak peserta rapat berdiskusi dengan kepala dingin, akal sehat, dan hati nurani yang luhur merupakan pengamalan Sila ke-4 (butir 8), sementara memastikan bantuan tepat sasaran kepada warga yang berhak mencerminkan Sila ke-5 (butir 2 dan 4)."}, {"q": "Seorang kepala sekolah di sekolah negeri menetapkan aturan seragam yang menghormati identitas keyakinan agama setiap siswa, mewajibkan seluruh siswa mengikuti kegiatan kerja bakti lingkungan tanpa membeda-bedakan latar belakang suku maupun status ekonomi orang tua, serta melibatkan perwakilan OSIS dalam menyusun tata tertib sekolah. Kebijakan kepala sekolah tersebut secara berurutan mengamalkan...", "a": ["Sila ke-1, Sila ke-2/3, dan Sila ke-4", "Sila ke-5, Sila ke-1, dan Sila ke-3", "Sila ke-2, Sila ke-5, dan Sila ke-1", "Sila ke-3, Sila ke-4, dan Sila ke-5", "Sila ke-4, Sila ke-2, dan Sila ke-1"], "k": "A", "e": "Menghormati keyakinan agama siswa mencerminkan Sila ke-1; membaurkan siswa dalam kerja bakti tanpa membeda-bedakan suku dan status sosial mencerminkan Sila ke-2 (butir 2 & 4) serta Sila ke-3 (butir 6); dan melibatkan perwakilan siswa menyusun aturan mencerminkan Sila ke-4 (butir 3 & 10)."}, {"q": "Seorang petugas keamanan di pusat perbelanjaan menegur seorang pengunjung lanjut usia yang tampak kebingungan mencari pintu keluar dengan kata-kata kasar di hadapan umum karena dianggap menghalangi jalan. Teguran kasar yang merendahkan martabat lansia tersebut bertentangan dengan Sila Kedua Pancasila, khususnya butir...", "a": ["Mengakui dan memperlakukan manusia sesuai dengan harkat dan martabatnya sebagai makhluk Tuhan Yang Maha Esa", "Mengembangkan sikap hormat-menghormati dan bekerja sama dengan bangsa lain", "Bangsa Indonesia merasa dirinya sebagai bagian dari seluruh umat manusia", "Memajukan pergaulan demi persatuan dan kesatuan bangsa", "Suka menghargai hasil karya orang lain"], "k": "A", "e": "Setiap manusia memiliki harkat dan martabat yang luhur sebagai makhluk Tuhan Yang Maha Esa (butir ke-1 Sila Kedua), sehingga wajib diperlakukan dengan santun dan bermartabat tanpa memandang usia maupun penampilannya."}, {"q": "Di dalam kereta komuter yang penuh sesak pada jam pulang kerja, seorang pemuda yang duduk di kursi biasa melihat seorang ibu hamil berdiri kelelahan. Meskipun kursi tersebut bukan kursi prioritas khusus, pemuda itu segera berdiri dan mempersilakan ibu hamil tersebut duduk. Sikap pemuda tersebut mencerminkan perpaduan nilai...", "a": ["Sila ke-2 (tenggang rasa dan tepa selira) serta Sila ke-5 (mengembangkan perbuatan luhur dan menghormati hak kenyamanan sesama)", "Sila ke-1 (kebebasan menjalankan ibadah) dan Sila ke-3 (cinta produk dalam negeri)", "Sila ke-3 (rela berkorban membela negara) dan Sila ke-4 (kepercayaan kepada wakil rakyat)", "Sila ke-4 (musyawarah mufakat) dan Sila ke-5 (suka bekerja keras)", "Sila ke-1 (kerukunan umat beragama) dan Sila ke-2 (kerja sama internasional)"], "k": "A", "e": "Kepekaan merasakan kesulitan orang lain (tepa selira - Sila ke-2 butir 4) dan melakukan perbuatan luhur yang mencerminkan suasana kekeluargaan serta menghormati sesama (Sila ke-5 butir 1 & 4) adalah inti dari perilaku beradab di ruang publik."}, {"q": "Seorang bendahara proyek pemerintah menolak tawaran komisi ilegal dari rekanan penyedia barang meskipun transaksi tersebut dilakukan secara rahasia dan tidak ada pihak lain yang mengetahuinya. Ia meyakini bahwa setiap perbuatannya selalu diawasi oleh Tuhan Yang Maha Esa dan bertentangan dengan ajaran agamanya. Sikap bendahara tersebut merupakan wujud penghayatan Sila Pertama butir...", "a": ["Bangsa Indonesia percaya dan takwa terhadap Tuhan Yang Maha Esa (menjalankan perintah dan menjauhi larangan agama)", "Mengembangkan sikap hormat-menghormati dan bekerja sama antarumat beragama", "Agama menyangkut hubungan pribadi manusia dengan Tuhan", "Tidak memaksakan suatu agama kepada orang lain", "Membina kerukunan hidup di antara sesama umat beragama"], "k": "A", "e": "Keyakinan dan ketakwaan kepada Tuhan Yang Maha Esa (butir ke-1 Sila Pertama) diwujudkan dengan menjalankan perintah agama dan menjauhi larangan-Nya (seperti korupsi/suap) dalam perilaku nyata sehari-hari."}, {"q": "Dalam rekrutmen anggota tim kreatif di sebuah instansi, seorang ketua panitia menyeleksi peserta murni berdasarkan kompetensi dan portofolio tanpa mempertimbangkan kesamaan asal daerah maupun latar belakang suku pelamar. Sikap objektif dan inklusif ketua panitia tersebut mencerminkan pengamalan Sila Ketiga butir...", "a": ["Mengembangkan persatuan Indonesia atas dasar Bhinneka Tunggal Ika", "Sanggup dan rela berkorban untuk kepentingan negara", "Memelihara ketertiban dunia berdasarkan kemerdekaan", "Suka menghargai hasil karya orang lain", "Memberikan kepercayaan kepada wakil-wakil rakyat"], "k": "A", "e": "Tidak membeda-bedakan suku, ras, asal daerah, maupun agama dalam memberikan kesempatan yang setara mencerminkan pengamalan Sila Ketiga butir ke-6: mengembangkan persatuan Indonesia atas dasar Bhinneka Tunggal Ika."}, {"q": "Ketika terjadi perbedaan pendapat antara warga dan pengelola pasar desa mengenai penataan lapak pedagang kaki lima, kepala desa mengundang perwakilan pedagang dan tokoh masyarakat untuk duduk bersama mencari jalan tengah yang tidak merugikan mata pencaharian pedagang sekaligus menjaga ketertiban jalan. Pendekatan ini selaras dengan Sila Keempat butir...", "a": ["Mengutamakan musyawarah dalam mengambil keputusan untuk kepentingan bersama yang diliputi oleh semangat kekeluargaan", "Memberikan kepercayaan kepada wakil-wakil yang dipercayai", "Sebagai warga negara setiap manusia mempunyai kedudukan yang sama", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan", "Suka bekerja keras demi kemajuan bersama"], "k": "A", "e": "Mengutamakan dialog musyawarah mufakat yang diliputi semangat kekeluargaan untuk mencari solusi bagi kepentingan bersama merupakan inti butir ke-3 dan ke-4 Sila Keempat."}, {"q": "Berdasarkan Ketetapan MPR Nomor I/MPR/2003, ke-45 butir pengamalan Pancasila terdistribusi secara spesifik pada masing-masing sila. Sila yang memiliki jumlah butir pengamalan paling banyak di antara kelima sila Pancasila adalah...", "a": ["Sila Pertama (7 butir)", "Sila Kedua (10 butir)", "Sila Ketiga (7 butir)", "Sila Keempat (10 butir)", "Sila Kelima (11 butir)"], "k": "E", "e": "Distribusi 45 butir Pancasila menurut Tap MPR No. I/MPR/2003 adalah: Sila ke-1 (7 butir), Sila ke-2 (10 butir), Sila ke-3 (7 butir), Sila ke-4 (10 butir), dan Sila ke-5 (11 butir). Jadi Sila Kelima memiliki butir terbanyak (11 butir)."}, {"q": "Seorang pemilik rumah mewah di sebuah jalan umum membangun pagar tambahan dan garasi permanen di atas bahu jalan serta saluran drainase publik sehingga menyulitkan kendaraan warga lain melintas dan menyebabkan banjir saat hujan. Tindakan pemilik rumah tersebut melanggar Sila Kelima Pancasila, khususnya butir...", "a": ["Tidak menggunakan hak milik untuk bertentangan dengan atau merugikan kepentingan umum", "Tidak menggunakan hak milik untuk usaha-usaha yang bersifat pemerasan terhadap orang lain", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan dan gaya hidup mewah", "Suka menghargai hasil karya orang lain", "Suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri"], "k": "A", "e": "Menggunakan aset atau bangunan pribadi dengan cara yang menyerobot fasilitas publik dan merugikan kenyamanan/keselamatan warga sekitar merupakan pelanggaran langsung terhadap butir ke-8 Sila Kelima: tidak menggunakan hak milik untuk bertentangan dengan atau merugikan kepentingan umum."}, {"q": "Di lingkungan sekolah maupun tempat kerja, tindakan perundungan (bullying), penyebaran ujaran kebencian, dan kekerasan verbal terhadap rekan yang dianggap lemah sangat dilarang karena melukai perasaan serta merusak keharmonisan sosial. Larangan menyakiti sesama tersebut selaras dengan Sila Kedua butir...", "a": ["Mengembangkan sikap saling mencintai sesama manusia", "Memelihara ketertiban dunia berdasarkan kemerdekaan", "Mengembangkan rasa cinta kepada tanah air dan bangsa", "Memberikan kepercayaan kepada wakil-wakil yang dipercayai", "Suka menghargai hasil karya orang lain"], "k": "A", "e": "Butir ke-3 Sila Kedua mengajarkan untuk mengembangkan sikap saling mencintai sesama manusia, yang diwujudkan dengan tidak menyakiti sesama baik secara fisik maupun verbal agar tercipta kehidupan yang rukun."}, {"q": "Setelah rapat anggota koperasi secara resmi memutuskan pembagian sisa hasil usaha (SHU) berdasarkan musyawarah mufakat, seorang anggota justru menyebarkan rumor negatif di luar forum untuk menghasut anggota lain agar menolak keputusan sah tersebut. Perilaku anggota tersebut bertentangan dengan Sila Keempat butir...", "a": ["Menghormati dan menjunjung tinggi setiap keputusan yang dicapai sebagai hasil musyawarah", "Memberikan kepercayaan kepada wakil-wakil yang dipercayai", "Sebagai warga negara setiap manusia mempunyai kedudukan yang sama", "Suka bekerja keras untuk memenuhi kebutuhan keluarga", "Mengembangkan rasa kebanggaan berkebangsaan Indonesia"], "k": "A", "e": "Setiap keputusan yang telah disepakati secara sah dalam forum musyawarah wajib dihormati dan dijunjung tinggi oleh seluruh peserta rapat, sesuai butir ke-5 Sila Keempat."}, {"q": "Partisipasi aktif warga masyarakat dalam kegiatan kerja bakti membangun jembatan penghubung antar-dusun, gerakan literasi desa, serta kegiatan bela negara di lingkungan masing-masing merupakan wujud nyata pengamalan Sila Kelima butir...", "a": ["Suka melakukan kegiatan dalam rangka mewujudkan kemajuan yang merata dan berkeadilan sosial", "Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan", "Suka menghargai hasil karya orang lain", "Agama menyangkut hubungan pribadi manusia dengan Tuhan", "Memelihara ketertiban dunia berdasarkan perdamaian abadi"], "k": "A", "e": "Terlibat aktif dalam berbagai kegiatan pembangunan sosial kemasyarakatan seperti kerja bakti dan bela negara demi kemajuan bersama yang merata merupakan contoh konkret butir ke-11 Sila Kelima."}, {"q": "Sebagai seorang ASN yang bertugas merancang program pemberdayaan ekonomi di wilayah multikultural, Anda mendapati adanya ketegangan kecil antar-kelompok warga terkait pembagian lapak bazar daerah. Langkah paling komprehensif yang mencerminkan integrasi nilai butir-butir Pancasila adalah...", "a": ["Mengadakan musyawarah terbuka dengan perwakilan semua kelompok secara kekeluargaan dan kepala dingin, menetapkan pembagian lapak secara adil tanpa diskriminasi suku/agama, serta mendorong kerja sama lintas kelompok agar semuanya dapat mandiri", "Membatalkan seluruh kegiatan bazar agar tidak memicu keributan di wilayah tersebut", "Memberikan prioritas lapak utama hanya kepada kelompok mayoritas agar kegiatan tetap berjalan lancar", "Menentukan pembagian lapak secara sepihak di ruang tertutup tanpa melibatkan perwakilan warga", "Menyerahkan seluruh pengelolaan lapak kepada satu pemodal besar agar lebih praktis"], "k": "A", "e": "Opsi A mengintegrasikan prinsip musyawarah kekeluargaan dengan kepala dingin (Sila ke-4 butir 3, 4, 8), sikap adil tanpa diskriminasi suku/agama (Sila ke-2 butir 2, Sila ke-3 butir 6, Sila ke-5 butir 2), serta pemberdayaan masyarakat agar mandiri (Sila ke-5 butir 5)."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 50 * 60; // 50 menit untuk 50 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 175;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI AMBANG BATAS (PASSING GRADE ≥ 175)' : '✕ BELUM MEMENUHI AMBANG BATAS (PASSING GRADE < 175)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>
