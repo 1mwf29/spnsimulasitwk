@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes Pancasila (50 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Pancasila (50 Soal &amp; Pembahasan Lengkap)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>50 soal pilihan ganda campuran (hafalan konsep &amp; studi kasus HOTS ala CAT BKN)</b> dari materi <i>Subtes Pancasila</i> yang mencakup konsep ideologi &amp; norma, sejarah perumusan Pancasila, kausalitas &amp; kedudukan Pancasila, pengamalan butir-butir sila dalam pelayanan publik, hingga makna lambang Garuda Pancasila.</p>
+        <div class="badge-info">
+          <span class="pill">50 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 50 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Passing Grade TWK: 175</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 250 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/50</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">50:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 50 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 50</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 250 Poin • Ambang Batas: 175)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (50)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Secara etimologis, istilah ideologi berasal dari bahasa Yunani yaitu 'idea' dan 'logos'. Dalam konteks kehidupan bernegara, suatu ideologi yang menempatkan prinsip materialisme sebagai dasar utama, menyangkal keberadaan jiwa rohani maupun Tuhan, memusatkan kekuasaan pada satu partai tunggal, serta meniadakan kepemilikan hak pribadi merupakan karakteristik dari ideologi...", "a": ["Liberalisme", "Sosialisme", "Fundamentalisme", "Marxisme (Komunisme)", "Nasionalisme"], "k": "D", "e": "Marxisme (Komunisme) berlandaskan prinsip materialisme yang menyangkal adanya jiwa rohani dan Tuhan, tidak mengakui hak milik pribadi, bercirikan sistem satu partai tunggal tanpa kelas golongan, serta bersifat otoriter dan monopolistik."}, {"q": "Sebuah negara menerapkan sistem ekonomi pasar bebas di mana pemerintah dilarang keras mencampuri urusan kepemilikan modal, kebebasan berekspresi setiap individu dijamin secara mutlak tanpa intervensi negara, dan kesetaraan diukur berdasarkan kebebasan bersaing tiap warga. Berdasarkan ciri-ciri tersebut, sistem negara tersebut menganut paham ideologi...", "a": ["Sosialisme", "Liberalisme", "Marxisme", "Fundamentalisme", "Nasionalisme"], "k": "B", "e": "Ideologi Liberalisme menekankan konsep kebebasan individual yang tinggi, kesetaraan kesempatan bagi setiap individu, serta pembatasan ketat agar hak dan kebebasan individu tidak dicampuri oleh negara."}, {"q": "Pemerintah negara X membatasi kepemilikan aset produksi skala besar oleh individu agar tidak terjadi ketimpangan sosial, mendorong kerja sama kolektif antarwarga sebagai makhluk sosial yang kreatif, serta menjadikan negara sebagai aktor utama dalam pemerataan keadilan ekonomi tanpa menghapus eksistensi agama. Paham yang diterapkan negara X mencerminkan ideologi...", "a": ["Marxisme (Komunisme)", "Liberalisme", "Sosialisme", "Fundamentalisme", "Kapitalisme"], "k": "C", "e": "Sosialisme memandang manusia sebagai makhluk kreatif yang mencapai kebahagiaan melalui kerja sama, membatasi hak milik pribadi demi kepentingan bersama, mendorong peran agama untuk kebersamaan, serta mengedepankan peran negara dalam pemerataan keadilan."}, {"q": "Seorang ASN menemukan dompet berisi uang tunai dan dokumen penting milik warga yang tertinggal di ruang pelayanan publik. Meskipun tidak ada kamera pengawas dan tidak ada saksi mata di sekitar lokasi, ASN tersebut merasakan dorongan batin bahwa menyimpan barang orang lain adalah perbuatan tidak jujur sehingga ia segera melaporkannya ke petugas keamanan untuk dikembalikan. Perilaku ASN tersebut mencerminkan kepatuhan terhadap...", "a": ["Norma hukum", "Norma kesopanan", "Norma kesusilaan", "Norma agama", "Norma adat istiadat"], "k": "C", "e": "Norma kesusilaan adalah peraturan hidup yang bersumber dari suara hati nurani manusia mengenai perilaku baik dan buruk berdasarkan kebenaran dan keadilan, sehingga tetap berlaku meski tidak ada pengawasan pihak luar."}, {"q": "Dalam sebuah musyawarah desa di daerah adat, seorang pemuda menyela pembicaraan para tetua dengan nada tinggi dan posisi duduk yang dianggap tidak pantas oleh masyarakat setempat. Akibatnya, ia mendapat teguran lisan dan sanksi sosial berupa pengucilan sementara dari pergaulan warga. Peristiwa tersebut menunjukkan pelanggaran terhadap...", "a": ["Norma hukum yang bersifat memaksa", "Norma kesopanan yang bersumber dari pergaulan dan adat", "Norma kesusilaan yang berasal dari kitab suci", "Norma konstitusional yang diatur undang-undang", "Norma doktriner yang ditetapkan penguasa negara"], "k": "B", "e": "Norma kesopanan adalah peraturan yang tumbuh dari kebiasaan, pergaulan masyarakat, maupun adat setempat yang mengatur hubungan antarmanusia di sekitarnya dengan sanksi berupa celaan, teguran, atau pengucilan sosial."}, {"q": "Rezim otoriter di negara Z mewajibkan seluruh lembaga pendidikan dan media massa menyiarkan doktrin tunggal yang dirumuskan langsung oleh penguasa. Segala bentuk perbedaan pandangan budaya dilarang, kritik terhadap kebijakan dianggap pengkhianatan, dan aturan ideologi tersebut langsung bersifat operasional hingga ke urusan privat warga. Kondisi di negara Z menunjukkan ciri dari...", "a": ["Ideologi terbuka karena mampu beradaptasi dengan kekuasaan", "Ideologi terbuka karena menggali nilai-nilai budaya masyarakat", "Ideologi tertutup karena bersifat totaliter, memaksakan kehendak penguasa, dan meniadakan pluralisme", "Ideologi tertutup karena isinya tidak langsung operasional", "Ideologi moderat karena menjaga stabilitas nasional"], "k": "C", "e": "Ideologi tertutup memiliki ciri bukan merupakan cita-cita masyarakat melainkan diciptakan dan dipaksakan oleh penguasa, bersifat totaliter mencakup seluruh bidang kehidupan, isinya langsung operasional dan otoriter, menguasai informasi dan pendidikan, serta meniadakan pluralisme."}, {"q": "Pancasila tetap relevan menjawab tantangan perkembangan teknologi digital dan globalisasi tanpa kehilangan jati diri bangsa karena nilai-nilai dasarnya bersumber dari kekayaan rohani, moral, dan budaya masyarakat Indonesia sendiri, menghargai kemajemukan, serta penjabarannya tidak kaku atau langsung operasional melainkan memerlukan penafsiran konstitusional sesuai zaman. Hal ini membuktikan bahwa Pancasila merupakan...", "a": ["Ideologi tertutup", "Ideologi terbuka", "Ideologi fundamentalis", "Ideologi liberal", "Ideologi doktriner"], "k": "B", "e": "Pancasila merupakan ideologi terbuka karena digali dari kekayaan rohani, moral, dan budaya masyarakat sendiri (bukan ciptaan penguasa), menghargai pluralitas, bersifat dinamis/fleksibel, dan nilai dasarnya tidak langsung operasional."}, {"q": "Secara harfiah, istilah Pancasila berasal dari bahasa Sanskerta, yakni 'Panca' yang berarti lima dan 'Sila' yang berarti dasar atau asas. Istilah tersebut pertama kali diperkenalkan secara terbuka untuk menyebut lima prinsip dasar negara Indonesia merdeka oleh Ir. Soekarno dalam sidang BPUPKI pada tanggal...", "a": ["29 Mei 1945", "31 Mei 1945", "1 Juni 1945", "22 Juni 1945", "18 Agustus 1945"], "k": "C", "e": "Ir. Soekarno memopulerkan istilah 'Pancasila' dalam pidatonya pada sidang pertama BPUPKI tanggal 1 Juni 1945, yang kemudian ditetapkan sebagai Hari Lahir Pancasila."}, {"q": "Pada masa persidangan pertama BPUPKI tanggal 29 Mei 1945, tokoh pergerakan nasional yang menyampaikan lima asas dasar negara secara lisan meliputi Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, dan Kesejahteraan Rakyat adalah...", "a": ["Ir. Soekarno", "Prof. Dr. Soepomo", "Drs. Moh. Hatta", "Mr. Muhammad Yamin", "Mr. Ahmad Soebardjo"], "k": "D", "e": "Pada tanggal 29 Mei 1945 dalam sidang pertama BPUPKI, Mr. Muhammad Yamin mengusulkan lima dasar negara yaitu: Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, dan Kesejahteraan Rakyat."}, {"q": "Perhatikan rumusan dasar negara berikut:\n1. Persatuan\n2. Kekeluargaan\n3. Keseimbangan lahir dan batin\n4. Musyawarah\n5. Keadilan rakyat\nRumusan lima dasar negara tersebut disampaikan pada tanggal 31 Mei 1945 oleh...", "a": ["Mr. Muhammad Yamin", "Prof. Dr. Soepomo", "Ir. Soekarno", "K.H. Wachid Hasyim", "Mr. A.A. Maramis"], "k": "B", "e": "Prof. Dr. Soepomo menyampaikan pidato usulan dasar negara pada sidang pertama BPUPKI tanggal 31 Mei 1945 dengan lima poin: Persatuan, Kekeluargaan, Keseimbangan lahir batin, Musyawarah, dan Keadilan rakyat."}, {"q": "Dalam pidatonya pada tanggal 1 Juni 1945 di hadapan sidang BPUPKI, Ir. Soekarno mengemukakan lima prinsip dasar negara yang urutannya berbeda dengan rumusan final Pancasila saat ini. Prinsip ketiga yang disampaikan Ir. Soekarno pada saat itu adalah...", "a": ["Kebangsaan Indonesia", "Internasionalisme atau peri kemanusiaan", "Mufakat atau demokrasi", "Kesejahteraan sosial", "Ketuhanan yang berkebudayaan / Ketuhanan Yang Maha Esa"], "k": "C", "e": "Urutan lima sila yang disampaikan Ir. Soekarno pada 1 Juni 1945 adalah: (1) Kebangsaan Indonesia, (2) Internasionalisme dan kemanusiaan, (3) Mufakat dan demokrasi, (4) Kesejahteraan sosial, dan (5) Ketuhanan Yang Maha Esa."}, {"q": "Rancangan Pembukaan Hukum Dasar yang disusun oleh Panitia Sembilan pada tanggal 22 Juni 1945 memiliki beberapa sebutan dari para tokoh perumus. Tokoh yang menyebut naskah kesepakatan luhur tersebut dengan istilah 'Gentlemen's Agreement' adalah...", "a": ["Ir. Soekarno", "Mr. Muhammad Yamin", "Sukiman Wirjosandjojo", "Drs. Moh. Hatta", "Abikoesno Tjokrosoejoso"], "k": "C", "e": "Hasil kerja Panitia Sembilan tanggal 22 Juni 1945 disebut 'Mukaddimah' oleh Ir. Soekarno, 'Piagam Jakarta' (Jakarta Charter) oleh Mr. Muhammad Yamin, dan 'Gentlemen's Agreement' oleh Sukiman Wirjosandjojo."}, {"q": "Menjelang pengesahan UUD 1945 pada tanggal 18 Agustus 1945, Drs. Moh. Hatta melakukan pendekatan persuasif kepada tokoh-tokoh Islam seperti Ki Bagus Hadikusumo dan K.H. Wachid Hasyim untuk mengubah tujuh kata pada sila pertama Piagam Jakarta menjadi 'Ketuhanan Yang Maha Esa' serta menghapus syarat presiden harus beragama Islam. Sikap para pendiri bangsa dalam peristiwa tersebut mencerminkan nilai...", "a": ["Individualisme dan kebebasan berpendapat", "Kompromi politik demi kekuasaan golongan mayoritas", "Mengutamakan persatuan dan kesatuan bangsa di atas kepentingan golongan", "Penyeragaman keyakinan agama demi stabilitas negara", "Dominasi kelompok nasionalis sekuler terhadap kelompok agama"], "k": "C", "e": "Perubahan rumusan sila pertama Piagam Jakarta dan syarat Presiden (Pasal 6 ayat 1) oleh PPKI pada 18 Agustus 1945 merupakan teladan kenegarawanan yang menempatkan persatuan, kesatuan, serta keutuhan bangsa dan negara di atas kepentingan golongan."}, {"q": "Secara historis, terdapat tiga rumusan dasar negara yang diberi nama Pancasila sebelum akhirnya ditetapkan secara final dan mengikat secara konstitusional dalam kehidupan bernegara pada tanggal...", "a": ["1 Juni 1945 oleh BPUPKI", "22 Juni 1945 oleh Panitia Sembilan", "17 Agustus 1945 oleh Soekarno-Hatta", "18 Agustus 1945 oleh PPKI", "29 Agustus 1945 oleh KNIP"], "k": "D", "e": "Tiga rumusan historis Pancasila adalah rumusan Ir. Soekarno (1 Juni 1945), rumusan Panitia Sembilan dalam Piagam Jakarta (22 Juni 1945), dan rumusan final pada Pembukaan UUD 1945 yang disahkan oleh PPKI pada tanggal 18 Agustus 1945."}, {"q": "Nilai-nilai ketuhanan, kemanusiaan, persatuan, musyawarah, dan keadilan sosial sejatinya bukanlah konsep impor dari bangsa asing, melainkan telah hidup dan dipraktikkan dalam adat kebiasaan, kebudayaan, serta agama-agama masyarakat Nusantara sejak berabad-abad silam. Dalam tinjauan kausalitas Notonagoro, hal ini merupakan asal mula Pancasila yang disebut...", "a": ["Causa formalis", "Causa materialis", "Causa efisien", "Causa finalis", "Causa prima"], "k": "B", "e": "Causa materialis (asal mula bahan) berarti nilai-nilai Pancasila berasal dari bangsa Indonesia sendiri yang terdapat dalam adat kebiasaan, kebudayaan, dan agama-agamanya."}, {"q": "Perhatikan peran dua lembaga sejarah berikut:\n1) BPUPKI merumuskan dan menyusun bangun konsep dasar negara ke dalam rancangan Pembukaan UUD 1945.\n2) PPKI mengesahkan rancangan tersebut pada 18 Agustus 1945 sehingga statusnya meningkat dari calon dasar negara menjadi dasar negara yang sah secara hukum.\nSecara berturut-turut, peran kedua lembaga tersebut menunjukkan...", "a": ["Causa materialis dan causa formalis", "Causa formalis dan causa efisien", "Causa efisien dan causa materialis", "Causa finalis dan causa formalis", "Causa materialis dan causa efisien"], "k": "B", "e": "Causa formalis (asal mula bentuk/bangun) merujuk pada perumusan bentuk Pancasila dalam Pembukaan UUD 1945 yang peran utamanya dijalankan BPUPKI. Causa efisien (asal mula karya) merujuk pada tindakan pengesahan oleh PPKI yang menjadikan Pancasila sah sebagai dasar negara."}, {"q": "Dalam merancang kebijakan penataan ruang kota dan program bantuan sosial, sebuah pemerintah daerah selalu merujuk pada nilai-nilai sila kelima Pancasila sebagai landasan yuridis dan pedoman penyelenggaraan pemerintahan. Pada saat bersamaan, warga masyarakat di daerah tersebut menjadikan nilai gotong royong dan toleransi Pancasila sebagai pedoman perilaku sehari-hari dalam bermasyarakat. Secara berturut-turut, kedua fenomena tersebut menunjukkan kedudukan Pancasila sebagai...", "a": ["Jiwa bangsa dan perjanjian luhur", "Dasar negara dan pandangan hidup bangsa (way of life)", "Pandangan hidup bangsa dan sumber dari segala sumber hukum", "Kepribadian bangsa dan ideologi negara", "Cita-cita luhur dan dasar negara"], "k": "B", "e": "Pancasila sebagai dasar negara (falsafah negara) berfungsi sebagai dasar dalam mengatur pemerintahan dan penyelenggaraan negara, sedangkan Pancasila sebagai pandangan hidup (way of life) berfungsi sebagai petunjuk arah seluruh kegiatan kehidupan masyarakat dalam berbagai bidang."}, {"q": "Ketika DPR dan Pemerintah menyusun suatu Rancangan Undang-Undang yang baru, seluruh pasal dan materi muatannya wajib digali dari serta tidak boleh bertentangan dengan nilai-nilai Pancasila. Apabila terdapat ketentuan yang menyimpang dari nilai Pancasila, peraturan tersebut kehilangan legitimasi filosofisnya. Hal ini menegaskan kedudukan Pancasila sebagai...", "a": ["Kepribadian bangsa Indonesia", "Perjanjian luhur bangsa Indonesia", "Sumber dari segala sumber hukum", "Jiwa bangsa Indonesia", "Cita-cita dan tujuan bangsa"], "k": "C", "e": "Pancasila sebagai sumber dari segala sumber hukum berarti Pancasila merupakan asal dan tempat setiap pembentuk hukum di Indonesia menimba unsur-unsur dasar serta ukuran nilai bagi setiap peraturan hukum yang dibuat."}, {"q": "Sikap mental, watak, dan tingkah laku khas bangsa Indonesia yang ramah, mengutamakan musyawarah, serta menjunjung tinggi semangat kekeluargaan sehingga membedakannya dari bangsa-bangsa lain di dunia merupakan perwujudan kedudukan Pancasila sebagai...", "a": ["Sumber dari segala sumber hukum", "Kepribadian bangsa Indonesia", "Dasar negara", "Perjanjian luhur", "Ideologi tertutup"], "k": "B", "e": "Pancasila sebagai kepribadian bangsa Indonesia berarti Pancasila tercermin dalam sikap mental dan tingkah laku bangsa Indonesia yang mempunyai ciri khas sehingga membedakannya dari bangsa lain."}, {"q": "Pancasila merupakan gagasan fundamental mengenai bagaimana hidup bernegara yang menjadi milik seluruh rakyat Indonesia, bukan milik suatu kelompok, golongan, ataupun rezim penguasa tertentu. Pernyataan tersebut merupakan makna kedudukan Pancasila sebagai...", "a": ["Ideologi negara", "Perjanjian luhur", "Jiwa bangsa", "Kepribadian bangsa", "Pandangan hidup"], "k": "A", "e": "Pancasila sebagai ideologi negara berarti Pancasila merupakan gagasan fundamental mengenai bagaimana hidup bernegara yang menjadi milik seluruh bangsa Indonesia, bukan milik negara atau rezim tertentu."}, {"q": "Di sebuah instansi pelayanan terpadu, jadwal rapat koordinasi rutin bertepatan dengan waktu ibadah siang hari bagi sebagian pegawai. Pimpinan unit kerja kemudian memutuskan menggeser jadwal rapat selama 45 menit agar seluruh pegawai dapat menjalankan ibadah sesuai keyakinannya dengan tenang sebelum rapat dimulai. Kebijakan pimpinan tersebut mencerminkan pengamalan Pancasila sila ke-1, khususnya butir...", "a": ["Membina kerukunan hidup di antara sesama umat beragama dan kepercayaan terhadap Tuhan Yang Maha Esa", "Mengembangkan sikap saling mencintai sesama manusia", "Mengutamakan musyawarah dalam mengambil keputusan untuk kepentingan bersama", "Menjaga keseimbangan antara hak dan kewajiban", "Menempatkan persatuan dan kesatuan di atas kepentingan pribadi"], "k": "A", "e": "Memberikan kesempatan beribadah dan menghormati pemeluk agama lain merupakan wujud pembinaan kerukunan hidup serta sikap hormat-menghormati antarumat beragama dan penganut kepercayaan terhadap Tuhan Yang Maha Esa (Sila ke-1)."}, {"q": "Ketika terjadi musibah banjir bandang di sebuah kabupaten yang mayoritas penduduknya berbeda agama dengan warga desa sebelah, para pemuda lintas iman dari desa sebelah segera membuka posko dapur umum dan mengevakuasi para lansia tanpa membeda-bedakan latar belakang keyakinan korban. Jika dilihat dari dimensi kemanusiaan universal dan penghormatan terhadap martabat korban, tindakan tersebut paling erat mencerminkan nilai...", "a": ["Ketuhanan Yang Maha Esa", "Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan", "Keadilan sosial bagi seluruh rakyat Indonesia"], "k": "B", "e": "Menolong korban bencana tanpa diskriminasi atas dasar harkat dan martabat manusia sebagai makhluk Tuhan Yang Maha Esa serta mengembangkan sikap saling mencintai sesama manusia merupakan inti pengamalan Sila ke-2 (Kemanusiaan yang Adil dan Beradab)."}, {"q": "Seorang kepala bidang di sebuah dinas kerap memperlakukan staf honorer dengan nada merendahkan dan memberikan beban kerja di luar batas kewajaran dibandingkan staf ASN lainnya, dengan anggapan bahwa status kepegawaian mereka lebih rendah. Perilaku kepala bidang tersebut bertentangan dengan pengamalan Pancasila sila kedua karena...", "a": ["Tidak mengutamakan musyawarah mufakat dalam pembagian tugas", "Tidak mengakui dan memperlakukan manusia sesuai harkat dan martabatnya serta bersikap semena-mena", "Melakukan pemerasan terhadap hak milik orang lain", "Mengutamakan kepentingan pribadi di atas keselamatan negara", "Menghalangi kebebasan beragama bawahannya"], "k": "B", "e": "Sila kedua mengajarkan untuk mengakui dan memperlakukan setiap manusia sesuai dengan harkat dan martabatnya sebagai makhluk Tuhan Yang Maha Esa, mengembangkan sikap tepa selira, dan tidak bersikap semena-mena terhadap orang lain."}, {"q": "Menjelang pelaksanaan proyek pembangunan jalan penghubung antardesa yang sangat dibutuhkan masyarakat luas, muncul penolakan dari segelintir pemilik lahan karena khawatir nilai komersial tempat usahanya terganggu. Setelah melalui dialog, para pemilik lahan akhirnya bersedia melepaskan sebagian lahannya sesuai ketentuan demi kelancaran akses ekonomi ribuan warga. Sikap para pemilik lahan tersebut mencerminkan pengamalan sila ke-3, yaitu...", "a": ["Suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri", "Mampu menempatkan persatuan, kesatuan, serta kepentingan bersama di atas kepentingan pribadi dan golongan", "Tidak memaksakan kehendak kepada orang lain dalam musyawarah", "Mengembangkan sikap saling tenggang rasa dan tepa selira", "Menjaga keseimbangan antara hak dan kewajiban"], "k": "B", "e": "Menempatkan persatuan, kesatuan, serta kepentingan dan keselamatan bersama/bangsa di atas kepentingan pribadi maupun golongan merupakan butir utama pengamalan Sila ke-3 (Persatuan Indonesia)."}, {"q": "Di tengah maraknya tren produk fesyen luar negeri, sekelompok desainer muda Indonesia berinovasi memadukan motif tenun tradisional dari berbagai daerah Nusantara ke dalam busana kerja modern hingga menembus pasar internasional. Upaya para desainer tersebut merupakan wujud nyata pengamalan Pancasila sila ke-3 berupa...", "a": ["Mengembangkan rasa kebanggaan berkebangsaan dan bertanah air Indonesia serta cinta tanah air", "Mengembangkan sikap adil terhadap sesama pelaku usaha", "Menghormati hak kekayaan intelektual negara lain", "Membina kerukunan antarumat beragama", "Mengutamakan musyawarah dalam menentukan tren pasar"], "k": "A", "e": "Melestarikan dan membanggakan produk budaya Nusantara merupakan wujud nyata mengembangkan rasa cinta kepada tanah air dan bangsa serta rasa kebanggaan berkebangsaan dan bertanah air Indonesia (Sila ke-3)."}, {"q": "Dalam rapat penentuan program prioritas desa, usulan seorang tokoh masyarakat tidak terpilih karena mayoritas peserta rapat menyepakati program sanitasi air bersih yang lebih mendesak bagi warga. Meski usulannya tidak diterima, tokoh tersebut tetap mendukung penuh pelaksanaan keputusan rapat dan mengajak warganya bergotong royong menyukseskannya. Sikap tokoh tersebut sesuai dengan nilai sila ke-4 Pancasila, yaitu...", "a": ["Sanggup dan rela berkorban untuk kepentingan negara apabila diperlukan", "Tidak memaksakan kehendak kepada orang lain dan menerima hasil musyawarah dengan semangat kekeluargaan", "Suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri", "Mengakui persamaan derajat setiap warga di hadapan hukum", "Menjaga keseimbangan antara hak dan kewajiban"], "k": "B", "e": "Sila ke-4 menekankan bahwa setiap warga memiliki kedudukan, hak, dan kewajiban yang sama, tidak boleh memaksakan kehendak kepada orang lain, serta mengutamakan musyawarah mufakat yang diliputi semangat kekeluargaan."}, {"q": "Seorang pejabat publik menggunakan wewenang jabatannya untuk memaksakan pengesahan anggaran proyek yang hanya menguntungkan perusahaan milik kerabatnya tanpa melalui pembahasan terbuka dengan tim anggaran. Jika ditinjau dari mekanisme pengambilan keputusan publik yang demokratis, tindakan pejabat tersebut melanggar prinsip sila ke-4 karena...", "a": ["Memaksakan kehendak sepihak dan mengabaikan musyawarah untuk kepentingan bersama", "Menggunakan hak milik pribadi untuk melakukan pemerasan", "Menimbulkan perpecahan antarsuku bangsa", "Tidak menghormati kebebasan beribadah pegawai", "Merendahkan martabat kemanusiaan secara fisik"], "k": "A", "e": "Mengabaikan proses musyawarah dalam pengambilan keputusan publik dan memaksakan kehendak sepihak merupakan pelanggaran langsung terhadap nilai-nilai Sila ke-4 Pancasila."}, {"q": "Sebuah lembaga sosial tidak hanya memberikan bantuan modal usaha tanpa bunga kepada para penyandang disabilitas dan warga prasejahtera, tetapi juga memberikan pelatihan keterampilan manajemen keuangan dan pemasaran digital hingga mereka mampu menjalankan usaha secara mandiri. Program pemberdayaan tersebut sangat selaras dengan pengamalan Pancasila sila ke-5, khususnya butir...", "a": ["Mengembangkan sikap saling tenggang rasa dan tepa selira", "Suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri", "Membina kerukunan hidup di antara sesama umat beragama", "Mengembangkan rasa cinta kepada tanah air dan bangsa", "Mengutamakan musyawarah dalam mengambil keputusan bersama"], "k": "B", "e": "Salah satu butir utama pengamalan Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia) adalah suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri (mandiri), bukan sekadar ketergantungan."}, {"q": "Pada saat terjadi kelangkaan bahan pokok akibat gangguan distribusi cuaca ekstrem, seorang pedagang besar sengaja menimbun berton-ton beras di gudangnya untuk kemudian dijual dengan harga berkali-kali lipat demi meraup keuntungan pribadi di atas kesulitan masyarakat. Tindakan pedagang tersebut bertentangan dengan pengamalan Pancasila sila ke-5 karena...", "a": ["Tidak mengembangkan sikap kebanggaan bertanah air Indonesia", "Menggunakan hak milik untuk usaha-usaha yang bersifat pemerasan dan merugikan kepentingan umum", "Memaksakan kehendak dalam forum musyawarah", "Tidak menghormati kebebasan beragama orang lain", "Melanggar norma kesopanan di lingkungan tempat tinggalnya"], "k": "B", "e": "Sila ke-5 Pancasila secara tegas melarang penggunaan hak milik untuk usaha-usaha yang bersifat pemerasan terhadap orang lain maupun perbuatan yang merugikan kepentingan umum."}, {"q": "Seorang warga negara selalu menuntut pemerintah menyediakan fasilitas infrastruktur jalan yang mulus dan layanan kesehatan gratis yang prima, namun di sisi lain ia kerap menghindari kewajiban membayar pajak kendaraan maupun pajak penghasilan secara jujur. Sikap warga tersebut mencerminkan ketidakseimbangan dalam mengamalkan Pancasila sila...", "a": ["Ketuhanan Yang Maha Esa", "Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan", "Keadilan sosial bagi seluruh rakyat Indonesia"], "k": "E", "e": "Menjaga keseimbangan antara pelaksanaan hak dan kewajiban merupakan salah satu prinsip pokok pengamalan Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia)."}, {"q": "Pada perisai di dada Burung Garuda Pancasila, sila pertama 'Ketuhanan Yang Maha Esa' dilambangkan dengan gambar bintang bersudut lima berwarna emas di atas perisai berwarna hitam. Warna hitam pada latar belakang bintang tersebut melambangkan...", "a": ["Keberanian dan semangat perjuangan bangsa", "Kesucian dan kemurnian jiwa manusia", "Warna alam atau warna asli yang menunjukkan bahwa Tuhan merupakan sumber dari segala sesuatu", "Kemakmuran dan kesejahteraan seluruh rakyat", "Persatuan dan kesatuan di tengah keberagaman"], "k": "C", "e": "Perisai berwarna hitam pada simbol bintang sila pertama melambangkan warna alam atau warna asli yang bermakna bahwa Tuhan Yang Maha Esa adalah sumber dari segala sesuatu dan telah ada sebelum segala sesuatu di dunia ini ada."}, {"q": "Rantai emas yang melingkar pada bagian kanan bawah perisai Garuda Pancasila terdiri atas mata rantai berbentuk segi empat dan lingkaran yang saling berkaitan tanpa putus. Mata rantai berbentuk segi empat dan lingkaran tersebut masing-masing melambangkan...", "a": ["Pemerintah dan rakyat yang saling mengawasi", "Laki-laki dan perempuan yang saling membutuhkan serta bersatu padu", "Wilayah daratan dan lautan Indonesia", "Generasi tua dan generasi muda penerus bangsa", "Hak asasi dan kewajiban asasi warga negara"], "k": "B", "e": "Mata rantai berbentuk segi empat melambangkan laki-laki dan mata rantai berbentuk lingkaran melambangkan perempuan. Keduanya saling berkaitan erat melambangkan hubungan antarmanusia yang saling membutuhkan, setara, dan perlu bersatu agar kuat seperti rantai."}, {"q": "Sila ketiga Pancasila 'Persatuan Indonesia' dilambangkan dengan pohon beringin berlatar putih pada perisai Garuda Pancasila. Makna filosofis akar tunjang yang menghunjam ke tanah serta sulur-sulur yang menjalar pada pohon beringin tersebut adalah...", "a": ["Kekuatan militer yang siap mempertahankan kedaulatan negara", "Satu kesatuan bangsa Indonesia yang kokoh menaungi seluruh keragaman suku, budaya, dan agama di Nusantara", "Kesejahteraan sandang dan pangan yang merata ke seluruh pelosok", "Proses musyawarah mufakat yang dilakukan secara turun-temurun", "Cahaya kerohanian yang menerangi seluruh rakyat Indonesia"], "k": "B", "e": "Pohon beringin merupakan pohon besar tempat berteduh dengan akar tunggal yang kuat menghunjam ke tanah (melambangkan kesatuan dan persatuan Indonesia) serta sulur-sulur yang menjalar ke segala arah (melambangkan keragaman suku, keturunan, dan budaya yang bernaung di bawah NKRI)."}, {"q": "Kepala banteng berlatar merah pada bagian kiri atas perisai Garuda Pancasila dipilih sebagai lambang sila keempat karena banteng merupakan hewan sosial yang suka berkumpul. Filosofi ini sejalan dengan budaya bangsa Indonesia dalam mengambil keputusan, yaitu...", "a": ["Mengutamakan suara terbanyak melalui pemungutan suara", "Berkumpul, bermusyawarah, dan berdiskusi secara kekeluargaan untuk melahirkan keputusan bersama", "Menyerahkan seluruh keputusan kepada pemimpin tertinggi", "Mengutamakan kecepatan bertindak tanpa perlu mendengarkan pendapat pihak lain", "Membentuk kelompok-kelompok kepentingan untuk bersaing secara bebas"], "k": "B", "e": "Banteng adalah hewan sosial yang gemar berkumpul; ketika berkumpul, mereka menjadi kuat dan sulit diserang. Hal ini melambangkan masyarakat Indonesia yang senantiasa berkumpul dan bermusyawarah untuk mengambil keputusan bersama secara bijaksana."}, {"q": "Sila kelima Pancasila 'Keadilan Sosial bagi Seluruh Rakyat Indonesia' dilambangkan dengan gambar padi dan kapas pada bagian kiri bawah perisai Garuda Pancasila. Penggunaan simbol padi dan kapas tersebut bermakna bahwa...", "a": ["Indonesia merupakan negara agraris yang bergantung pada ekspor pertanian", "Syarat utama tercapainya kemakmuran dan keadilan sosial adalah terpenuhinya kebutuhan dasar rakyat berupa pangan dan sandang secara merata", "Seluruh warga negara wajib bekerja di sektor pertanian dan tekstil", "Kekayaan alam Indonesia hanya boleh dikelola oleh koperasi petani", "Keadilan sosial hanya dapat terwujud apabila seluruh rakyat memiliki kekayaan yang sama persis"], "k": "B", "e": "Padi melambangkan pangan dan kapas melambangkan sandang yang merupakan kebutuhan pokok setiap manusia tanpa melihat status maupun kedudukannya, sebagai syarat utama terwujudnya kemakmuran dan keadilan sosial bagi seluruh rakyat."}, {"q": "Pada lambang negara Garuda Pancasila, burung garuda digambarkan berwarna kuning emas dengan kepala menoleh lurus ke sebelah kanan (dari sudut pandang burung garuda). Makna filosofis dari warna kuning emas dan arah menoleh ke kanan tersebut secara berturut-turut adalah...", "a": ["Kekayaan sumber daya alam dan kesiapan menghadapi ancaman dari timur", "Bangsa yang besar dan berjiwa sejati serta arah yang baik yang melambangkan dinamika dan semangat menjunjung tinggi nama baik bangsa", "Kejayaan masa lalu dan harapan masa depan yang gemilang", "Keberanian membela kebenaran dan kesucian hati nurani rakyat", "Kedaulatan maritim dan persatuan seluruh pulau di Nusantara"], "k": "B", "e": "Warna kuning emas pada Burung Garuda melambangkan bangsa yang besar dan berjiwa sejati (keagungan), sedangkan kepala yang menoleh ke kanan dianggap sebagai arah yang baik yang melambangkan dinamika dan semangat untuk menjunjung tinggi nama baik bangsa dan negara."}, {"q": "Jumlah bulu pada setiap bagian tubuh Burung Garuda Pancasila memiliki makna historis yang melambangkan tanggal Proklamasi Kemerdekaan Indonesia, 17 Agustus 1945. Pasangan bagian tubuh burung garuda dan jumlah bulunya yang tepat berikut ini adalah...", "a": ["Masing-masing sayap 19 helai dan leher 45 helai", "Pangkal ekor (di bawah perisai) 19 helai dan ekor 8 helai", "Ekor 17 helai dan pangkal ekor 8 helai", "Leher 19 helai dan masing-masing sayap 17 helai", "Masing-masing sayap 8 helai dan ekor 17 helai"], "k": "B", "e": "Jumlah bulu pada Garuda Pancasila melambangkan 17-8-1945, yaitu: 17 helai bulu pada masing-masing sayap, 8 helai bulu pada ekor, 19 helai bulu di bawah perisai/pangkal ekor, dan 45 helai bulu di leher."}, {"q": "Seorang pegawai loket pelayanan kependudukan mendapati seorang warga lanjut usia datang tanpa membawa fotokopi berkas persyaratan yang lengkap dan tampak kebingungan membaca alur pelayanan. Di saat bersamaan, antrean warga lain cukup panjang. Sikap pegawai tersebut yang paling mencerminkan pengamalan nilai-nilai Pancasila secara utuh adalah...", "a": ["Meminta warga lansia tersebut pulang terlebih dahulu agar tidak menghambat antrean warga lain yang sudah tertib", "Mendahulukan warga lansia tersebut dengan mengabaikan seluruh prosedur verifikasi dokumen", "Membantu menjelaskan kekurangan berkas dengan ramah, memfasilitasi bantuan pencetakan/fotokopi sesuai ketentuan layanan ramah rentan, serta tetap menjaga ketertiban antrean", "Menyuruh warga lansia tersebut meminta bantuan calo di luar kantor agar prosesnya lebih cepat", "Menutup loket sementara untuk mengurus berkas warga lansia tersebut secara pribadi"], "k": "C", "e": "Sikap membantu kelompok rentan (lansia) dengan penuh empati dan kesantunan mencerminkan Sila ke-2 (kemanusiaan yang adil dan beradab), sementara tetap mengikuti prosedur dan menjaga keadilan bagi pengantre lain mencerminkan Sila ke-5 (keadilan sosial)."}, {"q": "Di media sosial beredar pesan berantai yang memprovokasi masyarakat bahwa suatu kelompok agama tertentu akan melarang perayaan hari besar agama lain di sebuah wilayah. Sebagai ASN yang memegang teguh nilai-nilai Pancasila, langkah pertama dan paling tepat yang harus Anda lakukan adalah...", "a": ["Segera meneruskan pesan tersebut ke grup keluarga agar mereka waspada dan bersiap membela diri", "Membalas pesan tersebut dengan komentar emosional untuk membela kelompok tertentu", "Tidak menyebarkan informasi yang belum terverifikasi, memeriksa kebenaran fakta melalui kanal resmi, serta mengedukasi lingkungan sekitar untuk menjaga kerukunan", "Menutup seluruh akun media sosial dan bersikap apatis terhadap isu kerukunan umat beragama", "Melaporkan seluruh pengguna media sosial yang mengomentari unggahan tersebut ke pihak berwajib"], "k": "C", "e": "Menahan diri dari menyebarkan provokasi, melakukan tabayyun/verifikasi fakta, dan menjaga kerukunan antarumat beragama merupakan wujud pengamalan Sila ke-1 (kerukunan umat beragama) dan Sila ke-3 (menjaga persatuan dan kesatuan bangsa)."}, {"q": "Meskipun komposisi anggota PPKI pada tanggal 18 Agustus 1945 tidak dipilih melalui mekanisme pemilihan umum modern, Pancasila yang disahkan bersama UUD 1945 tetap memiliki legitimasi penuh sebagai konsensus nasional seluruh rakyat Indonesia yang tidak boleh diubah oleh siapa pun, termasuk oleh MPR hasil pemilu. Kedudukan Pancasila dalam konteks ini disebut sebagai...", "a": ["Perjanjian luhur bangsa Indonesia", "Causa materialis bangsa Indonesia", "Ideologi terbuka yang dapat diganti sewaktu-waktu", "Norma kesopanan masyarakat Nusantara", "Program kerja jangka panjang pemerintah"], "k": "A", "e": "Pancasila sebagai perjanjian luhur bangsa Indonesia berarti Pancasila merupakan kesepakatan dan konsensus final para pendiri bangsa (wakil-wakil rakyat Indonesia dalam PPKI) saat mendirikan negara yang mengikat seluruh generasi bangsa."}, {"q": "Dalam praktik demokrasi di Indonesia, kebebasan menyampaikan pendapat di muka umum (Sila ke-4) tidak boleh dilakukan dengan cara menghina keyakinan agama lain (Sila ke-1), merendahkan martabat sesama manusia (Sila ke-2), memicu disintegrasi bangsa (Sila ke-3), maupun merusak fasilitas umum milik masyarakat (Sila ke-5). Hal ini menunjukkan bahwa sila-sila Pancasila merupakan...", "a": ["Kumpulan prinsip yang berdiri sendiri dan dapat dipilih salah satunya saja", "Satu kesatuan sistem nilai yang bulat, utuh, dan saling menjiwai satu sama lain", "Aturan teknis yang hanya berlaku bagi pejabat penyelenggara negara", "Doktrin politik yang membatasi hak asasi warga negara secara mutlak", "Kesepakatan sementara yang dapat disesuaikan dengan kepentingan mayoritas"], "k": "B", "e": "Kelima sila Pancasila merupakan satu kesatuan organis dan hierarkis-piramidal yang saling mengualifikasi dan saling menjiwai, sehingga pengamalan satu sila tidak boleh bertentangan dengan sila-sila lainnya."}, {"q": "Sebuah korporasi besar berusaha memonopoli sumber mata air di suatu daerah pegunungan dan membatasi akses warga setempat untuk menggunakannya demi kepentingan komersial air minum kemasan. Kebijakan pemerintah daerah yang mencabut izin monopoli tersebut dan mengembalikan pengelolaan air untuk kebutuhan masyarakat luas mencerminkan perbedaan mendasar antara Pancasila dengan ideologi...", "a": ["Sosialisme yang mengutamakan pemerataan", "Liberalisme/Kapitalisme yang mengagungkan kebebasan modal individu tanpa batas", "Nasionalisme yang mengutamakan persatuan bangsa", "Fundamentalisme yang menjadikan agama sebagai hukum politik", "Kolektivisme yang menghargai kerja sama masyarakat"], "k": "B", "e": "Berbeda dengan Liberalisme yang membebaskan hak milik dan persaingan individu tanpa campur tangan negara, Pancasila (Sila ke-5) mengakui hak milik perorangan namun melarang penggunaannya untuk pemerasan atau merugikan kepentingan masyarakat luas."}, {"q": "Munculnya kelompok gerakan transnasional yang berupaya mengganti dasar negara Pancasila dengan sistem hukum politik berbasis tafsir tunggal agama tertentu serta menolak eksistensi negara bangsa (nation-state) pada hakikatnya merupakan bentuk ancaman ideologi yang mengarah pada paham...", "a": ["Liberalisme", "Sosialisme", "Fundamentalisme", "Nasionalisme", "Konstitusionalisme"], "k": "C", "e": "Fundamentalisme merupakan paham yang menetapkan tafsir agama tertentu secara kaku sebagai hukum politik formal dalam kehidupan bernegara modern, yang bertentangan dengan konsensus Pancasila dan Bhinneka Tunggal Ika."}, {"q": "Di suatu daerah, terdapat tradisi adat tertentu yang dalam pelaksanaannya ternyata melanggar ketentuan hukum pidana nasional dan membahayakan keselamatan jiwa warga. Sebagai aparatur pemerintah yang berpegang pada prinsip negara hukum dan nilai Pancasila, sikap yang paling tepat adalah...", "a": ["Membiarkan tradisi tersebut berjalan karena norma adat lebih tua daripada norma hukum", "Menegakkan norma hukum nasional yang bersifat memaksa dan mengikat demi melindungi keselamatan jiwa, disertai pendekatan dialogis kepada tokoh adat", "Membubarkan seluruh lembaga adat di daerah tersebut secara paksa", "Menyerahkan sepenuhnya penyelesaiannya kepada suara terbanyak tanpa memperhatikan undang-undang", "Mengubah undang-undang nasional agar menyesuaikan dengan tradisi lokal tersebut"], "k": "B", "e": "Norma hukum dibuat oleh penguasa negara dan bersifat memaksa serta mengikat seluruh warga negara demi ketertiban dan perlindungan HAM, sehingga harus ditegakkan secara adil melalui pendekatan yang beradab dan dialogis."}, {"q": "Jika membandingkan usulan dasar negara yang disampaikan oleh Mr. Muhammad Yamin (29 Mei 1945), Prof. Dr. Soepomo (31 Mei 1945), dan Ir. Soekarno (1 Juni 1945), ketiganya memiliki kesamaan gagasan pokok mengenai prinsip kerakyatan dan demokrasi permusyawaratan, meskipun diungkapkan dengan istilah yang berbeda. Istilah yang digunakan oleh Prof. Dr. Soepomo untuk prinsip tersebut adalah...", "a": ["Peri Kerakyatan", "Mufakat dan demokrasi", "Musyawarah", "Kedaulatan rakyat", "Permusyawaratan perwakilan"], "k": "C", "e": "Untuk prinsip sila keempat, Mr. Muhammad Yamin menggunakan istilah 'Peri Kerakyatan', Prof. Dr. Soepomo menggunakan istilah 'Musyawarah', dan Ir. Soekarno menggunakan istilah 'Mufakat dan demokrasi'."}, {"q": "Setelah sidang pertama BPUPKI berakhir pada 1 Juni 1945, dibentuklah panitia kecil yang bertugas mengumpulkan dan memeriksa usul-usul dari para anggota BPUPKI mengenai dasar negara sebelum akhirnya dibentuk Panitia Sembilan. Panitia kecil yang pertama kali dibentuk untuk menampung usulan anggota BPUPKI tersebut beranggotakan...", "a": ["5 orang (Panitia Lima)", "7 orang (Panitia Tujuh)", "8 orang (Panitia Delapan)", "9 orang (Panitia Sembilan)", "11 orang (Panitia Sebelas)"], "k": "C", "e": "Setelah Ir. Soekarno menyampaikan pidato Pancasila pada 1 Juni 1945, BPUPKI membentuk Panitia Delapan (diketuai Ir. Soekarno) untuk menampung dan menggolongkan usul-usul anggota BPUPKI, sebelum kemudian dibentuk Panitia Sembilan yang merumuskan Piagam Jakarta pada 22 Juni 1945."}, {"q": "Dalam Pembukaan UUD 1945 alinea keempat tercantum tujuan nasional bangsa Indonesia, yakni melindungi segenap bangsa, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, dan ikut melaksanakan ketertiban dunia untuk mewujudkan masyarakat yang adil dan makmur berdasarkan Pancasila. Hal ini selaras dengan kedudukan Pancasila sebagai...", "a": ["Cita-cita dan tujuan bangsa Indonesia", "Causa materialis bangsa Indonesia", "Norma kesusilaan individu", "Ideologi tertutup negara", "Aturan peralihan ketatanegaraan"], "k": "A", "e": "Pancasila sebagai cita-cita dan tujuan bangsa Indonesia bermakna bahwa cita-cita luhur yang hendak dicapai bangsa Indonesia adalah terwujudnya masyarakat yang berjiwa Pancasila (adil dan makmur material maupun spiritual)."}, {"q": "Dalam sebuah tim kerja proyek pemerintah, terdapat satu anggota tim yang paling junior namun berkontribusi paling besar dalam menyusun analisis data dan laporan akhir. Saat presentasi di hadapan pimpinan instansi, ketua tim menyebutkan secara jujur kontribusi anggota junior tersebut dan mengusulkannya mendapat apresiasi kinerja. Sikap ketua tim tersebut mencerminkan nilai Pancasila, khususnya...", "a": ["Mengembangkan sikap adil terhadap sesama dan menghormati hak serta hasil karya orang lain", "Mengembangkan rasa kebanggaan bertanah air Indonesia", "Membina kerukunan hidup antarumat beragama", "Sanggup dan rela berkorban untuk kepentingan negara", "Mengutamakan musyawarah mufakat dalam setiap keputusan"], "k": "A", "e": "Bersikap adil terhadap sesama, tidak merampas hasil karya/jerih payah orang lain, serta menghormati hak orang lain merupakan perwujudan nyata nilai Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia)."}, {"q": "Masuknya budaya konsumerisme dan gaya hidup individualistis yang berlebihan akibat arus globalisasi dapat menggerus semangat gotong royong dan kepedulian sosial masyarakat. Upaya paling tepat untuk membentengi generasi muda dari pengaruh negatif tersebut tanpa menutup diri dari kemajuan global adalah...", "a": ["Melarang seluruh akses informasi dan budaya asing masuk ke wilayah Indonesia", "Menjadikan Pancasila sebagai filter nilai (pandangan hidup) untuk menyaring budaya asing yang sesuai dengan kepribadian bangsa", "Mengganti sistem ekonomi Pancasila dengan sistem ekonomi pasar bebas sepenuhnya", "Membatasi jenjang pendidikan masyarakat agar tidak terpengaruh pemikiran luar", "Menerapkan pengawasan totaliter terhadap seluruh aktivitas pribadi warga negara"], "k": "B", "e": "Sebagai ideologi terbuka dan pandangan hidup bangsa (way of life), Pancasila berfungsi sebagai filter/penyaring nilai sehingga bangsa Indonesia tetap terbuka terhadap kemajuan ilmu pengetahuan dan budaya global yang positif tanpa kehilangan kepribadian bangsa."}, {"q": "Kedua kaki Burung Garuda Pancasila mencengkeram erat sehelai pita putih yang bertuliskan semboyan 'Bhinneka Tunggal Ika' dengan huruf berwarna hitam. Makna filosofis cengkeraman kaki Garuda pada pita tersebut dalam konteks kehidupan berbangsa dan bernegara adalah...", "a": ["Kekuatan militer negara harus selalu mengawasi pergerakan masyarakat daerah", "Bangsa Indonesia senantiasa menggenggam teguh prinsip persatuan dan kesatuan di atas segala perbedaan suku, agama, ras, dan antargolongan", "Hukum negara hanya berlaku bagi masyarakat yang memiliki kesamaan budaya", "Keberagaman budaya daerah harus dilebur menjadi satu budaya tunggal yang seragam", "Kedaulatan negara hanya bertumpu pada kesamaan bahasa daerah"], "k": "B", "e": "Pita bertuliskan 'Bhinneka Tunggal Ika' (berbeda-beda tetapi tetap satu jua) yang dicengkeram erat oleh Burung Garuda melambangkan tekad kuat bangsa Indonesia untuk selalu menjaga dan mempertahankan persatuan dan kesatuan di tengah kemajemukan."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 50 * 60; // 50 menit untuk 50 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 175;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI AMBANG BATAS (PASSING GRADE ≥ 175)' : '✕ BELUM MEMENUHI AMBANG BATAS (PASSING GRADE < 175)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>

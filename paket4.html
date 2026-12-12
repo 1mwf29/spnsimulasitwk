@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes UUD 1945 (50 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Undang-Undang Dasar 1945 (50 Soal &amp; Pembahasan Lengkap)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>50 soal pilihan ganda</b> lengkap dari modul <i>Subtes UUD 1945</i> yang mencakup makna alinea Pembukaan UUD 1945, hubungan Pancasila dengan UUD 1945, amandemen UUD 1945 I–IV, tata urutan perundang-undangan, hingga lembaga-lembaga ketatanegaraan.</p>
+        <div class="badge-info">
+          <span class="pill">50 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 50 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Passing Grade TWK: 175</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 250 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/50</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">50:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 50 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 50</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 250 Poin • Ambang Batas: 175)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (50)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Rangkaian peristiwa dan keadaan yang mendahului terbentuknya negara dan sekaligus yang merupakan rumusan dasar-dasar pemikiran yang menjadi latar belakang pendorong bagi kemerdekaan bangsa Indonesia dalam wujud terbentuknya negara Indonesia, hal ini sesuai dengan pembukaan UUD 1945 alinea...", "a": ["I", "I dan II", "I, II, dan III", "II dan IV", "IV"], "k": "C", "e": "Rangkaian isi dan makna yang terkandung pada setiap alinea dalam Pembukaan UUD 1945 melukiskan rangkaian peristiwa dan keadaan yang berkaitan dengan berdirinya negara Indonesia: (a) Alinea I, II, dan III merupakan rangkaian peristiwa dan keadaan yang menjadi latar belakang pendorong bagi kemerdekaan kebangsaan Indonesia dalam wujud terbentuknya negara Indonesia; sedangkan (b) Alinea IV merupakan ekspresi dari peristiwa dan keadaan setelah negara Indonesia terwujud."}, {"q": "Bagian dari pembukaan UUD 1945 yang mengandung hubungan kausal organis dengan batang tubuh UUD 1945 terdapat pada alinea...", "a": ["I", "II", "III", "IV", "II dan III"], "k": "D", "e": "Hubungan kausal merupakan penyebab keberadaan batang tubuh UUD 1945, sedangkan organis artinya batang tubuh dan Pembukaan UUD 1945 tidak dapat terpisahkan. Bagian Pembukaan UUD 1945 yang mengandung hubungan kausal organis dengan batang tubuh UUD 1945 terdapat pada alinea ke-IV."}, {"q": "Pengakuan hak asasi sosial yang berupa keadilan dan pengakuan hak asasi ekonomi yang berupa kemakmuran dan kesejahteraan merupakan makna yang terkandung pada alinea pembukaan UUD 1945...", "a": ["I", "II", "III", "IV", "I dan II"], "k": "B", "e": "Makna yang terkandung pada alinea Pembukaan UUD 1945 meliputi: Alinea I memuat pengakuan hak asasi kebebasan/kemerdekaan semua bangsa dari penjajahan; Alinea II memuat pengakuan hak asasi sosial berupa keadilan dan hak asasi ekonomi berupa kemakmuran dan kesejahteraan; Alinea III memuat hak kodrat anugerah Tuhan YME; dan Alinea IV memuat tujuan serta dasar negara."}, {"q": "Di dalam batang tubuh UUD 1945 terdapat beberapa ketentuan yang mengatur persamaan derajat manusia yang dicantumkan sebagai hak dan kewajiban warga negara. Setiap warga negara memiliki kedudukan yang sama dalam hukum dan pemerintahan terdapat dalam...", "a": ["Pasal 27 ayat 1", "Pasal 27 ayat 2", "Pasal 28", "Pasal 29 ayat 1", "Pasal 29 ayat 2"], "k": "A", "e": "Pasal 27 ayat (1) UUD 1945 berbunyi: \"Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya.\""}, {"q": "Sebelum memangku jabatannya, Presiden dan Wakil Presiden bersumpah menurut agama, atau berjanji dengan sungguh-sungguh di hadapan Majelis Permusyawaratan Rakyat atau Dewan Perwakilan Rakyat. Sumpah dan janji Presiden dan Wakil Presiden tersebut dalam UUD 1945 pasal ...", "a": ["Pasal 8", "Pasal 9 ayat 1", "Pasal 9 ayat 2", "Pasal 10", "Pasal 11 ayat 1"], "k": "B", "e": "Berdasarkan Pasal 9 ayat (1) UUD 1945, sebelum memangku jabatannya, Presiden dan Wakil Presiden bersumpah menurut agama, atau berjanji dengan sungguh-sungguh di hadapan Majelis Permusyawaratan Rakyat atau Dewan Perwakilan Rakyat."}, {"q": "Pasal mengenai Badan Pengawas Keuangan (BPK) diatur dalam UUD 1945 bab...", "a": ["Bab V", "Bab VI", "Bab VII", "Bab VIII", "Bab IX"], "k": "D", "e": "Sebelum amandemen, ketentuan mengenai Badan Pemeriksa Keuangan diatur dalam BAB VIII (Hal Keuangan) Pasal 23 ayat (5), dan setelah amandemen UUD 1945 diatur tersendiri dalam Bab VIIIA tentang Badan Pemeriksa Keuangan (Pasal 23E, 23F, dan 23G)."}, {"q": "Pasal-pasal yang ada dalam UUD 1945 adalah penjabaran dari pokok-pokok pikiran yang ada dalam pembukaan UUD 1945 dan Pancasila. Berikut ini yang merupakan contoh pasal yang merupakan penjabaran sila ke-3 Pancasila adalah...", "a": ["Pasal 24, pasal 29, dan pasal 28 UUD 1945", "Pasal 18, pasal 35, dan pasal 36 UUD 1945", "Pasal 2, pasal 11, dan pasal 24 UUD 1945", "Pasal 32, pasal 33, dan pasal 34 UUD 1945", "Pasal 1, pasal 4, dan pasal 9 UUD 1945"], "k": "B", "e": "Penjabaran sila-sila Pancasila dalam UUD 1945 antara lain: Sila ke-1 (Pasal 29), Sila ke-2 (pasal-pasal HAM), Sila ke-3 Persatuan Indonesia dijabarkan dalam Pasal 1 ayat (1), Pasal 18, Pasal 35 (bendera), dan Pasal 36 (bahasa), Sila ke-4 (Pasal 2–24), dan Sila ke-5 (Pasal 33 dan 34)."}, {"q": "Bunyi dari pasal 33 ayat 3 UUD 1945 sesuai dengan pengamalan Pancasila sila...", "a": ["ke-1", "ke-2", "ke-3", "ke-4", "ke-5"], "k": "E", "e": "Pasal 33 ayat (3) UUD 1945 berbunyi: \"Bumi dan air dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat.\" Ketentuan ini mencerminkan pengamalan sila ke-5 Pancasila (Keadilan Sosial bagi Seluruh Rakyat Indonesia)."}, {"q": "Hubungan Pancasila dengan Undang-Undang Dasar Negara RI 1945 secara formal yang tidak benar berikut ini adalah...", "a": ["Pembukaan UUD 1945, berdasarkan pengertian ilmiah, merupakan pokok kaidah negara yang fundamental", "Pembukaan UUD 1945 intinya adalah Pancasila", "Pancasila mengandung hakikat, sifat, dan kedudukan sebagai pokok kaidah negara yang fundamental", "Rumusan Pancasila sebagai dasar negara RI terdapat dalam pembukaan UUD 1945", "Pancasila dan UUD 1945 sebagai sumber dasar filsafat dan pandangan hidup masyarakat Indonesia"], "k": "E", "e": "Secara formal, Pancasila adalah dasar filsafat dan pandangan hidup bangsa Indonesia yang rumusan resminya tercantum dalam Pembukaan UUD 1945 (pokok kaidah negara yang fundamental), sedangkan UUD 1945 merupakan hukum dasar tertulis (konstitusi), bukan sumber dasar filsafat."}, {"q": "Pembukaan Undang-Undang Dasar 1945 memiliki kedudukan yang sangat penting bagi kelangsungan hidup bangsa Indonesia sehingga tidak bisa diubah baik secara formal maupun material. Berikut ini yang bukan merupakan kedudukan hakiki pembukaan Undang-Undang Dasar 1945 adalah...", "a": ["Pembukaan Undang-Undang Dasar 1945 memiliki kedudukan sebagai pernyataan kemerdekaan yang terperinci.", "Pembukaan Undang-Undang Dasar 1945 sebagai pengejawantahan dari kesadaran dan cita-cita hukum serta cita-cita moral bagi negara Indonesia.", "Pembukaan Undang-Undang Dasar 1945 memuat sendi-sendi mutlak bagi kehidupan negara, yaitu tujuan negara, bentuk negara, asas kerohanian negara, dan pernyataan tentang pembentukan UUD.", "Pembukaan UUD 1945 mengandung adanya pengakuan terhadap hukum kodrat, hukum Tuhan, dan adanya hukum moral.", "Pembukaan UUD 1945 memiliki kedudukan yang kuat serta tidak berubah dan melekat kepada kepribadian hidup bangsa."], "k": "E", "e": "Kedudukan hakiki Pembukaan UUD 1945 meliputi: pernyataan kemerdekaan yang terperinci, pengejawantahan kesadaran serta cita-cita hukum dan moral bangsa, memuat sendi-sendi mutlak kehidupan negara, serta pengakuan hukum kodrat, hukum Tuhan, dan hukum etis/moral. Pernyataan pada opsi E merujuk pada kedudukan Pancasila sebagai dasar negara."}, {"q": "Pasal-pasal yang diubah pada amandemen UUD 1945 yang pertama antara lain adalah...", "a": ["Pasal 5, pasal 7, pasal 9, pasal 13, pasal 14, pasal 15, pasal 17, pasal 20, dan pasal 21", "Pasal 18, pasal 18A, pasal 18B, pasal 19, pasal 20, pasal 20A, pasal 22A, pasal 22B, dan bab IXA", "Pasal 1, pasal 3, pasal 6, pasal 6A, pasal 7A, pasal 7B, pasal 7C, pasal 8, pasal 11, pasal 17, dan bab VIIA", "Pasal 2, pasal 6A, pasal 8, pasal 11, pasal 16, pasal 23B, pasal 23D, pasal 24, pasal 31, dan pasal 32", "Pasal 25E, bab X, pasal 26, pasal 27, bab XA, pasal 28A, dan pasal 28B"], "k": "A", "e": "Amandemen Pertama UUD 1945 (disahkan pada Sidang Umum MPR tanggal 19 Oktober 1999) mengubah 9 pasal, yaitu Pasal 5, Pasal 7, Pasal 9, Pasal 13, Pasal 14, Pasal 15, Pasal 17, Pasal 20, dan Pasal 21."}, {"q": "Inti perubahan UUD 1945 pada amandemen yang keempat antara lain berfokus pada...", "a": ["Pergeseran kekuasaan Presiden karena dipandang terlampau besar", "Pemerintah daerah, DPR dan kewenangannya, hak asasi manusia, lambang negara, dan lagu kebangsaan", "Bentuk dan kedaulatan negara, kewenangan MPR, kepresidenan, keuangan negara, dan kekuasaan kehakiman", "Penggantian Presiden, pernyataan perang, perdamaian dan perjanjian, mata uang, bank sentral, pendidikan, dan kebudayaan", "Penambahan lembaga-lembaga ketatanegaraan yang baru seperti BPK dan KPK"], "k": "D", "e": "Inti perubahan pada Amandemen Keempat UUD 1945 (1–11 Agustus 2002) meliputi keanggotaan MPR (terdiri atas DPR dan DPD), penggantian Presiden/Wapres, pernyataan perang, perdamaian, dan perjanjian, mata uang, bank sentral, pendidikan, kebudayaan, perekonomian nasional, dan kesejahteraan sosial."}, {"q": "Amandemen UUD 1945 yang ketiga ditetapkan melalui Surat Ketetapan MPR pada tanggal...", "a": ["19 Oktober 2001", "18 Agustus 2001", "10 November 2001", "10 Agustus 2001", "18 Desember 2001"], "k": "C", "e": "Amandemen Ketiga UUD 1945 dirumuskan dalam Sidang Tahunan MPR 1–9 November 2001 dan disahkan/ditetapkan pada tanggal 10 November 2001."}, {"q": "Hal mengenai bendera nasional Indonesia diatur oleh UUD 1945 pasal...", "a": ["31", "32", "33", "34", "35"], "k": "E", "e": "Ketentuan mengenai bendera nasional Indonesia diatur dalam Pasal 35 UUD 1945 yang berbunyi: \"Bendera Negara Indonesia ialah Sang Merah Putih.\""}, {"q": "Sebelum Majelis Permusyawaratan Rakyat dan Dewan Pertimbangan Agung dibentuk menurut Undang-Undang Dasar, segala kekuasaannya dijalankan oleh...", "a": ["Presiden dan MPR terdapat dalam aturan peralihan no. I", "Presiden dibantu Komite Nasional terdapat dalam aturan peralihan no. IV", "MPR dan DPR terdapat dalam aturan peralihan no. II", "DPR dan Komite Nasional terdapat dalam aturan peralihan no. III", "MPRS dan MA terdapat dalam aturan peralihan no. IV"], "k": "B", "e": "Dalam Aturan Peralihan Pasal IV UUD 1945 (sebelum amandemen) dinyatakan bahwa sebelum Majelis Permusyawaratan Rakyat, Dewan Perwakilan Rakyat, dan Dewan Pertimbangan Agung dibentuk menurut Undang-Undang Dasar ini, segala kekuasaannya dijalankan oleh Presiden dengan bantuan sebuah komite nasional."}, {"q": "Berikut ini adalah makna dan isi dari pembukaan UUD 1945 alinea pertama, kecuali...", "a": ["Pernyataan subjektif bangsa Indonesia untuk menentang dan menghapus penjajahan di atas dunia", "Pernyataan objektif bangsa Indonesia bahwa penjajahan tidak sesuai dengan perikemanusiaan dan perikeadilan", "Adanya momentum yang harus dapat dimanfaatkan untuk menyatakan kemerdekaan", "Pemerintahan Indonesia mendukung kemerdekaan bagi suatu bangsa untuk berdiri sendiri", "Keteguhan bangsa Indonesia dalam membela kemerdekaan melawan penjajah dalam segala bentuknya"], "k": "C", "e": "Adanya momentum yang harus dimanfaatkan untuk menyatakan kemerdekaan merupakan makna yang terkandung pada Pembukaan UUD 1945 alinea kedua (\"Dan perjuangan pergerakan kemerdekaan Indonesia telah sampailah kepada saat yang berbahagia...\"), bukan alinea pertama."}, {"q": "Peraturan pembuatan perundang-undangan di Indonesia secara yuridis harus memuat beberapa hal berikut ini, kecuali...", "a": ["Adanya kewenangan dari pembuat peraturan perundang-undangan", "Adanya kesesuaian antara jenis dan materi muatan peraturan perundang-undangan", "Tidak bertentangan dengan cita-cita moral dan cita-cita hukum sebagaimana diamanatkan oleh Pancasila", "Mengikuti cara-cara atau prosedur tertentu", "Tidak bertentangan dengan peraturan perundang-undangan yang lebih tinggi tingkatannya"], "k": "C", "e": "Secara yuridis (formal-positif), syarat pembentukan peraturan perundang-undangan meliputi: kewenangan lembaga pembuat, kesesuaian jenis dan materi muatan, mengikuti tata cara/prosedur tertentu, dan tidak bertentangan dengan peraturan yang lebih tinggi. Tidak bertentangan dengan cita-cita moral Pancasila merupakan landasan filosofis."}, {"q": "Menurut Undang-Undang No. 12 tahun 2011 tentang pembentukan peraturan perundang-undangan, tata peraturan perundang-undangan di Indonesia diatur dari atas ke bawah dengan urutan sebagai berikut, yaitu...", "a": ["UUD 1945, TAP MPR, Perpu, Peraturan Pemerintah, Perpres, Perda Provinsi, dan Perda Kabupaten", "UUD 1945, Perpres, TAP MPR, Peraturan pemerintah, Perpu, Perda Provinsi, dan Perda Kabupaten", "TAP MPR, UUD 1945, Perpres, Peraturan Pemerintah, Perpu, Perda Provinsi, dan Hukum Adat", "Pancasila, UUD 1945, TAP MPR, Perpu, Perpres, Peraturan Pemerintah, dan Perda", "UUD 1945, TAP MPR, Perpu, Peraturan Pemerintah, Perpres, Perda, dan Hukum Adat"], "k": "A", "e": "Berdasarkan Pasal 7 ayat (1) UU No. 12 Tahun 2011, jenis dan hierarki peraturan perundang-undangan dari atas ke bawah adalah: UUD NRI Tahun 1945, Ketetapan MPR, UU/Perpu, Peraturan Pemerintah (PP), Peraturan Presiden (Perpres), Peraturan Daerah Provinsi, dan Peraturan Daerah Kabupaten/Kota."}, {"q": "Berikut ini yang merupakan perubahan wewenang pada DPR setelah terjadinya amandemen adalah...", "a": ["Memberikan persetujuan atas Perpu", "Memberikan persetujuan atas anggaran belanja negara", "Meminta MPR untuk mengadakan sidang istimewa guna meminta pertanggungjawaban Presiden", "Menetapkan APBN bersama Presiden dengan memperhatikan pertimbangan DPD", "DPR berwenang memilih anggota-anggota BPK dan tiga hakim pada Mahkamah Konstitusi"], "k": "D", "e": "Setelah amandemen UUD 1945 (Pasal 23 ayat 2), DPR bersama Presiden membahas dan menetapkan APBN dengan memperhatikan pertimbangan Dewan Perwakilan Daerah (DPD)."}, {"q": "Kekuasaan Pemerintahan Indonesia menurut Undang-Undang Dasar pasal 1 sampai 16 dan pasal 19 sampai dengan pasal 23 ayat 1 dan ayat 5, serta pasal 24 diatur sebagai berikut ini, yaitu...", "a": ["Kekuasaan untuk menjalankan perundang-undangan negara atau kekuasaan legislatif dilakukan oleh pemerintah", "Kekuasaan untuk memberikan pertimbangan kenegaraan pada pemerintah atau kekuasaan yudikatif dilaksanakan oleh DPA", "Kekuasaan membentuk perundang-undangan negara atau kekuasaan eksekutif dilakukan oleh DPR", "Kekuasaan untuk mengadakan pemeriksaan keuangan negara atau kekuasaan eksaminatif dilakukan oleh BPK", "Kekuasaan untuk mempertahankan undang-undang negara atau kekuasaan inspektif dilakukan oleh MK"], "k": "D", "e": "Pembagian kekuasaan negara dalam UUD 1945: (1) Eksekutif (menjalankan UU) oleh Pemerintah/Presiden, (2) Legislatif (membentuk UU) oleh DPR, (3) Eksaminatif/inspektif (pemeriksaan keuangan negara) oleh BPK, (4) Yudikatif (kehakiman) oleh MA dan MK, serta (5) Konsultatif (sebelum amandemen) oleh DPA."}, {"q": "Selama Orde Baru, UUD 1945 menjadi sangat \"sakral\", dan diatur melalui sejumlah aturan, salah satunya berbunyi: Majelis bertekad untuk mempertahankan UUD 1945, tidak berkehendak akan membuat perubahan terhadapnya, yang ditetapkan dengan...", "a": ["Keputusan No. I/MPR/1983", "Keputusan No. IV/MPR/1983", "Undang-Undang Nomor 5 Tahun 1985", "Keputusan No. V/MPR/1983", "Undang-Undang Nomor 32 Tahun 1985"], "k": "A", "e": "Selama Orde Baru, ketetapan bahwa Majelis Permusyawaratan Rakyat bertekad mempertahankan UUD 1945 dan tidak berkehendak mengubahnya diatur dalam Ketetapan/Keputusan MPR No. I/MPR/1983 (dilanjutkan dengan TAP MPR No. IV/MPR/1983 tentang Referendum dan UU No. 5 Tahun 1985)."}, {"q": "Berikut ini yang bukan merupakan pasangan pasal dan perubahannya pada amandemen UUD 1945 yang pertama adalah...", "a": ["Pasal 5 ayat 1, \"Presiden berhak mengajukan rancangan undang-undang kepada DPR.\"", "Pasal 7, \"Presiden dan Wakil Presiden memegang jabatan selama lima tahun, dan sesudahnya dapat dipilih kembali dalam jabatan yang sama, hanya untuk satu kali masa jabatan.\"", "Pasal 15, \"Presiden memberi gelar, tanda jasa, dan lain-lain tanda kehormatan yang diatur dengan undang-undang.\"", "Pasal 20 ayat 1, \"Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.\"", "Pasal 17 ayat 2, \"Para menteri diangkat dan diberhentikan oleh Presiden.\""], "k": "D", "e": "Rumusan \"Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar\" merupakan bunyi Pasal 1 ayat (2) pada Amandemen Ketiga, bukan Pasal 20 ayat (1) (yang berbunyi: \"Dewan Perwakilan Rakyat memegang kekuasaan membentuk undang-undang\")."}, {"q": "Bab XI dalam UUD 1945 berisi tentang...", "a": ["Pertahanan dan Keamanan Negara", "Agama", "Bendera dan Bahasa", "Pendidikan", "Kesejahteraan Sosial"], "k": "B", "e": "Bab XI dalam UUD 1945 berjudul \"Agama\" yang terdiri atas Pasal 29 ayat (1) dan ayat (2)."}, {"q": "Untuk mencapai kesejahteraan dan kemakmuran bersama, berdasarkan pasal 33 ayat 3, negara memiliki hak untuk...", "a": ["Hak untuk mewajibkan setiap warga negara untuk ikut serta dalam upaya pembelaan hukum", "Hak negara untuk ditaati hukum dan pemerintahannya", "Hak negara untuk menguasai bumi, air, dan kekayaan untuk kepentingan rakyatnya", "Hak negara untuk mencetak uang dan menentukan mata uang sebagai alat tukar dalam masyarakat", "Hak negara untuk mengadakan pinjaman paksa kepada warga negara (obligasi, sanering uang, devaluasi nilai mata uang)"], "k": "C", "e": "Pasal 33 ayat (3) UUD 1945 menegaskan bahwa bumi dan air dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat."}, {"q": "Berikut ini yang bukan merupakan isi dari pasal 28H (ayat 1-4) UUD 1945 adalah...", "a": ["Hak hidup sejahtera", "Hak untuk bertempat tinggal", "Hak untuk mendapatkan lingkungan hidup yang baik dan sehat", "Hak atas jaminan sosial", "Hak memperoleh pelayanan kesehatan"], "k": "D", "e": "Pasal 28H ayat (1) UUD 1945 menyebutkan: \"Setiap orang berhak hidup sejahtera lahir dan batin, bertempat tinggal, dan mendapatkan lingkungan hidup yang baik dan sehat serta berhak memperoleh pelayanan kesehatan.\" (Dalam modul/soal ini, opsi D menjadi pengecualian jika merujuk khusus pada ayat 1, meskipun ayat 3 juga menyebut jaminan sosial)."}, {"q": "Berdasarkan UUD 1945 pasal 13 ayat 3 mengenai Duta dan Konsul, Presiden menerima penempatan duta negara lain dengan memperhatikan pertimbangan dari...", "a": ["DPR", "MPR", "MA", "MK", "DPA"], "k": "A", "e": "Pasal 13 ayat (3) UUD 1945 hasil amandemen pertama menyatakan bahwa Presiden menerima penempatan duta negara lain dengan memperhatikan pertimbangan Dewan Perwakilan Rakyat (DPR)."}, {"q": "Hasil perubahan UUD 1945 yang ketiga dilaksanakan pada tanggal 9 November 2001, menambah jumlah pasal dalam pasal 24 tentang kekuasaan kehakiman, yaitu...", "a": ["Pasal 24A dan 24B", "Pasal 24B dan 24C", "Pasal 24C dan 24D", "Pasal 24D dan 24E", "Pasal 24E dan 24F"], "k": "B", "e": "Pada Amandemen Ketiga UUD 1945 (November 2001), ketentuan tentang Kekuasaan Kehakiman ditambah dengan pasal-pasal baru mengenai Mahkamah Agung (Pasal 24A), Komisi Yudisial (Pasal 24B), dan Mahkamah Konstitusi (Pasal 24C)."}, {"q": "Pembukaan Undang-Undang Dasar 1945 memuat sendi-sendi mutlak bagi kehidupan negara, yaitu tujuan negara, bentuk negara, asas kerohanian negara, dan pernyataan tentang pembentukan UUD merupakan kedudukan pembukaan UUD 1945 yang terdapat dalam alinea...", "a": ["I", "II", "III", "IV", "I, II, dan III"], "k": "D", "e": "Sendi-sendi mutlak kehidupan negara yang meliputi tujuan negara, bentuk negara Republik yang berkedaulatan rakyat, asas kerohanian negara (Pancasila), serta pernyataan penyusunan kemerdekaan dalam suatu Undang-Undang Dasar tercantum secara lengkap dalam Pembukaan UUD 1945 alinea ke-IV."}, {"q": "Kedudukan dan fungsi UUD 1945 dalam kehidupan berbangsa dan bernegara di Indonesia adalah sebagai berikut, kecuali...", "a": ["Memiliki kekuatan yang mengikat seluruh lapisan masyarakat Indonesia.", "Memuat aturan-aturan dasar.", "Sebagai hukum tertinggi.", "Sesuai dengan kenyataan dan kebutuhan masyarakat.", "Sebagai sumber hukum."], "k": "D", "e": "Kedudukan dan fungsi UUD 1945 dalam sistem ketatanegaraan meliputi: memiliki kekuatan hukum yang mengikat seluruh warga negara dan penyelenggara negara, memuat aturan-aturan dasar ketatanegaraan, sebagai hukum dasar tertulis tertinggi, serta sebagai sumber hukum bagi peraturan perundang-undangan di bawahnya."}, {"q": "Perhatikan pernyataan berikut ini!\n1. Bentuk negara kesatuan dengan prinsip otonomi yang luas\n2. Kabinet atau menteri diangkat oleh Presiden dan bertanggung jawab kepada Presiden\n3. Parlemen terdiri atas dua (bikameral), yaitu DPR dan DPD\n4. Kebijakan pemerintahan berpusat penuh pada lembaga tertinggi negara\n5. Indonesia adalah negara yang berdasar atas kekuasaan belaka\n6. Presiden adalah penyelenggara pemerintah negara yang tertinggi di bawah MPR\nPokok-pokok pemerintahan Republik Indonesia setelah amandemen ditunjukkan oleh pasangan nomor...", "a": ["1 dan 3", "2 dan 4", "3 dan 5", "4 dan 6", "2 dan 6"], "k": "A", "e": "Pokok-pokok sistem pemerintahan Indonesia setelah amandemen UUD 1945 antara lain: bentuk negara kesatuan dengan prinsip otonomi daerah yang luas (1), menteri diangkat dan bertanggung jawab kepada Presiden, serta parlemen terdiri atas dua kamar (bikameral) yaitu DPR dan DPD (3). Jadi pasangan nomor yang tepat adalah 1 dan 3."}, {"q": "Berdasarkan UUD 1945 Pasal 28F setiap orang berhak untuk berkomunikasi dan memperoleh informasi untuk mengembangkan pribadi dan lingkungan sosialnya. Berikut ini yang bukan merupakan hak seseorang terhadap informasi yang ada adalah...", "a": ["Mencari", "Memperoleh", "Menyimpan", "Memonopoli", "Mengolah"], "k": "D", "e": "Pasal 28F UUD 1945 menyatakan bahwa setiap orang berhak untuk berkomunikasi dan memperoleh informasi serta berhak untuk mencari, memperoleh, memiliki, menyimpan, mengolah, dan menyampaikan informasi dengan menggunakan segala jenis saluran yang tersedia—bukan memonopoli informasi."}, {"q": "Asas Pemilihan Umum diatur dalam ...", "a": ["Pasal 7 UU No. 12 Tahun 2002", "Pasal 5 UU No. 12 Tahun 2003", "Pasal 5 UU No. 10 Tahun 2002", "Pasal 2 UU No. 12 Tahun 2003", "Pasal 3 UU No. 10 Tahun 2003"], "k": "D", "e": "Berdasarkan Pasal 2 UU No. 12 Tahun 2003 tentang Pemilihan Umum (sejalan dengan Pasal 22E ayat 1 UUD 1945), Pemilu dilaksanakan secara efektif dan efisien berdasarkan asas Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil (Luber Jurdil)."}, {"q": "Undang-Undang Nomor 5 Tahun 1985 yang merupakan pelaksanaan TAP MPR Nomor IV/MPR/1983 Pasal 5 berisi tentang...", "a": ["Penerangan referendum", "Hak memberikan pendapat rakyat", "Organisasi penyelenggara referendum", "Penyelenggaraan/pelaksanaan referendum", "Daerah berlakunya referendum"], "k": "E", "e": "Pasal 5 UU Nomor 5 Tahun 1985 tentang Referendum mengatur mengenai daerah berlakunya referendum, yakni ayat (1) \"Daerah referendum adalah wilayah Negara Republik Indonesia\" dan ayat (2) \"Tempat/gedung Perwakilan Republik Indonesia di luar negeri termasuk daerah referendum.\""}, {"q": "Pemilihan umum untuk memilih anggota DPR, DPRD Provinsi, dan DPRD Kabupaten/Kota dilaksanakan dengan sistem...", "a": ["Sistem proporsional terbuka", "Sistem proporsional tertutup", "Sistem campuran", "Sistem distrik mayoritas", "Sistem distrik"], "k": "A", "e": "Berdasarkan UU Pemilu (Pasal 6 UU No. 12 Tahun 2003 hingga UU No. 7 Tahun 2017), pemilihan umum untuk memilih anggota DPR, DPRD Provinsi, dan DPRD Kabupaten/Kota dilaksanakan dengan sistem proporsional dengan daftar calon terbuka."}, {"q": "Tanggung jawab dan kewenangan lembaga ketatanegaraan MPR telah diatur dalam UUD 1945 pasal...", "a": ["3 ayat 1", "4 ayat 2", "5 ayat 1", "6 ayat 2", "7 ayat 1"], "k": "A", "e": "Kewenangan MPR diatur dalam Pasal 3 UUD 1945, di mana Pasal 3 ayat (1) menyatakan: \"Majelis Permusyawaratan Rakyat berwenang mengubah dan menetapkan Undang-Undang Dasar.\""}, {"q": "Pengaturan mengenai pemakaian nama dan lambang partai politik saat Pemilihan Umum (Pemilu) diatur dalam UU No. 12 Tahun 2003 dalam pasal...", "a": ["4", "6", "8", "9", "10"], "k": "C", "e": "Pengaturan mengenai syarat serta pemakaian nama, tanda gambar, dan lambang partai politik peserta Pemilihan Umum dalam UU No. 12 Tahun 2003 diatur dalam Pasal 8."}, {"q": "Sumber penerimaan daerah yang berasal dari pinjaman daerah dalam negeri salah satunya bersumber dari...", "a": ["Pinjaman bilateral", "Pinjaman multilateral", "Penerbitan obligasi daerah", "Dana alokasi umum", "Hasil retribusi daerah"], "k": "C", "e": "Pinjaman daerah dalam negeri dapat bersumber dari Pemerintah Pusat, lembaga keuangan bank/nonbank, masyarakat, maupun melalui penerbitan obligasi daerah (surat utang daerah)."}, {"q": "Upaya pemberantasan KKN harus dilaksanakan secara tegas terhadap siapapun juga, baik pejabat negara, mantan pejabat negara, keluarga dan kroninya, maupun pihak swasta/konglomerat adalah isi...", "a": ["Ketetapan MPR RI TAP MPR RI No. XXI/1998", "Ketetapan MPR RI Pasal 1 TAP MPR RI No. VI/1998", "Ketetapan MPR RI Pasal 2 TAP MPR RI No. IX/1998", "Ketetapan MPR RI Pasal 3 TAP MPR RI No. XX/1998", "Ketetapan MPR RI Pasal 4 TAP MPR RI No. XI/1998"], "k": "E", "e": "Ketentuan bahwa upaya pemberantasan korupsi, kolusi, dan nepotisme (KKN) harus dilakukan secara tegas terhadap siapa pun tanpa pandang bulu tercantum dalam Pasal 4 Ketetapan MPR RI Nomor XI/MPR/1998 tentang Penyelenggara Negara yang Bersih dan Bebas KKN."}, {"q": "Kabinet Djuanda yang dibentuk pada tanggal 9 April 1957 merupakan Zaken kabinet, yaitu...", "a": ["Kabinet yang beranggotakan partai-partai politik terkuat", "Kabinet yang beranggotakan orang-orang ahli di bidangnya", "Kabinet yang keseluruhan anggotanya merupakan petinggi militer", "Kabinet yang beranggotakan tokoh politik dan militer", "Kabinet yang mengikutsertakan golongan oposisi"], "k": "B", "e": "Zaken kabinet adalah kabinet yang jajaran menterinya diisi oleh orang-orang ahli dan pakar di bidangnya masing-masing, bukan sekadar representasi atau pembagian kursi partai politik."}, {"q": "Perhatikan pernyataan berikut ini!\n1. Pertumbuhan ekonomi\n2. Inflasi\n3. Deflasi\n4. Suku bunga SBI\n5. Harga BBM\n6. Produksi minyak mentah\nIndikator ekonomi makro yang digunakan sebagai dasar dalam penyusunan APBN ditunjukkan oleh nomor...", "a": ["1, 2, dan 4", "1, 3, dan 5", "2, 4, dan 5", "2, 4, dan 6", "3, 5, dan 6"], "k": "A", "e": "Asumsi dasar indikator ekonomi makro yang digunakan sebagai dasar penyusunan APBN meliputi pertumbuhan ekonomi (1), tingkat inflasi (2), nilai tukar rupiah, tingkat suku bunga SBI/SBN (4), harga minyak mentah internasional (ICP), serta lifting/produksi minyak dan gas bumi."}, {"q": "Sejak kemerdekaan, Pemilu untuk pertama kali diselenggarakan pada tahun 1955, yaitu untuk memilih wakil-wakil rakyat yang akan duduk di...", "a": ["DPR", "DPR dan Konstituante", "MPR dan DPD", "MPR", "Konstituante"], "k": "B", "e": "Pemilu tahun 1955 dilaksanakan dalam dua tahap: tahap pertama (29 September 1955) untuk memilih anggota Dewan Perwakilan Rakyat (DPR), dan tahap kedua (15 Desember 1955) untuk memilih anggota Dewan Konstituante."}, {"q": "Berdasarkan pasal 11 ayat 2 UU No. 33 Tahun 2004, Dana Bagi Hasil yang bersumber dari pajak daerah terdiri atas ...", "a": ["PBB, BPHTB, dan PPh", "PPh, PPN, dan Bea Meterai", "Pajak Daerah, Pajak Badan, dan PPh", "Pajak perikanan, PBB, dan pajak kendaraan bermotor", "PPh, pajak bahan bakar kendaraan, dan BPHTB"], "k": "A", "e": "Berdasarkan Pasal 11 ayat (2) UU Nomor 33 Tahun 2004 tentang Perimbangan Keuangan antara Pemerintah Pusat dan Pemerintahan Daerah, Dana Bagi Hasil (DBH) yang bersumber dari pajak terdiri atas Pajak Bumi dan Bangunan (PBB), Bea Perolehan Hak atas Tanah dan Bangunan (BPHTB), dan Pajak Penghasilan (PPh)."}, {"q": "Sistem politik di Indonesia mempunyai kemampuan memenuhi lima fungsi utama. Berikut ini yang bukan merupakan fungsi utama sistem politik Indonesia adalah...", "a": ["Mempertahankan pola", "Pengaturan dan penyelesaian konflik", "Disintegrasi", "Pencapaian tujuan", "Penyesuaian"], "k": "C", "e": "Lima fungsi utama sistem politik adalah mempertahankan pola, pengaturan dan penyelesaian konflik, integrasi (persatuan), pencapaian tujuan, dan penyesuaian (adaptasi)—bukan disintegrasi."}, {"q": "Berikut ini yang bukan merupakan variasi dari sistem pemerintahan presidensial di Indonesia adalah...", "a": ["Presiden sewaktu-waktu dapat diberhentikan MPR atas usul dan pertimbangan dari DPR", "Menteri negara adalah pembantu Presiden dan tidak bertanggung jawab terhadap DPR", "Presiden dalam mengangkat pejabat negara perlu pertimbangan dan/atau persetujuan DPR", "Presiden dalam mengeluarkan kebijakan tertentu perlu pertimbangan dan/atau persetujuan DPR", "Parlemen diberi kekuasaan yang lebih besar dalam hal membentuk undang-undang dan hak budget (anggaran)"], "k": "B", "e": "Menteri negara merupakan pembantu Presiden yang diangkat, diberhentikan, dan bertanggung jawab langsung kepada Presiden—hal ini merupakan ciri pokok/murni sistem pemerintahan presidensial, bukan variasi/pergeseran."}, {"q": "Berikut ini yang merupakan bunyi UUD 1945 pasal 23A hasil amandemen yang ketiga adalah...", "a": ["Negara memiliki suatu bank sentral yang susunan, kedudukan, kewenangan, tanggung jawab, dan independensinya diatur dengan undang-undang", "Hal-hal lain mengenai keuangan negara diatur dengan undang-undang", "Macam dan harga mata uang ditetapkan dengan undang-undang", "Pajak dan pungutan lain yang bersifat memaksa untuk kepentingan negara diatur dengan undang-undang", "Hasil pemeriksa keuangan negara diserahkan kepada Dewan Perwakilan Rakyat, Dewan Perwakilan Daerah, dan Dewan Perwakilan Rakyat Daerah, sesuai dengan kewenangannya"], "k": "D", "e": "Pasal 23A UUD 1945 (hasil Amandemen Ketiga tanggal 9 November 2001) berbunyi: \"Pajak dan pungutan lain yang bersifat memaksa untuk kepentingan negara diatur dengan undang-undang.\""}, {"q": "Kebijakan mengenai larangan praktik monopoli dan persaingan usaha tidak sehat dituangkan dalam...", "a": ["UU No. 2 Tahun 1999", "UU No. 5 Tahun 1999", "UU No. 2 Tahun 1998", "UU No. 5 Tahun 1998", "UU No. 7 Tahun 1999"], "k": "B", "e": "Ketentuan mengenai larangan praktik monopoli dan persaingan usaha tidak sehat (yang juga melahirkan KPPU) diatur dalam Undang-Undang Nomor 5 Tahun 1999."}, {"q": "Penegasan kembali Landasan Pokok Luar Negeri Republik Indonesia pada masa Orde Baru berdasarkan pada...", "a": ["TAP MPRS No. XI/MPRS/1966", "TAP MPRS No. XLIV/MPRS/1968", "TAP MPRS No. XII/MPRS/1966", "TAP MPRS No. XLVI/MPRS/1966", "TAP MPRS No. XXI/MPRS/1966"], "k": "C", "e": "Penegasan kembali landasan pokok politik luar negeri Republik Indonesia yang bebas dan aktif pada awal masa Orde Baru ditetapkan melalui Ketetapan MPRS Nomor XII/MPRS/1966."}, {"q": "Undang-undang tentang referendum diatur dalam...", "a": ["UU No. 5 Tahun 1985", "UU No. 5 Tahun 1990", "UU No. 5 Tahun 1995", "UU No. 5 Tahun 2000", "UU No. 5 Tahun 2001"], "k": "A", "e": "Undang-undang mengenai pelaksanaan referendum sebagai tindak lanjut TAP MPR No. IV/MPR/1983 diatur dalam Undang-Undang Nomor 5 Tahun 1985 tentang Referendum (yang kemudian dicabut pada era Reformasi)."}, {"q": "Pengadilan hak asasi manusia diatur dalam...", "a": ["UU No. 11 Tahun 2005", "Perpu No. 1 Tahun 1999", "TAP MPR No. XVII/MPR/1998", "UU No. 39 Th 2000", "UUD 1945 pasal 28C"], "k": "B", "e": "Pengadilan Hak Asasi Manusia pertama kali dibentuk melalui Peraturan Pemerintah Pengganti Undang-Undang (Perpu) Nomor 1 Tahun 1999 tentang Pengadilan Hak Asasi Manusia (yang kemudian disempurnakan melalui UU Nomor 26 Tahun 2000)."}, {"q": "Berikut ini adalah Lembaga Pemerintah Non-Departemen, kecuali...", "a": ["Badan Kepegawaian Negara", "Badan Pemeriksa Keuangan", "Badan Urusan Logistik", "Badan Pusat Statistik", "Badan Intelijen Negara"], "k": "B", "e": "Badan Pemeriksa Keuangan (BPK) merupakan lembaga tinggi/lembaga negara yang mandiri dan independen menurut UUD 1945 (eksternal pemerintah), bukan Lembaga Pemerintah Non-Departemen/Non-Kementerian (LPNK) di bawah Presiden."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 50 * 60; // 50 menit untuk 50 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 175;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI AMBANG BATAS (PASSING GRADE ≥ 175)' : '✕ BELUM MEMENUHI AMBANG BATAS (PASSING GRADE < 175)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes Konstitusi & UUD 1945 (50 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Konstitusi &amp; UUD 1945 — Penalaran, Studi Kasus &amp; Konseptual (50 Soal)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>50 soal pilihan ganda berbasis penalaran, studi kasus HOTS, dan pemahaman konseptual</b> dari materi <i>Subtes Konstitusi dan UUD 1945</i>—mencakup teori, nilai, &amp; perubahan konstitusi, analisis filosofis-praktis Pembukaan UUD 1945 &amp; Pokok Pikiran, serta studi kasus penerapan pasal-pasal UUD 1945 pasca-amandemen.</p>
+        <div class="badge-info">
+          <span class="pill">50 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 50 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Target Skor: ≥ 175 (70%)</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 250 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/50</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">50:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 50 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 50</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 250 Poin • Target Ambang Batas: 175)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (50)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Secara etimologis dan terminologis, konstitusi memiliki cakupan makna yang lebih luas dibandingkan Undang-Undang Dasar (UUD) karena mencakup hukum dasar tertulis maupun tidak tertulis (konvensi). Apabila dalam praktik ketatanegaraan di Indonesia muncul suatu kebiasaan penyelenggaraan negara yang dilakukan berulang-ulang—seperti pidato kenegaraan Presiden menjelang 17 Agustus di depan sidang paripurna—kebiasaan tersebut baru dapat dikategorikan sebagai konvensi ketatanegaraan yang sah apabila...", "a": ["Disahkan terlebih dahulu menjadi Undang-Undang oleh DPR dan Presiden", "Diakui serta digunakan berulang-ulang dalam praktik penyelenggaraan negara dan tidak bertentangan dengan UUD 1945", "Menggantikan ketentuan pasal-pasal UUD 1945 yang dianggap sudah tidak relevan", "Ditetapkan oleh Mahkamah Konstitusi melalui putusan uji materiil", "Mendapat persetujuan seluruh rakyat melalui mekanisme referendum nasional"], "k": "B", "e": "Menurut C.F. Strong dan teori konvensi ketatanegaraan, konstitusi tidak tertulis (konvensi) adalah kebiasaan ketatanegaraan yang timbul, diakui, dan dipergunakan berulang-ulang dalam praktik penyelenggaraan negara, memperhatikan pelaksanaan UUD, serta tidak bertentangan dengan UUD."}, {"q": "Dalam sebuah negara otoriter, pemerintah menyusun konstitusi tertulis yang memuat pasal-pasal tentang hak asasi manusia dan pemilu. Namun, dalam kenyataannya, seluruh pasal tersebut hanya dijadikan tameng legalitas bagi penguasa untuk melanggengkan kekuasaan politiknya tanpa pernah melindungi hak-hak rakyat. Menurut Karl Loewenstein, konstitusi negara tersebut memiliki nilai...", "a": ["Nilai normatif", "Nilai nominal", "Nilai semantik", "Nilai yuridis", "Nilai filosofis"], "k": "C", "e": "Nilai semantik adalah kondisi ketika suatu konstitusi secara hukum tetap berlaku, tetapi dalam kenyataannya hanya digunakan sebagai alat atau tameng formal bagi penguasa untuk melaksanakan dan melanggengkan kekuasaan politiknya."}, {"q": "Sebuah negara memiliki konstitusi yang secara formal sah berlaku di seluruh wilayahnya. Namun, akibat konflik berkepanjangan di beberapa provinsi perbatasan, pasal-pasal mengenai jaminan hak sipil dan mekanisme pemilihan kepala daerah tidak dapat diterapkan di wilayah konflik tersebut, sementara di wilayah ibu kota berjalan normal. Kondisi keberlakuan konstitusi semacam ini mencerminkan...", "a": ["Nilai normatif", "Nilai nominal", "Nilai semantik", "Konstitusi fleksibel", "Konstitusi sosial"], "k": "B", "e": "Nilai nominal berarti suatu konstitusi menurut hukum memang berlaku, tetapi pelaksanaannya belum sempurna karena beberapa pasal tertentu tidak berlaku efektif di seluruh wilayah negara."}, {"q": "Paham konstitusionalisme lahir sebagai respons atas kekuasaan absolut penguasa pada masa lampau. Dalam negara hukum demokratis, urgensi utama keberadaan konstitusi adalah membatasi kekuasaan agar tidak sewenang-wenang dengan mengatur dua poros hubungan utama, yaitu...", "a": ["Hubungan antara pemerintah pusat dengan organisasi internasional, serta antara militer dengan sipil", "Hubungan antara pemerintah dengan warga negara, serta hubungan kontrol dan keseimbangan (checks and balances) antarlembaga negara", "Hubungan antara partai politik pemenang pemilu dengan lembaga swadaya masyarakat", "Hubungan antara negara serikat dengan negara-negara bagian di bawahnya", "Hubungan antara hukum adat setempat dengan hukum perdata internasional"], "k": "B", "e": "Paham konstitusionalisme mengatur prinsip pembatasan kekuasaan melalui dua hubungan yang saling berkaitan: (1) hubungan antara pemerintah dengan warga negara (perlindungan HAM), dan (2) hubungan antara lembaga pemerintahan yang satu dengan yang lain (pemisahan wewenang dan checks and balances)."}, {"q": "Dalam sistem ketatanegaraan modern dikenal dua tradisi perubahan konstitusi, yaitu sistem 'renewal' (pembaruan) yang dianut negara Eropa Kontinental seperti Belanda dan Jerman, serta sistem 'amandemen' (perubahan) yang dianut Amerika Serikat dan Indonesia. Implikasi langsung dari diterapkannya sistem amandemen pada UUD 1945 periode 1999–2002 adalah...", "a": ["Naskah asli UUD 1945 tanggal 18 Agustus 1945 dibatalkan seluruhnya dan diganti dengan naskah konstitusi baru yang terpisah dari Pembukaan", "Naskah asli UUD 1945 tetap dipertahankan, sementara pasal-pasal hasil perubahan dilekatkan menjadi bagian yang menyertai konstitusi awal", "Setiap perubahan pasal UUD 1945 wajib diputuskan melalui referendum rakyat secara langsung sebagaimana era Orde Baru", "Penjelasan UUD 1945 dijadikan sumber hukum tertinggi di atas pasal-pasal hasil amandemen", "Sistem pemerintahan Indonesia berubah dari presidensial menjadi parlementer murni"], "k": "B", "e": "Dalam sistem amandemen (perubahan), apabila suatu konstitusi diubah, maka naskah konstitusi asli tetap berlaku dan hasil amandemen menjadi bagian yang menyertai konstitusi awal (di Indonesia, Pembukaan UUD 1945 tetap dipertahankan dan materi Penjelasan yang normatif dimasukkan ke dalam pasal-pasal)."}, {"q": "Perhatikan perbandingan struktur UUD 1945 sebelum dan sesudah empat kali amandemen (1999–2002) berikut:\n1) Terdiri atas 20 Bab, 73 Pasal, 194 Ayat, 3 Pasal Aturan Peralihan, dan 2 Pasal Aturan Tambahan.\n2) Istilah 'Batang Tubuh' diganti menjadi 'Pasal-Pasal' dan bagian 'Penjelasan' ditiadakan.\n3) Menghapus Bab IV tentang Dewan Pertimbangan Agung (DPA) dan memunculkan Bab IXA tentang Wilayah Negara serta Bab XA tentang Hak Asasi Manusia.\nPernyataan di atas menggambarkan wujud UUD 1945 pada masa...", "a": ["UUD 1945 periode 18 Agustus 1945 – 27 Desember 1949", "Konstitusi RIS 1949", "UUDS 1950", "UUD 1945 Pra-Orde Baru (1959–1966)", "UUD 1945 Pasca-Amandemen (1999–2002)"], "k": "E", "e": "Setelah empat kali amandemen (1999, 2000, 2001, 2002), UUD 1945 terdiri dari 20 Bab, 73 Pasal, 194 Ayat, 3 Pasal Aturan Peralihan, dan 2 Pasal Aturan Tambahan; istilah Batang Tubuh diganti Pasal-Pasal, Penjelasan dihapuskan, serta Bab IV (DPA) dihapus."}, {"q": "Perjalanan sejarah konstitusi Indonesia mencatat bahwa pada kurun waktu 5 Juli 1959 hingga 1966 (UUD 1945 Pra-Orde Baru), Presiden Soekarno mengeluarkan Dekrit Presiden 5 Juli 1959 untuk memberlakukan kembali UUD 1945 karena Konstituante gagal menyusun UUD baru. Namun, dalam praktiknya justru terjadi penyimpangan serius terhadap prinsip konstitusionalisme dan pemisahan kekuasaan, yaitu...", "a": ["Berubahnya bentuk negara kesatuan menjadi negara serikat di bawah Uni Indonesia-Belanda", "Presiden mengangkat ketua lembaga legislatif (MPRS) dan yudikatif (MA) serta MPRS menetapkan Presiden seumur hidup", "Diberlakukannya TAP MPR No. IV/MPR/1983 yang mewajibkan referendum sebelum mengubah UUD 1945", "Dibubarkannya Dewan Pertimbangan Agung melalui Sidang Tahunan MPR tahun 2002", "Diterapkannya sistem kabinet parlementer yang jatuh bangun setiap beberapa bulan"], "k": "B", "e": "Pada masa UUD 1945 Pra-Orde Baru (1959–1966), terjadi penyimpangan konstitusional berupa pengangkatan ketua lembaga legislatif (MPRS) dan yudikatif (MA) oleh Presiden sehingga tidak ada pemisahan kekuasaan yang independen, serta penetapan Soekarno sebagai Presiden seumur hidup oleh MPRS."}, {"q": "Pemerintah Kabupaten X menghadapi konflik horizontal akibat rencana pembangunan rumah ibadah di kawasan permukiman yang mayoritas penduduknya memeluk agama berbeda. Bupati bersama Forum Kerukunan Umat Beragama (FKUB) memfasilitasi musyawarah warga dengan menekankan bahwa negara menjamin kebebasan beragama sekaligus menempatkan persatuan dan kesatuan bangsa di atas kepentingan golongan. Kebijakan pemerintah daerah tersebut merupakan aktualisasi langsung dari...", "a": ["Pokok Pikiran Pertama Pembukaan UUD 1945 (Persatuan) dan Pokok Pikiran Keempat (Ketuhanan menurut dasar kemanusiaan yang adil dan beradab)", "Pokok Pikiran Kedua Pembukaan UUD 1945 semata mengenai keadilan sosial dalam distribusi ekonomi", "Sistem konstitusi renewal yang menghapus seluruh aturan adat setempat", "Konstitusi politik yang membatasi hak kaum minoritas di hadapan mayoritas", "Asas kedaulatan raja dalam penyelenggaraan pemerintahan daerah"], "k": "A", "e": "Sesuai TAP MPRS No. XX/MPRS/1966, Pokok Pikiran Pertama menegaskan negara melindungi segenap bangsa berdasar asas persatuan (Sila ke-3), dan Pokok Pikiran Keempat menegaskan negara berdasar atas Ketuhanan Yang Maha Esa menurut dasar kemanusiaan yang adil dan beradab (Sila ke-1 dan ke-2)."}, {"q": "Sebuah kementerian meluncurkan program beasiswa afirmasi khusus bagi putra-putri daerah tertinggal, terdepan, dan terluar (3T) serta menyediakan bantuan subsidi pendidikan bagi keluarga prasejahtera agar memiliki kesempatan yang setara untuk mengenyam pendidikan tinggi. Langkah kebijakan publik ini merupakan pengejawantahan dari Pokok Pikiran Kedua Pembukaan UUD 1945 yang berbunyi...", "a": ["Negara melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia berdasar atas persatuan", "Negara hendak mewujudkan keadilan sosial bagi seluruh rakyat Indonesia", "Negara yang berkedaulatan rakyat, berdasar atas kerakyatan dan permusyawaratan/perwakilan", "Negara berdasar atas Ketuhanan Yang Maha Esa menurut dasar kemanusiaan yang adil dan beradab", "Kemerdekaan ialah hak segala bangsa dan oleh sebab itu penjajahan di atas dunia harus dihapuskan"], "k": "B", "e": "Program afirmasi dan pemerataan akses pendidikan bagi kelompok rentan dan daerah 3T bertujuan mewujudkan keadilan sosial bagi seluruh rakyat Indonesia, yang merupakan inti Pokok Pikiran Kedua Pembukaan UUD 1945 (penjabaran Sila ke-5)."}, {"q": "Dalam penyusunan Rancangan Undang-Undang (RUU) yang berdampak luas pada hajat hidup masyarakat, DPR dan Pemerintah membuka ruang partisipasi publik bermakna (meaningful participation) melalui rapat dengar pendapat umum dengan serikat pekerja, akademisi, dan perwakilan masyarakat sipil sebelum mengambil keputusan bersama. Mekanisme pembentukan kebijakan negara ini selaras dengan...", "a": ["Pokok Pikiran Pertama Pembukaan UUD 1945", "Pokok Pikiran Kedua Pembukaan UUD 1945", "Pokok Pikiran Ketiga Pembukaan UUD 1945 (Kedaulatan rakyat berdasar kerakyatan dan permusyawaratan/perwakilan)", "Pokok Pikiran Keempat Pembukaan UUD 1945", "Nilai semantik konstitusi yang mengutamakan kehendak penguasa"], "k": "C", "e": "Pokok Pikiran Ketiga Pembukaan UUD 1945 menyatakan bahwa negara berkedaulatan rakyat, berdasar atas kerakyatan dan permusyawaratan/perwakilan (Sila ke-4), yang menuntut keterlibatan suara rakyat dalam pengambilan keputusan negara."}, {"q": "Ketika terjadi agresi militer dan konflik kemanusiaan terhadap warga sipil di sebuah negara sahabat, pemerintah Indonesia secara konsisten menolak segala bentuk pendudukan ilegal, mengirimkan bantuan kemanusiaan, serta aktif mendorong resolusi perdamaian di forum internasional. Sikap diplomasi Indonesia tersebut berakar langsung pada landasan filosofis Pembukaan UUD 1945 khususnya...", "a": ["Alinea Pertama (anti-penjajahan karena tidak sesuai dengan perikemanusiaan dan perikeadilan) dan Alinea Keempat (ikut melaksanakan ketertiban dunia)", "Alinea Kedua saja karena kemerdekaan Indonesia sudah selesai diantarkan ke depan pintu gerbang", "Alinea Ketiga saja yang memuat pernyataan kemerdekaan atas berkat rahmat Allah Yang Maha Kuasa", "Aturan Peralihan Pasal I mengenai kelanjutan lembaga negara", "Bab XV tentang Bendera, Bahasa, Lambang, dan Lagu Kebangsaan"], "k": "A", "e": "Alinea Pertama Pembukaan UUD 1945 menegaskan bahwa penjajahan di atas dunia harus dihapuskan karena tidak sesuai dengan perikemanusiaan dan perikeadilan, sementara Alinea Keempat menegaskan tujuan negara untuk ikut melaksanakan ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial."}, {"q": "Dalam sebuah diskusi publik, seorang pengamat mengusulkan agar Pembukaan UUD 1945 ikut diamandemen guna menyesuaikan redaksi tujuan negara dengan perkembangan era digital. Secara ketatanegaraan Indonesia, usulan mengubah Pembukaan UUD 1945 tersebut tidak dapat dibenarkan karena...", "a": ["Pembukaan UUD 1945 memuat pokok-pokok kaidah negara yang fundamental (staatsfundamentalnorm), dasar negara Pancasila, dan alasan berdirinya negara sehingga mengubahnya berarti membubarkan negara proklamasi 17 Agustus 1945", "Pembukaan UUD 1945 hanya berlaku sementara sampai terbentuknya undang-undang organik", "Pembukaan UUD 1945 kedudukannya berada di bawah Ketetapan MPR dan Peraturan Pemerintah", "Pembukaan UUD 1945 hanya mengatur tata cara pemilihan kepala daerah dan menteri", "Pembukaan UUD 1945 sudah pernah diubah pada Sidang Tahunan MPR tahun 2002"], "k": "A", "e": "Pembukaan UUD 1945 merupakan staatsfundamentalnorm (pokok kaidah negara yang fundamental) yang memuat cita-cita proklamasi, tujuan negara, dan dasar negara Pancasila. Oleh karena itu, kesepakatan dasar MPR menegaskan tidak mengubah Pembukaan UUD 1945 karena mengubahnya sama dengan membubarkan NKRI."}, {"q": "Alinea Ketiga Pembukaan UUD 1945 menyatakan 'Atas berkat rahmat Allah Yang Maha Kuasa dan dengan didorongkan oleh keinginan luhur, supaya berkehidupan kebangsaan yang bebas, maka rakyat Indonesia menyatakan dengan ini kemerdekaannya.' Makna penalaran historis-filosofis yang terkandung dalam kalimat tersebut bagi aparatur negara saat ini adalah...", "a": ["Kemerdekaan bangsa Indonesia semata-mata merupakan hadiah dari pemerintah militer Jepang", "Pengakuan bahwa kemerdekaan dicapai melalui perjuangan luhur manusia yang disertai keyakinan religius akan pertolongan Tuhan, sehingga jabatan publik harus dipertanggungjawabkan secara moral dan spiritual", "Negara Indonesia berbentuk negara teokrasi yang hanya mengakui satu golongan agama tertentu", "Perjuangan fisik bangsa Indonesia telah berakhir sehingga warga negara tidak perlu lagi berkontribusi", "Keinginan luhur bangsa hanya berlaku bagi generasi pendiri bangsa pada tahun 1945"], "k": "B", "e": "Alinea Ketiga memadukan dimensi religius ('Atas berkat rahmat Allah Yang Maha Kuasa') dan dimensi perjuangan kemanusiaan ('didorongkan oleh keinginan luhur'), yang mengajarkan bahwa setiap amanah kekuasaan dan pelayanan publik memiliki tanggung jawab konstitusional sekaligus pertanggungjawaban moral kepada Tuhan Yang Maha Esa."}, {"q": "Kasus: Sebuah rancangan undang-undang yang mengatur pengangkatan kepala daerah secara tidak langsung menuai gelombang penolakan karena dinilai merampas hak pilih rakyat. Kelompok masyarakat sipil mengajukan uji materiil ke Mahkamah Konstitusi dengan dalil bahwa rakyat adalah pemegang kekuasaan tertinggi yang pelaksanaannya diatur menurut UUD. Prinsip konstitusional yang menjadi pijakan utama gugatan warga tersebut berada pada Bab I Pasal 1 UUD 1945 yang menegaskan bahwa...", "a": ["Negara Indonesia ialah negara serikat yang berbentuk republik dan kedaulatan berada di tangan MPR", "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar, serta Negara Indonesia adalah negara hukum", "Kedaulatan berada di tangan Presiden selaku kepala negara dan kepala pemerintahan", "Kedaulatan sepenuhnya dijalankan oleh Dewan Perwakilan Rakyat tanpa pembatasan konstitusi", "Negara Indonesia adalah negara kesatuan yang pemerintahannya dijalankan berdasarkan konvensi tidak tertulis"], "k": "B", "e": "Bab I (Bentuk dan Kedaulatan Negara) Pasal 1 UUD 1945 menegaskan bahwa Negara Indonesia ialah Negara Kesatuan yang berbentuk Republik (ayat 1), kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD (ayat 2), serta Negara Indonesia adalah negara hukum (ayat 3)."}, {"q": "Kasus: Seorang Gubernur menolak melaksanakan instruksi kebijakan strategis nasional dengan alasan daerahnya memiliki otonomi luas dan berhak menentukan arah politik luar negeri serta pertahanannya sendiri. Menurut kerangka konstitusi dalam Bab VI UUD 1945 (Pemerintahan Daerah, Pasal 18–18B), sikap Gubernur tersebut keliru karena...", "a": ["Pemerintah daerah tidak memiliki kewenangan otonomi sama sekali dalam urusan apa pun", "Otonomi daerah dijalankan seluas-luasnya dalam kerangka Negara Kesatuan Republik Indonesia (NKRI), kecuali urusan pemerintahan yang oleh undang-undang ditentukan sebagai urusan Pemerintah Pusat", "Setiap provinsi di Indonesia berhak memisahkan diri apabila tidak sepakat dengan kebijakan Presiden", "Hubungan wewenang antara pemerintah pusat dan daerah sepenuhnya diatur oleh Dewan Perwakilan Daerah", "Pemerintahan daerah hanya berlaku di wilayah khusus yang ditetapkan sebelum tahun 1945"], "k": "B", "e": "Berdasarkan Bab VI tentang Pemerintahan Daerah (Pasal 18 ayat 5), pemerintahan daerah menjalankan otonomi seluas-luasnya, kecuali urusan pemerintahan yang oleh undang-undang ditentukan sebagai urusan Pemerintah Pusat (seperti politik luar negeri, pertahanan, keamanan, yustisi, moneter/fiskal nasional, dan agama)."}, {"q": "Kasus: Dalam sebuah sidang paripurna, DPR menyetujui sebuah Rancangan Undang-Undang (RUU) bersama Presiden. Namun, hingga melewati batas waktu 30 hari sejak RUU tersebut disetujui bersama, Presiden belum juga membubuhkan tanda tangan pengesahannya karena adanya perbedaan pandangan politik di kabinet. Berdasarkan mekanisme legislasi dalam Bab VII UUD 1945 (Pasal 20), status hukum RUU tersebut adalah...", "a": ["Batal demi hukum dan tidak boleh diajukan kembali dalam masa sidang yang sama", "Sah menjadi Undang-Undang dan wajib diundangkan meskipun tidak disahkan oleh Presiden", "Dikembalikan kepada Mahkamah Konstitusi untuk dimintakan persetujuan ulang", "Diserahkan kepada Majelis Permusyawaratan Rakyat untuk disahkan melalui ketetapan MPR", "Menunggu persetujuan seluruh Dewan Perwakilan Daerah di tingkat provinsi"], "k": "B", "e": "Dalam Bab VII tentang Dewan Perwakilan Rakyat (Pasal 20 ayat 5 UUD 1945), dalam hal Rancangan Undang-Undang yang telah disetujui bersama tersebut tidak disahkan oleh Presiden dalam waktu tiga puluh hari semenjak RUU tersebut disetujui, RUU tersebut sah menjadi undang-undang dan wajib diundangkan."}, {"q": "Kasus: Pemerintah menerbitkan Peraturan Pemerintah Pengganti Undang-Undang (Perppu) untuk mengatasi krisis keuangan darurat yang mengancam stabilitas perbankan nasional. Pada masa persidangan berikutnya, Perppu tersebut diajukan ke DPR untuk mendapatkan persetujuan, tetapi mayoritas fraksi di DPR menolaknya. Konsekuensi konstitusional berdasarkan Bab VII Pasal 22 UUD 1945 adalah...", "a": ["Perppu tetap berlaku selama masa jabatan Presiden belum berakhir", "Perppu tersebut harus dicabut", "Presiden dapat membubarkan DPR dan memberlakukan Perppu melalui dekrit", "Perppu otomatis berubah menjadi Peraturan Presiden tanpa persetujuan DPR", "Badan Pemeriksa Keuangan mengambil alih pengelolaan Perppu tersebut"], "k": "B", "e": "Berdasarkan Bab VII Pasal 22 UUD 1945, Presiden berhak menetapkan Perppu dalam hal ihwal kegentingan yang memaksa, namun Perppu itu harus mendapat persetujuan DPR dalam persidangan yang berikut; jika tidak mendapat persetujuan, maka Perppu itu harus dicabut."}, {"q": "Kasus: Sejumlah anggota Dewan Perwakilan Daerah (DPD) hendak menggunakan hak angket untuk menyelidiki dugaan penyimpangan anggaran di sebuah kementerian serta ingin memakzulkan menteri terkait secara langsung. Ditinjau dari Bab VIIA UUD 1945 (Pasal 22C dan 22D), langkah anggota DPD tersebut melampaui kewenangan konstitusionalnya karena...", "a": ["DPD tidak memiliki kewenangan legislasi maupun pengawasan sama sekali", "Kewenangan DPD terbatas pada pengajuan, pembahasan, dan pengawasan pelaksanaan UU yang berkaitan dengan otonomi daerah, hubungan pusat dan daerah, pembentukan/pemekaran daerah, pengelolaan SDA, serta perimbangan keuangan pusat-daerah", "Hak angket dan hak interpelasi merupakan kewenangan bersama antara DPD dan Mahkamah Agung", "DPD hanya bertugas melantik Presiden dan Wakil Presiden tanpa terlibat dalam pembahasan UU", "Anggota DPD dipilih langsung oleh DPRD provinsi sehingga bertanggung jawab kepada Gubernur"], "k": "B", "e": "Berdasarkan Bab VIIA (Pasal 22D UUD 1945), DPD berwenang mengajukan RUU, ikut membahas RUU, dan melakukan pengawasan atas pelaksanaan UU yang berkaitan khusus dengan otonomi daerah, hubungan pusat-daerah, pemekaran daerah, pengelolaan SDA, serta perimbangan keuangan pusat-daerah (sedangkan hak angket adalah fungsi pengawasan DPR dalam Pasal 20A)."}, {"q": "Kasus: Menjelang Pemilu Serentak, sebuah perusahaan swasta mewajibkan seluruh karyawannya memilih pasangan calon tertentu dengan ancaman pemutusan hubungan kerja (PHK) apabila tidak mematuhinya, bahkan mewajibkan karyawan memfoto surat suara di bilik suara sebagai bukti. Tindakan perusahaan tersebut melanggar prinsip penyelenggaraan pemilu dalam Bab VIIB Pasal 22E UUD 1945 terutama asas...", "a": ["Langsung dan Umum", "Bebas dan Rahasia", "Jujur dan Adil", "Terbuka dan Terpusat", "Proporsional dan Mayoritas"], "k": "B", "e": "Bab VIIB Pasal 22E ayat (1) UUD 1945 menegaskan bahwa pemilihan umum dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil (Luber Jurdil). Pemaksaan pilihan melanggar asas 'bebas', sedangkan kewajiban memfoto surat suara melanggar asas 'rahasia'."}, {"q": "Kasus: Rancangan Anggaran Pendapatan dan Belanja Negara (RAPBN) yang diajukan oleh Presiden untuk tahun anggaran mendatang ditolak oleh DPR setelah melalui proses pembahasan bersama. Agar roda pemerintahan dan pelayanan publik tidak lumpuh, mekanisme konstitusional yang ditempuh berdasarkan Bab VIII Pasal 23 UUD 1945 adalah...", "a": ["Pemerintah menjalankan Anggaran Pendapatan dan Belanja Negara (APBN) tahun yang lalu", "Presiden menerbitkan mata uang baru melalui Bank Indonesia tanpa persetujuan DPR", "Pemerintah menghentikan seluruh gaji aparatur negara dan dana desa sampai RAPBN baru disetujui", "DPR menyusun sendiri APBN tanpa melibatkan Presiden dan Kementerian Keuangan", "Badan Pemeriksa Keuangan menetapkan pagu anggaran sementara bagi seluruh kementerian"], "k": "A", "e": "Berdasarkan Bab VIII (Keuangan) Pasal 23 ayat (3) UUD 1945, apabila Dewan Perwakilan Rakyat tidak menyetujui rancangan anggaran pendapatan dan belanja negara yang diusulkan oleh Presiden, Pemerintah menjalankan Anggaran Pendapatan dan Belanja Negara tahun yang lalu."}, {"q": "Kasus: Dalam audit pengelolaan dana bantuan sosial di sebuah kementerian, ditemukan indikasi kerugian keuangan negara yang signifikan. Lembaga negara yang memiliki mandat konstitusional dalam Bab VIIIA UUD 1945 (Pasal 23E–23G) untuk memeriksa pengelolaan dan tanggung jawab tentang keuangan negara secara bebas dan mandiri serta menyerahkan hasil pemeriksaannya kepada DPR, DPD, dan DPRD adalah...", "a": ["Komisi Yudisial (KY)", "Badan Pemeriksa Keuangan (BPK)", "Mahkamah Konstitusi (MK)", "Bank Indonesia (BI)", "Dewan Pertimbangan Presiden (Wantimpres)"], "k": "B", "e": "Bab VIIIA UUD 1945 (Pasal 23E) mengatur bahwa untuk memeriksa pengelolaan dan tanggung jawab tentang keuangan negara diadakan satu Badan Pemeriksa Keuangan (BPK) yang bebas dan mandiri, dan hasil pemeriksaannya diserahkan kepada DPR, DPD, dan DPRD sesuai kewenangannya."}, {"q": "Kasus: Sebuah undang-undang yang baru disahkan dinilai bertentangan dengan hak konstitusional warga negara yang dijamin oleh UUD 1945. Di saat yang sama, terdapat pula gugatan warga terhadap sebuah Peraturan Menteri yang dinilai bertentangan dengan Undang-Undang di atasnya. Pembagian kewenangan pengujian peraturan perundang-undangan yang tepat berdasarkan Bab IX UUD 1945 (Pasal 24A dan 24C) adalah...", "a": ["Kedua peraturan tersebut diuji oleh Mahkamah Agung secara bersamaan", "Undang-Undang diuji terhadap UUD 1945 oleh Mahkamah Konstitusi (MK), sedangkan Peraturan Menteri diuji terhadap Undang-Undang oleh Mahkamah Agung (MA)", "Undang-Undang diuji oleh Komisi Yudisial, sedangkan Peraturan Menteri diuji oleh DPR", "Kedua peraturan tersebut diuji oleh Mahkamah Konstitusi sebagai penjaga konstitusi", "Peraturan Menteri diuji oleh Presiden, sedangkan Undang-Undang diuji oleh MPR"], "k": "B", "e": "Dalam sistem kekuasaan kehakiman Indonesia (Bab IX UUD 1945), Mahkamah Konstitusi berwenang menguji undang-undang terhadap Undang-Undang Dasar (Pasal 24C), sedangkan Mahkamah Agung berwenang menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang (Pasal 24A)."}, {"q": "Kasus: Seorang hakim pengadilan negeri diduga melanggar kode etik dan menerima suap dalam menangani perkara perdata. Lembaga negara mandiri yang dibentuk berdasarkan Bab IX Pasal 24B UUD 1945 untuk menjaga dan menegakkan kehormatan, keluhuran martabat, serta perilaku hakim sekaligus mengusulkan pengangkatan hakim agung adalah...", "a": ["Mahkamah Konstitusi", "Komisi Yudisial", "Majelis Permusyawaratan Rakyat", "Badan Pemeriksa Keuangan", "Kementerian Hukum dan HAM"], "k": "B", "e": "Berdasarkan Pasal 24B UUD 1945, Komisi Yudisial bersifat mandiri yang berwenang mengusulkan pengangkatan hakim agung dan mempunyai wewenang lain dalam rangka menjaga dan menegakkan kehormatan, keluhuran martabat, serta perilaku hakim."}, {"q": "Kasus: Kapal penangkap ikan berbendera asing memasuki perairan di antara pulau-pulau di wilayah Nusantara tanpa izin dengan dalih perairan tersebut merupakan laut bebas internasional karena jarak antarpulaunya cukup lebar. Tindakan kapal asing tersebut bertentangan dengan konsepsi negara kepulauan yang ditegaskan dalam Bab IXA Pasal 25A UUD 1945 yang menyatakan bahwa...", "a": ["Negara Kesatuan Republik Indonesia adalah sebuah negara kepulauan yang berciri Nusantara dengan wilayah yang batas-batas dan hak-haknya ditetapkan dengan undang-undang", "Wilayah Indonesia hanya meliputi daratan pulau-pulau besar tanpa perairan penghubung di antaranya", "Seluruh selat di antara pulau-pulau Indonesia berstatus perairan internasional bebas", "Batas wilayah negara Indonesia ditetapkan sepenuhnya oleh Dewan Keamanan PBB", "Negara kepulauan hanya mengakui kedaulatan udara di atas ibu kota negara"], "k": "A", "e": "Bab IXA (Wilayah Negara) Pasal 25A UUD 1945 menegaskan bahwa Negara Kesatuan Republik Indonesia adalah sebuah negara kepulauan yang berciri Nusantara dengan wilayah yang batas-batas dan hak-haknya ditetapkan dengan undang-undang (perwujudan Deklarasi Djuanda)."}, {"q": "Kasus: Sebuah instansi swasta membuka lowongan pekerjaan publik namun mencantumkan syarat diskriminatif yang menolak pelamar dari suku dan daerah tertentu tanpa alasan kompetensi yang relevan. Praktik ini bertentangan dengan jaminan hak warga negara atas pekerjaan dan penghidupan yang layak bagi kemanusiaan serta kesamaan kedudukan di dalam hukum dan pemerintahan yang diatur dalam Bab X UUD 1945 khususnya...", "a": ["Pasal 26 ayat (1) tentang syarat menjadi warga negara", "Pasal 27 ayat (1) dan ayat (2) UUD 1945", "Pasal 29 ayat (2) tentang kemerdekaan beribadat", "Pasal 30 ayat (1) tentang pertahanan dan keamanan negara", "Pasal 36A tentang lambang negara Garuda Pancasila"], "k": "B", "e": "Bab X (Warga Negara dan Penduduk) Pasal 27 ayat (1) menjamin segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan, dan Pasal 27 ayat (2) menjamin tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan."}, {"q": "Kasus: Dalam situasi darurat wabah penyakit menular, pemerintah memberlakukan pembatasan jam operasional pusat perbelanjaan demi melindungi keselamatan jiwa masyarakat luas. Seorang pengusaha menggugat kebijakan itu dengan dalih melanggar hak asasi manusia untuk berusaha. Apabila ditinjau dari Bab XA UUD 1945 khususnya Pasal 28J ayat (2), pembatasan hak oleh negara dalam kasus ini dapat dibenarkan apabila...", "a": ["Ditetapkan dengan undang-undang dengan maksud semata-mata untuk menjamin pengakuan serta penghormatan atas hak dan kebebasan orang lain dan untuk memenuhi tuntutan yang adil sesuai dengan pertimbangan moral, nilai-nilai agama, keamanan, dan ketertiban umum", "Dilakukan secara lisan oleh aparat keamanan tanpa dasar peraturan perundang-undangan", "Bertujuan menghilangkan seluruh hak hidup dan hak untuk tidak disiksa bagi kelompok tertentu", "Diterapkan secara permanen untuk membungkam seluruh kritik warga negara terhadap pemerintah", "Hanya diberlakukan bagi warga negara yang tidak memiliki kartu identitas daerah"], "k": "A", "e": "Bab XA (Hak Asasi Manusia) Pasal 28J ayat (2) menegaskan bahwa dalam menjalankan hak dan kebebasannya, setiap orang wajib tunduk kepada pembatasan yang ditetapkan dengan undang-undang untuk menjamin penghormatan atas hak orang lain dan memenuhi tuntutan yang adil sesuai pertimbangan moral, nilai agama, keamanan, dan ketertiban umum dalam masyarakat demokratis."}, {"q": "Kasus: Sekelompok warga di sebuah desa menghalangi tetangganya yang berbeda keyakinan untuk melaksanakan ibadah peringatan hari besar keagamaan di kediamannya dengan alasan bukan agama mayoritas setempat. Tindakan main hakim sendiri tersebut mencederai prinsip dasar hubungan agama dan negara dalam Bab XI Pasal 29 UUD 1945 yang menegaskan bahwa...", "a": ["Negara hanya melindungi kebebasan beribadah bagi pemeluk agama yang jumlah penganutnya terbanyak di setiap provinsi", "Negara berdasar atas Ketuhanan Yang Maha Esa dan negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu", "Urusan pelaksanaan ibadah setiap penduduk sepenuhnya diserahkan pada persetujuan ketua rukun tetangga", "Negara mewajibkan seluruh penduduk menyeragamkan tata cara peribadatan demi ketertiban umum", "Kebebasan beribadat hanya dijamin bagi warga negara asli, bukan penduduk asing yang menetap"], "k": "B", "e": "Bab XI (Agama) Pasal 29 ayat (1) menyatakan Negara berdasar atas Ketuhanan Yang Maha Esa, dan ayat (2) menegaskan Negara menjamin kemerdekaan tiap-tiap penduduk (bukan hanya warga negara) untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu."}, {"q": "Kasus: Di wilayah perbatasan darat dan laut terluar, muncul ancaman penyelundupan senjata serta gangguan keamanan lintas batas. Untuk menghadapinya, TNI bertindak sebagai kekuatan utama pertahanan negara, Kepolisian RI menjaga keamanan dan ketertiban masyarakat, sementara warga masyarakat pesisir aktif melaporkan pergerakan kapal mencurigakan kepada aparat. Sinergi ini mencerminkan sistem pertahanan dan keamanan dalam Bab XII Pasal 30 UUD 1945 yaitu...", "a": ["Sistem pertahanan militeristik terpusat yang hanya melibatkan tentara bayaran profesional", "Sistem pertahanan dan keamanan rakyat semesta (Sishankamrata) dengan TNI dan Polri sebagai kekuatan utama dan rakyat sebagai kekuatan pendukung", "Sistem keamanan swakarsa yang membolehkan warga sipil mempersenjatai diri secara bebas tanpa negara", "Sistem aliansi pertahanan kolektif di bawah komando pasukan asing", "Sistem pemisahan total di mana warga negara dilarang terlibat dalam bela negara"], "k": "B", "e": "Bab XII (Pertahanan dan Keamanan Negara) Pasal 30 ayat (1) dan (2) mengatur bahwa tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara yang dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta (Sishankamrata) oleh TNI dan Polri sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung."}, {"q": "Kasus: Pemerintah pusat dan pemerintah daerah menyusun rancangan APBN dan APBD tahun berikutnya. Dalam dokumen anggaran tersebut, alokasi anggaran fungsi pendidikan ternyata hanya dipatok sebesar 12% dari total belanja negara/daerah dengan dalih penghematan untuk pembangunan infrastruktur jalan tol. Kebijakan anggaran tersebut inkonstitusional karena melanggar amanat Bab XIII Pasal 31 ayat (4) UUD 1945 yang mewajibkan negara...", "a": ["Memprioritaskan anggaran pendidikan sekurang-kurangnya 20% dari anggaran pendapatan dan belanja negara serta dari anggaran pendapatan dan belanja daerah untuk memenuhi kebutuhan penyelenggaraan pendidikan nasional", "Mengalokasikan dana pendidikan maksimal 10% apabila sedang terjadi pembangunan infrastruktur nasional", "Menyerahkan seluruh pembiayaan pendidikan dasar sepenuhnya kepada orang tua peserta didik", "Membebaskan pemerintah daerah dari kewajiban menganggarkan dana pendidikan di APBD", "Mengalihkan anggaran pendidikan untuk subsidi badan usaha milik negara"], "k": "A", "e": "Bab XIII (Pendidikan dan Kebudayaan) Pasal 31 ayat (4) UUD 1945 secara tegas mengamanatkan bahwa negara memprioritaskan anggaran pendidikan sekurang-kurangnya dua puluh persen (20%) dari anggaran pendapatan dan belanja negara serta dari anggaran pendapatan dan belanja daerah."}, {"q": "Kasus: Sebuah korporasi swasta asing mengajukan hak kepemilikan penuh secara pribadi atas seluruh sumber mata air utama dan jaringan distribusi air bersih di sebuah kabupaten, lalu menetapkan tarif komersial tinggi sehingga warga miskin tidak mampu mengakses air bersih. Kebijakan privatisasi total tersebut bertentangan dengan prinsip demokrasi ekonomi dalam Bab XIV Pasal 33 UUD 1945 yang menegaskan bahwa...", "a": ["Bumi dan air dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat", "Seluruh sumber daya alam yang menyangkut hajat hidup orang banyak wajib dimiliki sepenuhnya oleh investor swasta", "Perekonomian nasional disusun berdasarkan persaingan bebas tanpa campur tangan negara", "Fakir miskin dan anak-anak terlantar diserahkan sepenuhnya kepada mekanisme pasar bebas", "Cabang-cabang produksi yang penting bagi negara dikelola secara monopoli oleh korporasi asing"], "k": "A", "e": "Bab XIV (Perekonomian Nasional dan Kesejahteraan Sosial) Pasal 33 ayat (2) dan (3) menegaskan bahwa cabang-cabang produksi yang penting bagi negara dan yang menguasai hajat hidup orang banyak dikuasai oleh negara, serta bumi, air, dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat."}, {"q": "Dalam sistem ketatanegaraan Amerika Serikat dan Indonesia, UUD digolongkan sebagai konstitusi yang bersifat rigid (kaku), sedangkan konstitusi Inggris tergolong fleksibel (luwes). Indikator utama yang membedakan sifat rigid dan fleksibel suatu konstitusi adalah...", "a": ["Ada tidaknya bagian penjelasan resmi yang menyertai batang tubuh undang-undang dasar", "Tingkat kesulitan prosedur perubahannya; konstitusi rigid memerlukan syarat dan mekanisme khusus yang lebih berat dibandingkan pembentukan undang-undang biasa", "Jumlah bab dan pasal yang tercantum di dalam naskah konstitusi tertulis tersebut", "Keikutsertaan lembaga peradilan internasional dalam mengesahkan setiap rancangan undang-undang", "Ada tidaknya pembagian wilayah administratif antara pemerintah pusat dan pemerintah daerah"], "k": "B", "e": "Menurut C.F. Strong, pembeda utama konstitusi fleksibel (luwes) dan rigid (kaku) terletak pada cara perubahannya: konstitusi fleksibel dapat diubah dengan prosedur yang sama seperti membuat undang-undang biasa, sedangkan konstitusi rigid memerlukan prosedur khusus yang lebih berat (seperti kuorum khusus dalam Pasal 37 UUD 1945)."}, {"q": "Jika ditinjau dari substansi teoritisnya, sebuah konstitusi dapat dibedakan menjadi konstitusi politik dan konstitusi sosial. Ketika UUD 1945 tidak hanya mengatur pembagian kekuasaan antarlembaga negara, tetapi juga memuat cita-cita kesejahteraan rakyat, sistem ekonomi kekeluargaan, pemajuan kebudayaan nasional, serta perlindungan fakir miskin, hal tersebut menunjukkan bahwa UUD 1945 juga memiliki karakter...", "a": ["Konstitusi semantik", "Konstitusi sosial", "Konstitusi tidak tertulis", "Konstitusi konfederasi", "Konstitusi absolut"], "k": "B", "e": "Secara teoritis, konstitusi politik mengatur norma penyelenggaraan negara dan hubungan antarlembaga negara, sedangkan konstitusi sosial mengandung cita-cita sosial bangsa, rumusan filosofis negara, sistem sosial, sistem ekonomi, dan sistem politik yang hendak dikembangkan bangsa tersebut."}, {"q": "Pada periode 27 Desember 1949 hingga 17 Agustus 1950, Indonesia memberlakukan Konstitusi Republik Indonesia Serikat (RIS) sebagai konsekuensi hasil Konferensi Meja Bundar (KMB). Perubahan mendasar pada sistem ketatanegaraan Indonesia saat berlakunya Konstitusi RIS tersebut adalah...", "a": ["Bentuk negara berubah menjadi negara serikat (federal) dan sistem pemerintahan berubah menjadi parlementer", "Presiden memegang kekuasaan legislatif dan yudikatif secara mutlak tanpa parlemen", "Seluruh wilayah Indonesia kembali menerapkan UUD 1945 tanpa perubahan sedikit pun", "MPR menetapkan Presiden dan Wakil Presiden untuk masa jabatan seumur hidup", "Mahkamah Konstitusi dibentuk untuk menguji peraturan pemerintah pengganti undang-undang"], "k": "A", "e": "Pemberlakuan Konstitusi RIS (27 Desember 1949 – 17 Agustus 1950) mengubah bentuk negara Indonesia dari kesatuan menjadi serikat (federal) dan mengubah sistem pemerintahannya dari presidensial menjadi parlementer."}, {"q": "Pada era Orde Baru (1966–1999), pemerintah berkomitmen melaksanakan Pancasila dan UUD 1945 secara murni dan konsekuen serta menerbitkan TAP MPR No. IV/MPR/1983. Dampak politik-ketatanegaraan dari ketetapan tersebut terhadap dinamika perubahan konstitusi saat itu adalah...", "a": ["MPR dapat mengubah pasal-pasal UUD 1945 kapan saja melalui musyawarah tertutup tanpa melibatkan publik", "UUD 1945 hampir mustahil diubah karena setiap rencana perubahan wajib terlebih dahulu mendapat persetujuan rakyat melalui referendum nasional", "Presiden berhak mengubah UUD 1945 secara sepihak melalui penerbitan Keputusan Presiden", "Dewan Perwakilan Daerah diberi kewenangan tunggal untuk mengamandemen UUD 1945", "Konstitusi Indonesia dikembalikan pada naskah UUDS 1950"], "k": "B", "e": "Pada masa Orde Baru, MPR berketetapan tidak akan mengubah UUD 1945 dan melalui TAP MPR No. IV/MPR/1983 mensyaratkan bahwa apabila MPR berkehendak mengubah UUD 1945, terlebih dahulu harus meminta pendapat rakyat melalui referendum, sehingga UUD 1945 menjadi sangat sulit diubah."}, {"q": "Kasus: Seorang pejabat publik berpendapat bahwa keberhasilan pembangunan nasional saat ini murni karena kecerdasan teknokratis pemerintah semata, sementara nilai-nilai perjuangan pahlawan di masa lalu sudah tidak relevan lagi dijadikan rujukan moral birokrasi. Cara pandang pejabat tersebut bertentangan dengan makna Alinea Kedua Pembukaan UUD 1945 karena...", "a": ["Kemerdekaan yang dinikmati bangsa Indonesia saat ini merupakan hasil perjuangan panjang pergerakan kemerdekaan yang mengantarkan rakyat ke depan pintu gerbang kemerdekaan untuk diisi menuju negara yang merdeka, bersatu, berdaulat, adil, dan makmur", "Kemerdekaan Indonesia diperoleh melalui penyerahan kedaulatan tanpa perlawanan rakyat", "Tugas generasi penerus bangsa hanya mempertahankan status quo tanpa perlu mewujudkan keadilan dan kemakmuran", "Alinea Kedua hanya berlaku pada masa transisi pemerintahan RIS tahun 1949", "Pembangunan nasional tidak memiliki keterkaitan dengan cita-cita pendiri bangsa"], "k": "A", "e": "Alinea Kedua Pembukaan UUD 1945 menegaskan kesadaran historis bahwa kemerdekaan bukanlah akhir dari perjuangan, melainkan 'pintu gerbang' hasil perjuangan pergerakan kemerdekaan Indonesia yang wajib diisi oleh generasi penerus untuk mewujudkan negara yang merdeka, bersatu, berdaulat, adil, dan makmur."}, {"q": "Kasus: Dalam merespons maraknya penyebaran disinformasi digital yang berpotensi memecah belah persatuan antar-suku dan antar-umat beragama, pemerintah bersama tokoh masyarakat menyusun pedoman literasi digital kebangsaan yang menekankan persatuan nasional sekaligus penghormatan terhadap martabat kemanusiaan dan nilai-nilai ketuhanan. Langkah ini memadukan dua pokok pikiran dalam Pembukaan UUD 1945, yakni...", "a": ["Pokok Pikiran Pertama (Persatuan) dan Pokok Pikiran Keempat (Ketuhanan Yang Maha Esa menurut dasar kemanusiaan yang adil dan beradab)", "Pokok Pikiran Kedua (Keadilan Sosial) dan Pokok Pikiran Ketiga (Kedaulatan Rakyat) saja", "Pokok Pikiran tentang pemisahan kekuasaan federatif dan yudikatif", "Pokok Pikiran mengenai hak veto lembaga eksekutif atas putusan pengadilan", "Pokok Pikiran tentang penghapusan otonomi daerah di seluruh provinsi"], "k": "A", "e": "Menjaga keutuhan bangsa dari perpecahan SARA merupakan wujud Pokok Pikiran Pertama (negara melindungi segenap bangsa berdasar asas persatuan), sedangkan penghormatan martabat manusia dan nilai religius merupakan wujud Pokok Pikiran Keempat (Ketuhanan Yang Maha Esa menurut dasar kemanusiaan yang adil dan beradab)."}, {"q": "Kasus: Pemerintah daerah menerbitkan peraturan daerah tentang pengelolaan tata ruang dan sumber daya alam yang disusun secara tertutup tanpa konsultasi publik dan ternyata hanya menguntungkan segelintir pemodal besar sambil menggusur ruang hidup masyarakat adat setempat. Kebijakan tersebut menyimpang sekaligus dari dua pokok pikiran Pembukaan UUD 1945, yaitu...", "a": ["Pokok Pikiran Ketiga (kedaulatan rakyat/permusyawaratan) dan Pokok Pikiran Kedua (keadilan sosial bagi seluruh rakyat Indonesia)", "Pokok Pikiran Pertama (persatuan) dan Pokok Pikiran Keempat (ketuhanan) semata", "Asas legalitas hukum acara pidana dan hukum perdata internasional", "Prinsip konvensi ketatanegaraan tidak tertulis dan sistem renewal", "Ketentuan mengenai bendera, bahasa, dan lambang negara"], "k": "A", "e": "Penyusunan kebijakan secara tertutup tanpa melibatkan aspirasi rakyat menyimpang dari Pokok Pikiran Ketiga (kedaulatan rakyat berdasar kerakyatan dan permusyawaratan/perwakilan), sedangkan kebijakan yang mengorbankan hak rakyat kecil demi segelintir pemodal menyimpang dari Pokok Pikiran Kedua (keadilan sosial bagi seluruh rakyat Indonesia)."}, {"q": "Alinea Keempat Pembukaan UUD 1945 memuat empat tujuan negara, ketentuan tentang UUD, bentuk negara republik yang berkedaulatan rakyat, serta rumusan dasar negara Pancasila. Apabila sebuah kebijakan pemerintah memprioritaskan pertumbuhan ekonomi tinggi tetapi mengabaikan pemerataan kesejahteraan dan kualitas pendidikan publik, maka kebijakan tersebut belum sepenuhnya memenuhi tujuan negara dalam Alinea Keempat yaitu...", "a": ["Melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia", "Memajukan kesejahteraan umum dan mencerdaskan kehidupan bangsa", "Ikut melaksanakan ketertiban dunia yang berdasarkan kemerdekaan dan perdamaian abadi", "Membentuk pemerintahan negara federal yang terdiri atas negara-negara bagian", "Menghapuskan seluruh bentuk kerja sama perdagangan internasional"], "k": "B", "e": "Empat tujuan negara dalam Alinea Keempat Pembukaan UUD 1945 meliputi: (1) melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia, (2) memajukan kesejahteraan umum, (3) mencerdaskan kehidupan bangsa, dan (4) ikut melaksanakan ketertiban dunia. Mengabaikan pemerataan kesejahteraan dan kualitas pendidikan berarti mengabaikan tujuan memajukan kesejahteraan umum dan mencerdaskan kehidupan bangsa."}, {"q": "Kasus: Dalam sebuah sidang paripurna MPR yang dihadiri oleh seluruh anggota DPR dan anggota DPD, diajukan usul perubahan terhadap pasal mengenai masa jabatan lembaga tinggi negara yang diusulkan secara tertulis oleh 1/3 dari jumlah anggota MPR beserta alasan yang jelas. Agar sidang paripurna MPR tersebut sah untuk memutus perubahan pasal UUD 1945 berdasarkan Bab XVI Pasal 37 UUD 1945, syarat kuorum kehadiran dan persetujuan yang harus dipenuhi adalah...", "a": ["Dihadiri oleh sekurang-kurangnya 2/3 dari jumlah anggota MPR dan disetujui oleh sekurang-kurangnya 50% ditambah satu anggota dari seluruh anggota MPR", "Dihadiri oleh 50% ditambah satu anggota MPR dan disetujui oleh Presiden secara tertulis", "Dihadiri oleh seluruh pimpinan partai politik dan disetujui oleh Mahkamah Konstitusi", "Dihadiri oleh 1/3 anggota DPR dan disetujui oleh seluruh Gubernur se-Indonesia", "Dihadiri oleh 3/4 anggota MPR dan disahkan melalui referendum nasional"], "k": "A", "e": "Berdasarkan Bab XVI (Perubahan Undang-Undang Dasar) Pasal 37 UUD 1945: usul perubahan diajukan sekurang-kurangnya 1/3 jumlah anggota MPR; sidang MPR dihadiri sekurang-kurangnya 2/3 jumlah anggota MPR (ayat 3); dan putusan mengubah pasal-pasal UUD dilakukan dengan persetujuan sekurang-kurangnya 50% ditambah satu anggota dari seluruh anggota MPR (ayat 4)."}, {"q": "Kasus: Sebuah kelompok politik mengusulkan amandemen UUD 1945 untuk mengubah bentuk Negara Kesatuan Republik Indonesia (NKRI) menjadi negara federasi dengan alasan agar setiap provinsi dapat mengelola kekayaannya secara terpisah. Berdasarkan ketentuan Bab XVI Pasal 37 ayat (5) UUD 1945, usulan perubahan tersebut...", "a": ["Dapat dibahas dan disahkan apabila disetujui oleh 2/3 anggota MPR", "Tidak dapat dilakukan perubahan karena khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan", "Dapat dilakukan setelah mendapat rekomendasi dari Dewan Perwakilan Daerah", "Wajib diputuskan melalui uji materiil di Mahkamah Konstitusi terlebih dahulu", "Hanya dapat dilakukan pada masa sidang tahunan MPR di akhir periode jabatan"], "k": "B", "e": "Pasal 37 ayat (5) UUD 1945 secara tegas mengunci bahwa khusus mengenai bentuk Negara Kesatuan Republik Indonesia (NKRI) tidak dapat dilakukan perubahan (klausul yang tidak dapat diubah / unamendable provision)."}, {"q": "Kasus: Seorang warga negara Indonesia mengajukan permohonan kasasi ke Mahkamah Agung setelah merasa putusan pengadilan tinggi keliru menerapkan hukum dalam sengketa perdata. Sementara itu, di lembaga peradilan lain, seorang kandidat kepala daerah mengajukan gugatan perselisihan hasil pemilihan umum ke Mahkamah Konstitusi. Pembagian kewenangan kedua lembaga pelaku kekuasaan kehakiman tersebut selaras dengan Bab IX UUD 1945 khususnya...", "a": ["Pasal 24A untuk kewenangan Mahkamah Agung dan Pasal 24C untuk kewenangan Mahkamah Konstitusi", "Pasal 23E untuk Mahkamah Agung dan Pasal 24B untuk Mahkamah Konstitusi", "Pasal 20A untuk Mahkamah Agung dan Pasal 22D untuk Mahkamah Konstitusi", "Pasal 17 untuk Mahkamah Agung dan Pasal 18 untuk Mahkamah Konstitusi", "Pasal 33 untuk Mahkamah Agung dan Pasal 34 untuk Mahkamah Konstitusi"], "k": "A", "e": "Dalam Bab IX (Kekuasaan Kehakiman), Pasal 24A mengatur wewenang Mahkamah Agung (mengadili pada tingkat kasasi dan menguji peraturan perundang-undangan di bawah UU terhadap UU), sedangkan Pasal 24C mengatur wewenang Mahkamah Konstitusi (antara lain menguji UU terhadap UUD, memutus sengketa kewenangan lembaga negara, pembubaran parpol, dan perselisihan hasil pemilu)."}, {"q": "Kasus: Presiden bermaksud memberikan grasi kepada seorang terpidana yang mengajukan permohonan pengampunan, sekaligus berencana memberikan amnesti dan abolisi kepada sekelompok mantan aktivis politik demi rekonsiliasi nasional. Berdasarkan Bab III Pasal 14 UUD 1945, perbedaan prosedur konstitusional yang wajib diperhatikan Presiden dalam mengambil kedua keputusan tersebut adalah...", "a": ["Grasi dan rehabilitasi diberikan dengan memperhatikan pertimbangan Mahkamah Agung, sedangkan amnesti dan abolisi diberikan dengan memperhatikan pertimbangan Dewan Perwakilan Rakyat", "Grasi dan amnesti keduanya diberikan setelah mendapat persetujuan Mahkamah Konstitusi", "Abolisi dan rehabilitasi diberikan dengan memperhatikan pertimbangan Badan Pemeriksa Keuangan", "Grasi diberikan dengan pertimbangan DPR, sedangkan amnesti diberikan dengan pertimbangan Mahkamah Agung", "Keempatnya dapat diputuskan Presiden tanpa perlu memperhatikan pertimbangan lembaga negara mana pun"], "k": "A", "e": "Berdasarkan Bab III (Kekuasaan Pemerintahan Negara) Pasal 14 UUD 1945: Presiden memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan Mahkamah Agung (ayat 1), sedangkan Presiden memberi amnesti dan abolisi dengan memperhatikan pertimbangan Dewan Perwakilan Rakyat (ayat 2)."}, {"q": "Kasus: Pemerintah Indonesia hendak menandatangani sebuah perjanjian internasional di bidang lingkungan hidup yang menimbulkan akibat luas dan mendasar bagi kehidupan rakyat serta mengharuskan perubahan dan pembentukan undang-undang baru di dalam negeri. Berdasarkan Bab III Pasal 11 ayat (2) UUD 1945, langkah konstitusional yang wajib ditempuh Presiden sebelum mengesahkan perjanjian tersebut adalah...", "a": ["Meminta persetujuan Dewan Perwakilan Rakyat (DPR)", "Meminta pertimbangan Dewan Pertimbangan Agung (DPA)", "Mengajukan uji materiil rancangan perjanjian ke Mahkamah Agung", "Menyelenggarakan pemungutan suara di seluruh DPRD provinsi", "Mengesahkan langsung melalui Peraturan Menteri Luar Negeri tanpa melibatkan parlemen"], "k": "A", "e": "Berdasarkan Pasal 11 ayat (2) UUD 1945, Presiden dalam membuat perjanjian internasional lainnya yang menimbulkan akibat yang luas dan mendasar bagi kehidupan rakyat yang terkait dengan beban keuangan negara, dan/atau mengharuskan perubahan atau pembentukan undang-undang harus dengan persetujuan Dewan Perwakilan Rakyat."}, {"q": "Kasus: Dalam sebuah diskusi hukum tata negara, muncul perdebatan mengenai kemungkinan DPR menjatuhkan Presiden di tengah masa jabatan hanya karena kebijakan ekonomi Presiden tidak populer di mata mayoritas fraksi DPR. Berdasarkan Bab III Pasal 7A, 7B, dan 7C UUD 1945, mekanisme tersebut tidak dapat dilakukan secara politik semata karena...", "a": ["Presiden dan/atau Wakil Presiden hanya dapat diberhentikan dalam masa jabatannya oleh MPR atas usul DPR apabila terbukti melakukan pelanggaran hukum berat (pengkhianatan terhadap negara, korupsi, penyuapan, tindak pidana berat lainnya, atau perbuatan tercela) maupun tidak lagi memenuhi syarat, yang wajib diperiksa dan diputus terlebih dahulu oleh Mahkamah Konstitusi, serta Presiden tidak dapat membekukan dan/atau membubarkan DPR", "Presiden dapat diberhentikan sewaktu-waktu oleh DPR melalui mosi tidak percaya sebagaimana sistem parlementer", "Presiden berhak membubarkan DPR apabila DPR menolak rancangan undang-undang yang diajukan pemerintah", "Pemberhentian Presiden cukup diputuskan oleh Mahkamah Agung tanpa sidang paripurna MPR", "Masa jabatan Presiden dapat diperpanjang tanpa batas apabila disetujui oleh kabinet"], "k": "A", "e": "Dalam sistem presidensial hasil amandemen (Pasal 7A, 7B, dan 7C UUD 1945), Presiden tidak dapat membekukan/membubarkan DPR (Pasal 7C), dan sebaliknya DPR tidak bisa menjatuhkan Presiden hanya karena beda kebijakan politik. Pemakzulan harus didasarkan pada pelanggaran hukum/syarat konstitusional (Pasal 7A) dan wajib melalui putusan hukum Mahkamah Konstitusi sebelum diputus MPR (Pasal 7B)."}, {"q": "Kasus: Seorang warga negara asing yang telah tinggal selama 3 tahun di Indonesia ingin mencalonkan diri menjadi anggota DPR dan langsung mengaku sebagai warga negara Indonesia secara otomatis. Ditinjau dari Bab X Pasal 26 UUD 1945, status kewarganegaraan orang tersebut tidak sah karena...", "a": ["Yang menjadi warga negara ialah orang-orang bangsa Indonesia asli dan orang-orang bangsa lain yang disahkan dengan undang-undang sebagai warga negara", "Setiap orang asing yang menetap lebih dari satu tahun otomatis menjadi warga negara Indonesia", "Status warga negara dan penduduk memiliki hak politik yang sepenuhnya sama tanpa pengecualian", "Pengesahan warga negara asing cukup dilakukan oleh kepala desa setempat", "Hanya orang yang lahir di ibu kota negara yang dapat diakui sebagai warga negara"], "k": "A", "e": "Bab X (Warga Negara dan Penduduk) Pasal 26 ayat (1) UUD 1945 menegaskan bahwa yang menjadi warga negara ialah orang-orang bangsa Indonesia asli dan orang-orang bangsa lain yang disahkan dengan undang-undang sebagai warga negara (melalui proses pewarganegaraan/naturalisasi)."}, {"q": "Kasus: Aparat penyidik menahan seorang tersangka selama berbulan-bulan tanpa surat perintah penahanan yang sah dan memaksanya mengaku melalui kekerasan fisik. Tindakan aparat tersebut melanggar hak asasi manusia yang bersifat tidak dapat dikurangi dalam keadaan apa pun (non-derogable rights) yang dijamin dalam Bab XA Pasal 28I ayat (1) UUD 1945, yaitu...", "a": ["Hak untuk tidak disiksa, hak kemerdekaan pikiran dan hati nurani, hak beragama, hak untuk tidak diperbudak, hak untuk diakui sebagai pribadi di hadapan hukum, dan hak untuk tidak dituntut atas dasar hukum yang berlaku surut", "Hak untuk memperoleh izin mendirikan usaha komersial di kawasan cagar alam", "Hak untuk menolak membayar pajak penghasilan dan retribusi daerah", "Hak untuk bebas melakukan kampanye politik di tempat ibadah", "Hak untuk memilih kewarganegaraan ganda tanpa batas waktu"], "k": "A", "e": "Bab XA Pasal 28I ayat (1) UUD 1945 menegaskan hak-hak asasi manusia yang tidak dapat dikurangi dalam keadaan apa pun (non-derogable rights), meliputi hak untuk hidup, hak untuk tidak disiksa, hak kemerdekaan pikiran dan hati nurani, hak beragama, hak untuk tidak diperbudak, hak untuk diakui sebagai pribadi di hadapan hukum, dan hak untuk tidak dituntut atas dasar hukum yang berlaku surut."}, {"q": "Kasus: Di sebuah kota metropolitan, puluhan anak jalanan terlantar dan penyandang disabilitas berat tidak memperoleh akses layanan kesehatan dasar maupun tempat penampungan layak karena pemerintah daerah beralasan keterbatasan anggaran dan menyerahkan urusan sosial sepenuhnya kepada dermawan swasta. Sikap pembiaran tersebut bertentangan dengan kewajiban konstitusional negara dalam Bab XIV Pasal 34 UUD 1945 yang menegaskan bahwa...", "a": ["Fakir miskin dan anak-anak yang terlantar dipelihara oleh negara, serta negara mengembangkan sistem jaminan sosial bagi seluruh rakyat dan memberdayakan masyarakat yang lemah dan tidak mampu sesuai dengan martabat kemanusiaan", "Pemeliharaan fakir miskin dan anak terlantar sepenuhnya menjadi tanggung jawab lembaga swadaya masyarakat asing", "Fasilitas pelayanan kesehatan dan fasilitas pelayanan umum hanya disediakan bagi warga yang mampu membayar premi komersial", "Negara hanya bertanggung jawab memberikan bantuan sosial pada saat terjadi bencana alam besar", "Sistem jaminan sosial hanya diberlakukan bagi aparatur sipil negara dan anggota parlemen"], "k": "A", "e": "Bab XIV (Perekonomian Nasional dan Kesejahteraan Sosial) Pasal 34 UUD 1945 menegaskan bahwa fakir miskin dan anak-anak yang terlantar dipelihara oleh negara (ayat 1), negara mengembangkan sistem jaminan sosial bagi seluruh rakyat dan memberdayakan masyarakat yang lemah dan tidak mampu (ayat 2), serta negara bertanggung jawab atas penyediaan fasilitas pelayanan kesehatan dan fasilitas pelayanan umum yang layak (ayat 3)."}, {"q": "Kasus: Sebuah komunitas masyarakat hukum adat di pedalaman mempertahankan tradisi pengelolaan hutan larangan dan upacara adat turun-temurun yang selaras dengan kelestarian alam serta nilai-nilai Pancasila. Pemerintah daerah kemudian menerbitkan izin pembukaan lahan yang menggusur seluruh wilayah adat tanpa mengakui hak tradisional mereka. Kebijakan tersebut mengabaikan amanat Bab VI Pasal 18B ayat (2) dan Bab XIII Pasal 32 ayat (1) UUD 1945 yaitu...", "a": ["Negara mengakui dan menghormati kesatuan-kesatuan masyarakat hukum adat beserta hak-hak tradisionalnya sepanjang masih hidup dan sesuai perkembangan masyarakat dan prinsip NKRI, serta memajukan kebudayaan nasional Indonesia di tengah peradaban dunia dengan menjamin kebebasan masyarakat dalam memelihara dan mengembangkan nilai-nilai budayanya", "Seluruh hukum adat dan bahasa daerah wajib dihapuskan demi penyeragaman budaya nasional", "Masyarakat hukum adat hanya diakui apabila memiliki badan hukum perseroan terbatas", "Kebudayaan nasional Indonesia hanya bersumber dari budaya asing yang modern", "Hak-hak tradisional masyarakat adat hanya berlaku di wilayah pulau Jawa"], "k": "A", "e": "Pasal 18B ayat (2) UUD 1945 menegaskan negara mengakui dan menghormati kesatuan-kesatuan masyarakat hukum adat beserta hak-hak tradisionalnya sepanjang masih hidup dan sesuai perkembangan masyarakat serta prinsip NKRI, sedangkan Pasal 32 ayat (1) menegaskan negara memajukan kebudayaan nasional Indonesia dengan menjamin kebebasan masyarakat memelihara dan mengembangkan nilai-nilai budayanya."}, {"q": "Kasus: Dalam sebuah acara resmi kenegaraan tingkat internasional yang diselenggarakan di Jakarta, panitia penyelenggara mengganti penggunaan Bahasa Indonesia dalam pidato resmi Presiden dengan bahasa asing dengan alasan agar lebih mudah dipahami tamu luar negeri. Tindakan panitia tersebut menyimpang dari ketentuan Bab XV Pasal 36 UUD 1945 dan peraturan pelaksananya yang menetapkan bahwa...", "a": ["Bahasa Negara ialah Bahasa Indonesia, yang wajib digunakan dalam pidato resmi Presiden, Wakil Presiden, dan pejabat negara lainnya di dalam maupun di luar negeri", "Bahasa Indonesia hanya digunakan pada acara resmi di tingkat kecamatan dan kelurahan", "Presiden wajib menggunakan bahasa Inggris dalam seluruh sidang kabinet dan pidato kenegaraan", "Bahasa daerah dapat menggantikan kedudukan Bahasa Indonesia sebagai bahasa resmi administrasi negara pusat", "Penggunaan Bahasa Indonesia dalam forum resmi bersifat pilihan tergantung selera penyelenggara acara"], "k": "A", "e": "Bab XV (Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan) Pasal 36 UUD 1945 menetapkan bahwa Bahasa Negara ialah Bahasa Indonesia, yang dalam aturan pelaksanaannya wajib digunakan dalam dokumen resmi negara maupun pidato resmi Presiden dan pejabat negara."}, {"q": "Kasus: Sebuah kementerian membentuk komisi baru dengan kewenangan sangat luas untuk mengawasi masyarakat tanpa dasar undang-undang, hanya berbekal surat edaran menteri. Padahal, pembentukan, pengubahan, dan pembubaran kementerian negara sendiri harus diatur dengan undang-undang sebagai bentuk pembatasan kekuasaan eksekutif. Ketentuan mengenai pengangkatan dan pemberhentian menteri serta pengaturan kementerian negara tersebut tercantum dalam Bab V Pasal 17 UUD 1945 yang menegaskan bahwa...", "a": ["Presiden dibantu oleh menteri-menteri negara yang diangkat dan diberhentikan oleh Presiden, setiap menteri membidangi urusan tertentu dalam pemerintahan, dan pembentukan, pengubahan, serta pembubaran kementerian negara diatur dalam undang-undang", "Menteri-menteri negara dipilih langsung oleh rakyat melalui pemilihan umum serentak setiap lima tahun", "Menteri negara bertanggung jawab sepenuhnya kepada Dewan Perwakilan Rakyat dan tidak dapat diberhentikan oleh Presiden", "Jumlah kementerian negara ditetapkan secara mutlak sebanyak 20 kementerian di dalam UUD 1945", "Pembentukan dan pembubaran kementerian negara cukup ditetapkan melalui keputusan sekretaris kabinet"], "k": "A", "e": "Bab V (Kementerian Negara) Pasal 17 UUD 1945 menegaskan bahwa: (1) Presiden dibantu oleh menteri-menteri negara, (2) Menteri-menteri itu diangkat dan diberhentikan oleh Presiden, (3) Setiap menteri membidangi urusan tertentu dalam pemerintahan, dan (4) Pembentukan, pengubahan, dan pembubaran kementerian negara diatur dalam undang-undang."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 50 * 60; // 50 menit untuk 50 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 175;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI TARGET SKOR (≥ 175 POIN)' : '✕ BELUM MEMENUHI TARGET SKOR (< 175 POIN)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>

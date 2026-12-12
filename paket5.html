@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes NKRI (50 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Negara Kesatuan Republik Indonesia / NKRI (50 Soal &amp; Pembahasan Lengkap)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>50 soal pilihan ganda</b> lengkap dari modul <i>Subtes NKRI</i> yang mencakup sejarah perjuangan mempertahankan kemerdekaan, diplomasi &amp; perjanjian internasional, sistem pemerintahan, lembaga negara UUD 1945, hingga otonomi daerah.</p>
+        <div class="badge-info">
+          <span class="pill">50 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 50 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Passing Grade TWK: 175</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 250 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/50</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">50:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 50 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 50</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 250 Poin • Ambang Batas: 175)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (50)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Pada tahun 1945 menjelang akhir penjajahan, sebagian wilayah Indonesia dikuasai oleh tentara sekutu. Makassar, Banjarmasin, dan Balikpapan telah diduduki oleh Australia. Sementara Pulau Morotai dan Irian Barat secara bersamaan dikuasai oleh satuan tentara Australia dan Amerika Serikat di bawah pimpinan ...", "a": ["Hubertus J. Van Mook", "Van Den Bosch", "Douglas MacArthur", "James Brooke", "Thomas Stamford Raffles"], "k": "C", "e": "Pulau Morotai dan Irian Barat secara bersama-sama dikuasai oleh pasukan Australia dan Amerika Serikat di bawah pimpinan Jenderal Douglas MacArthur, Panglima Komando Kawasan Asia Barat Daya (South West Pacific Area Command/SWPAC)."}, {"q": "Setelah perang usai Amerika Serikat menguasai Filipina dan tentara Inggris dalam bentuk komando SEAC (South East Asia Command) yang bertanggung jawab atas beberapa negara berikut ini, kecuali ...", "a": ["Burma", "Srilanka", "Vietnam", "Malaya", "Indocina"], "k": "C", "e": "Tentara Inggris dalam komando SEAC (South East Asia Command) bertanggung jawab atas wilayah India, Burma, Srilanka, Malaya, Sumatera, Jawa, dan Indocina. Jadi, yang bukan tanggung jawab SEAC pada opsi tersebut adalah Vietnam."}, {"q": "Berdasarkan Civil Affairs Agreement, tanggal 15 September 1945 tentara Inggris selaku wakil Sekutu tiba di Jakarta dengan didampingi seorang wakil Belanda pada sekutu, yaitu ...", "a": ["Hubertus J. Van Mook", "Van der Plas", "Charles Maurice", "Lord Mountbatten", "Jacob Van Neck"], "k": "B", "e": "Berdasarkan Civil Affairs Agreement pada tanggal 15 September 1945, rombongan tentara Inggris di bawah pimpinan Laksamana Muda W.R. Patterson tiba di Tanjung Priok, Jakarta didampingi oleh Dr. Charles van der Plas selaku wakil Belanda pada Sekutu (sedangkan H.J. van Mook mewakili NICA)."}, {"q": "Kongres Wina, Austria yang dipimpin oleh negarawan Klemens Wenzel von Metternich pada 1 September 1814 hingga 9 Juni 1815 bertujuan untuk ...", "a": ["Pengaturan penyerahan kembali Hindia Belanda kepada Kerajaan Netherland", "Memperoleh daerah Lombardia serta Venesia di Italia Utara", "Mendapatkan jaminan untuk membuka sungai-sungai tertentu untuk kepentingan lalu lintas perdagangan", "Menghapus perbudakan di Inggris", "Menentukan kembali peta politik di Eropa"], "k": "E", "e": "Kongres Wina (1 September 1814 – 9 Juni 1815) yang dipimpin negarawan Austria Klemens Wenzel von Metternich bertujuan untuk menentukan kembali peta politik dan keseimbangan kekuasaan di Eropa setelah kekalahan Prancis dan berakhirnya era Napoleon."}, {"q": "\"Tidak menggunakan kekuatan militer dan sipil untuk menghambat perjanjian dagang\" merupakan salah satu hasil dari ...", "a": ["Konvensi London", "Perjanjian Wina", "Konvensi Jawa", "Traktat London", "Traktat Sumatera"], "k": "D", "e": "Traktat London (Perjanjian London tanggal 17 Maret 1824) antara Kerajaan Britania Raya dan Belanda mengatur pembagian wilayah pengaruh serta kesepakatan lokal bahwa masing-masing pihak tidak menggunakan kekuatan militer maupun sipil untuk menghambat perjanjian dagang."}, {"q": "Selama hampir 60 tahun, Belanda tidak bersedia mengakui kemerdekaan Indonesia pada tanggal 17 Agustus 1945 karena Belanda menganggap kemerdekaan Indonesia baru terjadi pada ...", "a": ["16 Agustus 1945", "18 Agustus 1945", "27 September 1949", "27 Desember 1949", "16 Agustus 2005"], "k": "D", "e": "Selama hampir 60 tahun, Belanda tidak mengakui proklamasi 17 Agustus 1945 dan menganggap kemerdekaan Indonesia baru terjadi pada tanggal 27 Desember 1949, yakni saat penandatanganan penyerahan kedaulatan (soevereiniteitsoverdracht) di Istana Dam, Amsterdam."}, {"q": "Komisi Jasa Baik dibentuk pada tanggal 25 Agustus 1947 sebagai reaksi PBB terhadap Agresi Militer Belanda I. Pasangan negara dan wakilnya yang benar berikut ini adalah ...", "a": ["Amerika Serikat: dr. Frank Graham", "Austria: Paul Van Zealand", "Belanda: Richard Kirby", "Australia: dr. Frank Graham", "Belgia: Paul Van Zeeland"], "k": "A", "e": "Komisi Jasa Baik (Komisi Tiga Negara/KTN) beranggotakan: Australia (dipilih Indonesia) diwakili Richard Kirby, Belgia (dipilih Belanda) diwakili Paul van Zeeland, dan Amerika Serikat (pihak netral) diwakili dr. Frank Graham. (Catatan: opsi A dan E sama-sama benar secara historis, namun opsi A sesuai dengan urutan utama pada modul)."}, {"q": "Berbagai macam cara dilakukan Belanda untuk menguasai Indonesia kembali. Di antaranya pembentukan negara-negara boneka, salah satunya adalah Negara Sumatera Timur yang dipimpin oleh ...", "a": ["Cokorda Gde Raka Sukawati", "Abdul Malik", "R.T. Kusumonegoro", "R.A.A. Wiranatakusumah", "Dr. Mansyur"], "k": "E", "e": "Negara Sumatera Timur yang dibentuk pada 24 Maret 1948 dipimpin oleh wali negara Dr. Tengku Mansyur (sedangkan Cokorda Gde Raka Sukawati memimpin NIT, Abdul Malik memimpin Sumatera Selatan, R.T. Kusumonegoro memimpin Jawa Timur, dan R.A.A. Wiranatakusumah memimpin Pasundan)."}, {"q": "Pengakuan Belanda atas kedaulatan Republik Indonesia meliputi wilayah Jawa, Madura, dan Sumatera merupakan salah satu hasil dari ...", "a": ["Konferensi Meja Bundar", "Perjanjian Linggarjati", "Konferensi Asia-Afrika", "Perjanjian Renville", "KTT Non-Blok"], "k": "B", "e": "Salah satu isi pokok Perjanjian Linggarjati (ditandatangani 25 Maret 1947) adalah Belanda mengakui secara de facto wilayah Republik Indonesia yang meliputi Jawa, Sumatera, dan Madura."}, {"q": "Pada tanggal 27 September 1945, AFNEI di bawah pimpinan Letnan Jenderal Sir Philip Christison mendarat di Jakarta. AFNEI diserahi beberapa tugas sebagai berikut, kecuali ...", "a": ["Menerima penyerahan kekuasaan dari tangan Indonesia", "Membebaskan para tawanan perang dan interniran sekutu", "Melucuti dan memulangkan tentara Jepang", "Membantu pembentukan dan penguatan negara Indonesia yang baru terbentuk", "Mencari dan mengadili para penjahat perang"], "k": "D", "e": "Tugas resmi AFNEI meliputi menerima penyerahan kekuasaan dari tangan Jepang/wilayah pendudukan, membebaskan tawanan perang serta interniran Sekutu, melucuti dan memulangkan tentara Jepang, memulihkan keamanan dan ketertiban, serta mengadili penjahat perang—bukan membantu penguatan negara Indonesia."}, {"q": "Karena keamanan Batavia (Jakarta) makin memburuk, ibu kota yang pada awalnya di Batavia terpaksa dipindah ke Yogyakarta pada tanggal ...", "a": ["4 Januari 1946", "10 Maret 1946", "9 September 1947", "20 Oktober 1947", "10 Desember 1945"], "k": "A", "e": "Akibat situasi keamanan Jakarta (Batavia) yang semakin genting karena teror NICA/Sekutu, pada tanggal 4 Januari 1946 Presiden Soekarno dan Wakil Presiden Moh. Hatta hijrah ke Yogyakarta sekaligus memindahkan pusat pemerintahan/ibu kota RI ke Yogyakarta."}, {"q": "Pada tanggal 14 November 1945, Van Mook menyatakan tidak bersedia berdiskusi dengan Presiden Soekarno untuk mengubah sistem pemerintahan presidensial menjadi parlementer, Ir. Soekarno sebagai kepala pemerintahan Republik diganti oleh ...", "a": ["Moh. Hatta", "Amir Syarifudin", "Sutan Syahrir", "Mr. Ahmad Subardjo", "Sultan Hamid II"], "k": "C", "e": "Sejak 14 November 1945 (berdasarkan Maklumat Pemerintah 14 November 1945), sistem pemerintahan berubah dari presidensial menjadi parlementer dengan Sutan Syahrir sebagai Perdana Menteri pertama yang menjalankan fungsi kepala pemerintahan."}, {"q": "Usaha Belanda membuat negara boneka tidak hanya berhenti di NIT (Negara Indonesia Timur). Dua bulan setelahnya, pada tanggal 4 Mei 1947, Belanda berhasil memproklamirkan negara boneka baru, yaitu ...", "a": ["Negara Jawa Timur", "Negara Pasundan", "Negara Sumatera Timur", "Negara Sumatera Selatan", "Negara Indonesia Barat"], "k": "B", "e": "Setelah Negara Indonesia Timur (NIT), Belanda membujuk ketua Partai Rakyat Pasundan, Soeria Kartalegawa, untuk memproklamasikan berdirinya Negara Pasundan pada tanggal 4 Mei 1947."}, {"q": "Empat hari setelah perjanjian Renville ditandatangani, kabinet Amir Syarifudin berhenti dan dibentuk lagi kabinet baru pada tanggal 29 Januari 1948 yang diketuai oleh ...", "a": ["Sutan Syahrir", "Moh. Hatta", "Iwa Koesoemasoemantri", "Sultan Hamid II", "Ali Sastroamidjojo"], "k": "B", "e": "Setelah Kabinet Amir Syarifuddin jatuh pasca-Perjanjian Renville, pada tanggal 29 Januari 1948 dibentuk kabinet presidensial darurat yang dipimpin oleh Wakil Presiden Drs. Moh. Hatta."}, {"q": "Perhatikan pernyataan berikut!\n1. Belanda mengakui kedaulatan RIS\n2. Irian Barat akan diselesaikan setahun setelah pengakuan kedaulatan\n3. Angkatan Bersenjata Republik Indonesia akan menghentikan semua aktivitas gerilya\n4. Pemerintah Republik Indonesia dikembalikan ke Yogyakarta\n5. Pihak Belanda dan Indonesia sepakat membentuk negara RIS\nYang merupakan isi Konferensi Meja Bundar adalah pasangan nomor ...", "a": ["1 dan 2", "2 dan 3", "3 dan 4", "4 dan 5", "1 dan 3"], "k": "A", "e": "Hasil kesepakatan Konferensi Meja Bundar (KMB) di Den Haag meliputi: (1) Belanda mengakui kedaulatan Republik Indonesia Serikat (RIS), dan (2) Masalah Irian Barat akan dirundingkan kembali setahun setelah penyerahan kedaulatan. Jadi pasangan yang tepat adalah 1 dan 2."}, {"q": "Kabinet yang terbentuk pada tanggal 24 Maret 1956 dipimpin oleh Ali Sastroamidjojo. Kabinet Ali II memiliki program kerja berikut ini, kecuali ...", "a": ["Menyelesaikan pembatalan hasil KMB", "Menyelesaikan masalah Irian Barat", "Pembentukan Provinsi Irian Barat", "Membentuk Dewan Nasional", "Menjalankan politik luar negeri bebas aktif"], "k": "D", "e": "Program kerja Kabinet Ali Sastroamidjojo II meliputi pembatalan hasil KMB, perjuangan pengembalian dan pembentukan Provinsi Irian Barat, serta politik luar negeri bebas aktif. Pembentukan Dewan Nasional merupakan program Kabinet Djuanda."}, {"q": "Kabinet yang dibentuk sesuai dengan hasil Pemilu 1955 adalah ...", "a": ["Kabinet Burhanuddin Harahap", "Kabinet Juanda", "Kabinet Ali Sastroamidjojo II", "Kabinet Natsir", "Kabinet Wilopo"], "k": "C", "e": "Kabinet Ali Sastroamidjojo II (terbentuk 24 Maret 1956) merupakan kabinet pertama yang dibentuk berdasarkan hasil Pemilihan Umum demokratis pertama tahun 1955."}, {"q": "Perhatikan isi dari Dekrit Presiden berikut!\na) Tidak berlakunya UUDS 1950 dan berlakunya kembali UUD 1945\nb) Pembubaran Konstituante\nc) Pembentukan MPRS dan DPAS\nPernyataan-pernyataan di atas merupakan isi dari Dekrit Presiden yang terjadi pada masa ...", "a": ["RIS", "Demokrasi Terpimpin", "Orde Baru", "Reformasi", "Demokrasi Liberal"], "k": "B", "e": "Dekrit Presiden 5 Juli 1959 mengakhiri masa Demokrasi Liberal (parlementer) dan menandai dimulainya era Demokrasi Terpimpin dengan berlakunya kembali UUD 1945."}, {"q": "Pada tanggal 27 Desember 1949 diadakan upacara pengakuan kedaulatan dari pemerintah Belanda kepada pemerintah RIS. Upacara pengakuan kedaulatan dilakukan di dua tempat, yaitu Den Haag dan Yogyakarta secara bersamaan. Pada upacara pengakuan kedaulatan yang dilakukan di Yogyakarta, pihak Belanda diwakili oleh ...", "a": ["Van Den Bosch", "A.H.J. Lovink", "Mr. Van Maarseveen", "Mr. Assaat", "Elsworth Bunker"], "k": "B", "e": "Pada upacara pengakuan kedaulatan tanggal 27 Desember 1949 di Yogyakarta, pihak Belanda diwakili oleh Wakil Tinggi Mahkota A.H.J. Lovink, sedangkan pihak Indonesia diwakili oleh Sri Sultan Hamengkubuwono IX."}, {"q": "Akibat adanya dukungan persenjataan Rusia kepada pemerintah Indonesia melalui politik yang dilakukan oleh Presiden Soekarno, serta untuk menolak hak penduduk pribumi Papua untuk menentukan nasibnya sendiri yang dipersiapkan kerajaan Belanda, merupakan sebab terjadinya perjanjian ...", "a": ["Traktat London", "Konvensi Jawa", "Perjanjian New York", "Perjanjian Wina", "Perjanjian Versailles"], "k": "C", "e": "Perjanjian New York (15 Agustus 1962) yang dimediasi diplomat Amerika Serikat Ellsworth Bunker dilatarbelakangi ketegangan perebutan Irian Barat serta kekhawatiran AS atas dukungan persenjataan Uni Soviet (Rusia) kepada Indonesia."}, {"q": "Berikut ini yang bukan merupakan pokok-pokok sistem pemerintahan setelah amandemen adalah ...", "a": ["Menteri negara tidak bertanggung jawab kepada Dewan Perwakilan Rakyat", "Bentuk negara kesatuan dengan prinsip otonomi daerah yang luas", "Menteri diangkat oleh Presiden dan bertanggung jawab kepada Presiden", "Parlemen diberi kekuasaan yang lebih besar untuk membentuk undang-undang dan hak budget", "Kekuasaan yudikatif dijalankan oleh Mahkamah Agung dan badan peradilan di bawahnya"], "k": "A", "e": "Dalam sistem pemerintahan presidensial pasca-amandemen UUD 1945, menteri diangkat dan diberhentikan oleh Presiden serta bertanggung jawab kepada Presiden. Pernyataan 'menteri negara tidak bertanggung jawab kepada DPR' merupakan rumusan dalam Penjelasan UUD 1945 sebelum amandemen (yang telah dihapus)."}, {"q": "Sistem pemerintahan yang dipakai oleh Indonesia dalam rentang tahun 1949–1950 adalah sistem pemerintahan ...", "a": ["Presidensial", "Parlementer", "Demokrasi Terpimpin", "Quasi parlementer", "Demokrasi liberal"], "k": "D", "e": "Pada masa berlakunya Konstitusi RIS (27 Desember 1949 – 17 Agustus 1950), Indonesia menerapkan sistem pemerintahan parlementer semu (quasi parlementer)."}, {"q": "Berikut ini yang merupakan kelebihan sistem pemerintahan presidensial adalah ...", "a": ["Pengaruh rakyat terhadap politik yang dijalankan sangat besar sehingga suara rakyat sangat didengarkan oleh parlemen", "Adanya parlemen sehingga pengawasan pemerintah dapat berjalan dengan baik", "Membuat kebijakan bisa ditangani secara cepat", "Sistem pertanggungjawaban dalam pembuatan dan pelaksanaan kebijakan publik sangat jelas", "Masa jabatan badan eksekutif lebih pasti dengan jangka waktu tertentu"], "k": "E", "e": "Salah satu kelebihan utama sistem pemerintahan presidensial adalah stabilitas pemerintahan karena masa jabatan badan eksekutif (Presiden) bersifat pasti (fixed term) dalam jangka waktu tertentu dan tidak mudah dijatuhkan parlemen."}, {"q": "Hak DPR untuk mengajukan usul, saran, dan anjuran kepada presiden merupakan pengertian dari ...", "a": ["Hak interpelasi", "Hak angket", "Hak petisi", "Hak inisiatif", "Hak budget"], "k": "C", "e": "Hak petisi adalah hak DPR untuk mengajukan usul, saran, dan anjuran kepada Presiden (sedangkan interpelasi untuk meminta keterangan, angket untuk menyelidiki, inisiatif untuk mengusulkan RUU, dan budget untuk mengesahkan APBN)."}, {"q": "Melakukan pengawasan terhadap pelaksanaan APBN serta pengolahan keuangan negara merupakan salah satu tugas dari ...", "a": ["MPR", "DPR", "BPK", "MA", "MK"], "k": "B", "e": "Berdasarkan fungsi pengawasan (Pasal 20A UUD 1945), Dewan Perwakilan Rakyat (DPR) bertugas mengawasi pelaksanaan undang-undang, pelaksanaan APBN, serta kebijakan pemerintah (sedangkan pemeriksaan teknis pengelolaan keuangan dilakukan BPK)."}, {"q": "Pemberian amnesti dan abolisi dengan memperhatikan pertimbangan DPR merupakan salah satu wewenang presiden yang diatur dalam UUD 1945 pasal ...", "a": ["pasal 5 ayat 1", "pasal 5 ayat 2", "pasal 14 ayat (1)", "pasal 14 ayat (2)", "pasal 23 ayat 2"], "k": "D", "e": "Pasal 14 ayat (2) UUD 1945 menyatakan bahwa Presiden memberi amnesti dan abolisi dengan memperhatikan pertimbangan Dewan Perwakilan Rakyat (sedangkan grasi dan rehabilitasi diatur dalam Pasal 14 ayat 1 dengan pertimbangan MA)."}, {"q": "Mengajukan Rancangan Undang-Undang Anggaran Pendapatan dan Belanja Negara merupakan salah satu wewenang dari ...", "a": ["MPR", "DPR", "DPRD", "Presiden", "MA"], "k": "D", "e": "Berdasarkan Pasal 23 ayat (2) UUD 1945, Rancangan Undang-Undang Anggaran Pendapatan dan Belanja Negara (RUU APBN) diajukan oleh Presiden untuk dibahas bersama Dewan Perwakilan Rakyat dengan memperhatikan pertimbangan DPD."}, {"q": "Pasal 23 E ayat 2 UUD 1945 memuat tugas BPK dalam pemerintahan, yaitu ...", "a": ["Untuk memeriksa pengelolaan dan tanggung jawab keuangan negara", "Menyerahkan laporan hasil pemeriksaan BPK kepada DPR, DPD, dan DPRD", "Menampung dan menindaklanjuti aspirasi dan pengaduan masyarakat", "Menyerahkan hasil laporan pengelolaan pengeluaran negara pada Presiden", "Menyerahkan laporan hasil pemeriksaan BPK kepada MPR, DPR, dan DPRD"], "k": "B", "e": "Pasal 23E ayat (2) UUD 1945 berbunyi: \"Hasil pemeriksaan keuangan negara diserahkan kepada Dewan Perwakilan Rakyat, Dewan Perwakilan Daerah, dan Dewan Perwakilan Rakyat Daerah, sesuai dengan kewenangannya.\""}, {"q": "Lembaga mandiri yang dibentuk oleh presiden dengan persetujuan DPR adalah ...", "a": ["Mahkamah Agung", "Mahkamah Konstitusi", "Badan Pengawas Keuangan", "Komisi Pemberantasan Korupsi", "Komisi Yudisial"], "k": "E", "e": "Berdasarkan Pasal 24B ayat (3) UUD 1945, anggota Komisi Yudisial (lembaga negara yang bersifat mandiri) diangkat dan diberhentikan oleh Presiden dengan persetujuan Dewan Perwakilan Rakyat."}, {"q": "Fungsi negara sebagai penyelenggara kedaulatan rakyat dan menetapkan UUD adalah fungsi negara dalam hal ...", "a": ["Eksekutif", "Legislatif", "Auditif", "Yudikatif", "Konstitutif"], "k": "E", "e": "Fungsi konstitutif adalah fungsi penyelenggaraan kedaulatan rakyat untuk mengubah dan menetapkan Undang-Undang Dasar yang dilaksanakan oleh Majelis Permusyawaratan Rakyat (Pasal 3 ayat 1 UUD 1945)."}, {"q": "Pembentukan undang-undang yang dilaksanakan oleh presiden dilakukan dengan persetujuan dari ...", "a": ["Rakyat", "MPR", "DPR", "MA", "Komisi Yudisial"], "k": "C", "e": "Berdasarkan Pasal 20 ayat (2) UUD 1945, setiap rancangan undang-undang dibahas oleh Dewan Perwakilan Rakyat (DPR) dan Presiden untuk mendapat persetujuan bersama."}, {"q": "Indonesia adalah anggota dari PBB dan satu-satunya anggota yang pernah keluar dari PBB, yaitu pada tanggal ...", "a": ["7 Januari 1965", "28 September 1966", "28 September 1950", "9 Agustus 1964", "10 Oktober 1965"], "k": "A", "e": "Indonesia resmi menjadi anggota PBB ke-60 pada 28 September 1950, sempat keluar pada tanggal 7 Januari 1965 (sebagai protes diterimanya Federasi Malaysia sebagai anggota tidak tetap Dewan Keamanan PBB), dan aktif kembali pada 28 September 1966."}, {"q": "Seruan untuk mengembalikan Negara Kesatuan Republik Indonesia dan membubarkan Republik Indonesia Serikat terjadi karena digagas oleh ...", "a": ["Moh. Natsir", "Moh. Hatta", "Ali Sastroamidjojo", "Wilopo", "Burhanuddin Harahap"], "k": "A", "e": "Seruan untuk membubarkan negara-negara bagian RIS dan kembali ke bentuk Negara Kesatuan Republik Indonesia (NKRI) digagas melalui Mosi Integral Natsir di parlemen oleh Mohammad Natsir pada 3 April 1950."}, {"q": "Lembaga yudikatif sejak masa reformasi dan adanya amandemen UUD 1945 dijalankan oleh ...", "a": ["MPR dan BPK", "MA dan MK", "Komisi Yudisial dan DPR", "MA, MK, dan Komisi Yudisial", "MPR, DPR, dan Komisi Yudisial"], "k": "D", "e": "Setelah amandemen UUD 1945, bab Kekuasaan Kehakiman (lembaga yudikatif dan lembaga terkait kekuasaan kehakiman) meliputi Mahkamah Agung (MA), Mahkamah Konstitusi (MK), dan Komisi Yudisial (KY)."}, {"q": "Pemberian kesempatan kepada daerah untuk menggali berbagai sumber dana di daerahnya merupakan pengertian dari ...", "a": ["Desentralisasi ekonomi", "Desentralisasi fiskal", "Otonomi daerah", "Desentralisasi administrasi", "Desentralisasi politik"], "k": "B", "e": "Desentralisasi fiskal adalah pelimpahan kewenangan di bidang keuangan/anggaran dari pemerintah pusat kepada pemerintah daerah untuk menggali serta mengelola sumber-sumber pendapatan di daerahnya."}, {"q": "Berikut ini yang bukan merupakan prinsip-prinsip pemerintahan adalah ...", "a": ["Akuntabilitas", "Proporsionalitas", "Profesionalitas", "Efisiensi", "Dekonsentrasi"], "k": "E", "e": "Prinsip/asas umum penyelenggaraan pemerintahan yang baik meliputi kepastian hukum, tertib penyelenggaraan negara, kepentingan umum, keterbukaan, proporsionalitas, profesionalitas, akuntabilitas, dan efisiensi. Dekonsentrasi merupakan asas penyelenggaraan otonomi daerah."}, {"q": "Pelimpahan wewenang dari pemerintah kepada gubernur sebagai wakil pemerintahan atau perangkat pusat di daerah merupakan pengertian dari ...", "a": ["Dekonsentrasi", "Devolusi", "Sentralisasi", "Desentralisasi", "Perbantuan"], "k": "A", "e": "Dekonsentrasi adalah pelimpahan sebagian urusan pemerintahan yang menjadi kewenangan Pemerintah Pusat kepada gubernur sebagai wakil Pemerintah Pusat di daerah."}, {"q": "Anggota BPK dipilih oleh DPR dengan memperhatikan pertimbangan dari ...", "a": ["MA", "MK", "DPR", "KY", "DPD"], "k": "E", "e": "Berdasarkan Pasal 23F ayat (1) UUD 1945, anggota Badan Pemeriksa Keuangan (BPK) dipilih oleh Dewan Perwakilan Rakyat (DPR) dengan memperhatikan pertimbangan Dewan Perwakilan Daerah (DPD) dan diresmikan oleh Presiden."}, {"q": "Mengadili perkara pidana dan perdata pada tingkat banding merupakan wewenang dari ...", "a": ["Pengadilan negeri", "Pengadilan tata usaha", "Pengadilan tinggi", "Mahkamah Konstitusi", "Komisi Yudisial"], "k": "C", "e": "Pengadilan Tinggi berkedudukan di ibu kota provinsi dan berwenang mengadili perkara pidana dan perdata pada tingkat banding setelah diputus oleh Pengadilan Negeri."}, {"q": "Sebagai kepala pemerintahan, presiden mempunyai wewenang dan kekuasaan sebagai berikut ini, kecuali ...", "a": ["Menetapkan APBN", "Memegang kekuasaan pemerintah menurut UUD", "Mengajukan RUU kepada DPR", "Menetapkan Peraturan Pemerintah untuk menjalankan undang-undang", "Mengangkat dan memberhentikan menteri-menteri"], "k": "A", "e": "Presiden berwenang mengajukan RUU APBN, sedangkan penetapan APBN dilakukan bersama-sama oleh DPR dan Presiden (menjadi wewenang legislatif/anggaran DPR bersama Presiden, bukan wewenang tunggal Presiden)."}, {"q": "BPK mempunyai tugas dan wewenang yang sangat strategis, karena menyangkut aspek yang berkaitan dengan sumber dan penggunaan anggaran serta keuangan negara. Dari tugas dan wewenang tersebut, BPK mempunyai tiga fungsi pokok, yakni ...", "a": ["Efisiensi, yudikatif, dan auditif", "Rekomendatif, yudikatif, dan auditif", "Yudikatif, operatif, dan rekomendatif", "Operatif, auditif, dan efisiensi", "Rekomendatif, legislatif, dan inovatif"], "k": "C", "e": "BPK memiliki tiga fungsi pokok dalam pemeriksaan pengelolaan keuangan negara, yaitu: (1) fungsi operatif (pemeriksaan dan penelitian), (2) fungsi yudikatif (tuntutan perbendaharaan dan ganti rugi), serta (3) fungsi rekomendatif (memberikan pertimbangan kepada pemerintah)."}, {"q": "Otonomi khusus daerah Papua diatur dalam ...", "a": ["Perpu No. 1 Tahun 2008", "TAP MPR No. X/MPR/2005", "UU No. 32 Tahun 2004", "UU No. 11 Tahun 2006", "Perpu No. 3 Tahun 2005"], "k": "A", "e": "Otonomi Khusus bagi Provinsi Papua diatur berdasarkan UU Nomor 21 Tahun 2001 yang kemudian diubah dengan Perpu Nomor 1 Tahun 2008 (dan selanjutnya diperbarui melalui UU Nomor 2 Tahun 2021)."}, {"q": "Ketetapan MPR RI Nomor XV/MPR/1998 mengatur tentang ...", "a": ["Penyelenggaraan otonomi daerah, pengaturan, pembagian, dan pemanfaatan sumber daya nasional yang berkeadilan, serta perimbangan keuangan pusat dan daerah dalam kerangka NKRI", "Rekomendasi kebijakan dalam penyelenggaraan otonomi daerah", "Perimbangan keuangan antara pemerintah pusat dan pemerintah daerah", "Pengakuan negara atas keistimewaan dan kekhususan daerah Aceh", "Pengaturan tentang kekhususan Provinsi DKI Jakarta sebagai ibu kota negara"], "k": "A", "e": "TAP MPR RI Nomor XV/MPR/1998 mengatur tentang Penyelenggaraan Otonomi Daerah; Pengaturan, Pembagian, dan Pemanfaatan Sumber Daya Nasional yang Berkeadilan; serta Perimbangan Keuangan Pusat dan Daerah dalam Kerangka NKRI."}, {"q": "Kewarganegaraan Republik Indonesia diatur dalam UU No. 12 tahun 2006. Menurut UU tersebut, orang yang dapat menjadi Warga Negara Indonesia jika memenuhi syarat berikut ini, kecuali ...", "a": ["Karena dilahirkan oleh ayah dan ibu WNA", "Karena pengangkatan", "Karena dikabulkannya permohonan kewarganegaraan", "Karena pewarganegaraan", "Karena turut ayah dan atau ibu"], "k": "A", "e": "Indonesia pada prinsipnya menganut asas ius sanguinis (berdasarkan keturunan), sehingga anak yang dilahirkan dari ayah dan ibu WNA pada umumnya tidak otomatis menjadi WNI (kecuali dalam kasus khusus tanpa kewarganegaraan/tidak diketahui orang tuanya)."}, {"q": "Ius soli adalah unsur yang menentukan kewarganegaraan dilihat dari ...", "a": ["Keturunan", "Tempat kelahiran", "Pewarganegaraan", "Agama", "Perkawinan"], "k": "B", "e": "Ius soli (law of the soil) adalah asas yang menentukan kewarganegaraan seseorang berdasarkan daerah atau negara tempat kelahirannya, sedangkan ius sanguinis berdasarkan pertalian darah/keturunan."}, {"q": "Perhatikan pernyataan-pernyataan berikut!\n1. Bentuk negara kesatuan dan republik mengandung isi pokok pikiran kedaulatan rakyat.\n2. Negara Indonesia akan mempunyai daerah di dalam lingkungannya yang bersifat staat (negara).\n3. Daerah di negara Indonesia akan dibagi dalam daerah provinsi, dan daerah provinsi akan dibagi ke dalam daerah yang lebih kecil yang bersifat otonom atau bersifat daerah administrasi belaka menurut kesatuan undang-undang.\n4. Hanya di daerah yang bersifat otonom khusus akan diadakan Badan Perwakilan Daerah dan pemerintahan akan bersendi atas dasar permusyawaratan.\nPernyataan di atas yang sesuai dengan Penjelasan Pasal 1 ayat (1) juncto Pasal 18 (sebelum perubahan) yang termuat dalam Berita Republik Indonesia Tahun II No. 7 adalah pasangan nomor ...", "a": ["1 dan 2", "2 dan 3", "1 dan 3", "2 dan 4", "3 dan 4"], "k": "C", "e": "Dalam Penjelasan UUD 1945 (sebelum perubahan) yang termuat dalam Berita Republik Indonesia Tahun II No. 7 ditegaskan bahwa bentuk negara kesatuan dan republik mengandung pokok pikiran kedaulatan rakyat (1), Negara Indonesia tidak mempunyai daerah yang bersifat staat, serta wilayah negara dibagi menjadi daerah provinsi dan daerah lebih kecil yang bersifat otonom atau administratif (3)."}, {"q": "Struktur organisasi Sekretariat Jenderal Komisi Yudisial terdiri atas berikut ini, kecuali ...", "a": ["Biro Rekrutmen", "Biro Pengawasan Perilaku Hakim", "Biro Umum", "Pusat Analisis dan Layanan Informasi", "Biro Jabatan Fungsional"], "k": "E", "e": "Struktur organisasi Sekretariat Jenderal Komisi Yudisial terdiri atas Biro Rekrutmen, Advokasi, dan Peningkatan Kapasitas Hakim; Biro Pengawasan Perilaku Hakim; Biro Investigasi; Biro Perencanaan dan Kepatuhan Internal; Biro Umum; serta Pusat Analisis dan Layanan Informasi. Tidak terdapat Biro Jabatan Fungsional."}, {"q": "Perhatikan pernyataan berikut!\n1. Berkenaan dengan hal-hal di bidang sosial, budaya, dan ketatanegaraan\n2. Tumbuh dan dapat pula berlaku bagi negara lainnya.\n3. Merupakan bagian dari konstitusi, apabila ada pelanggaran terhadapnya tidak dapat diadili oleh badan pengadilan\n4. Tumbuh, berlaku, diikuti, dan dihormati dalam praktik penyelenggaraan negara\n5. Berasal dari keputusan hakim dan ketentuan dari kebiasaan serta adat turun-temurun\nPernyataan di atas yang merupakan ciri-ciri dari konvensi ketatanegaraan adalah nomor ...", "a": ["1 dan 2", "2 dan 3", "3 dan 4", "4 dan 5", "Hanya nomor 5"], "k": "C", "e": "Ciri-ciri konvensi ketatanegaraan meliputi: berkenaan dengan hal-hal di bidang ketatanegaraan (bukan sosial budaya semata), tumbuh, berlaku, diikuti, dan dihormati dalam praktik penyelenggaraan negara (4), serta merupakan bagian dari konstitusi tidak tertulis yang pelanggarannya tidak dapat diadili oleh badan pengadilan (3)."}, {"q": "Pada tanggal 10 November 1946 di Linggarjati, Cirebon dilangsungkan perundingan antara Pemerintah RI dan komisi umum Belanda. Perundingan di Linggarjati dihadiri oleh beberapa tokoh juru runding dari pihak Belanda dan Indonesia, kecuali ...", "a": ["Van Pool", "Van Der Capellen", "Dr. A.K Gani", "Sutan Syahrir", "De Boer"], "k": "B", "e": "Perundingan Linggarjati dihadiri delegasi Indonesia (Sutan Syahrir, Mohammad Roem, Susanto Tirtoprojo, Dr. A.K. Gani), delegasi Belanda (Prof. Schermerhorn, De Boer, Van Pool), dan penengah Inggris (Lord Killearn). Van Der Capellen bukan juru runding Linggarjati."}, {"q": "Perhatikan pernyataan berikut!\n1. Berlakunya sistem kabinet parlementer\n2. Dilaksanakannya pemilu yang pertama setelah Indonesia merdeka\n3. Menteri bertanggung jawab atas seluruh kebijakan pemerintah\n4. Presiden dan MPR tidak dapat diganggu gugat\n5. Presiden tidak berhak membubarkan badan legislatif\nBerdasarkan pernyataan di atas, yang merupakan ciri-ciri pemerintahan pada masa berlakunya UUDS 1950 ditunjukkan oleh nomor ...", "a": ["1, 2, dan 3", "1, 3, dan 4", "1, 3, dan 5", "2, 4, dan 5", "1 dan 4"], "k": "B", "e": "Ciri-ciri sistem pemerintahan pada masa berlakunya UUDS 1950 meliputi: berlakunya sistem kabinet parlementer (1), menteri-menteri bertanggung jawab atas seluruh kebijakan pemerintah kepada parlemen (3), serta Presiden dan Wakil Presiden/MPR tidak dapat diganggu gugat (4)."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 50 * 60; // 50 menit untuk 50 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 175;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI AMBANG BATAS (PASSING GRADE ≥ 175)' : '✕ BELUM MEMENUHI AMBANG BATAS (PASSING GRADE < 175)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>

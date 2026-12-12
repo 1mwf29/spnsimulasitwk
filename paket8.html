@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes Bhinneka Tunggal Ika (50 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Bhinneka Tunggal Ika — Penalaran, Studi Kasus &amp; Konseptual (50 Soal)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>50 soal pilihan ganda berbasis penalaran, studi kasus HOTS, dan pemahaman konseptual</b> dari materi <i>Subtes Bhinneka Tunggal Ika</i>—mencakup sejarah &amp; filosofi Bhinneka Tunggal Ika (Kitab Sutasoma hingga Garuda Pancasila), kesatuan majemuk tunggal &amp; Sumpah Pemuda, hubungan Bhinneka Tunggal Ika dengan Pancasila dan pasal-pasal UUD 1945, kemajemukan horizontal &amp; vertikal dalam negara persatuan, serta studi kasus tantangan Bhinneka Tunggal Ika di era globalisasi.</p>
+        <div class="badge-info">
+          <span class="pill">50 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 50 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Target Skor: ≥ 175 (70%)</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 250 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/50</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">50:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 50 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 50</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 250 Poin • Target Ambang Batas: 175)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (50)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Ungkapan 'Bhinneka Tunggal Ika' ditemukan dalam Kitab Sutasoma yang ditulis oleh Mpu Tantular pada abad XIV di masa Kerajaan Majapahit. Secara harfiah kata bhinneka berarti beragam, tunggal berarti satu, dan ika berarti itu. Konteks historis awal ditulisnya ungkapan tersebut oleh Mpu Tantular di era Majapahit menunjukkan bahwa...", "a": ["Masyarakat Majapahit sejak abad XIV telah memiliki kesadaran filosofis untuk hidup rukun berdampingan di tengah perbedaan agama dan kepercayaan (Hindu-Siwa dan Buddha) dalam satu kesatuan negara", "Kerajaan Majapahit memaksakan penyeragaman agama dan menghapus seluruh tradisi lokal di wilayah Nusantara", "Istilah Bhinneka Tunggal Ika diciptakan oleh pemerintah kolonial Belanda untuk memisahkan suku-suku di Jawa", "Kitab Sutasoma merupakan undang-undang dasar tertulis pertama yang mengatur sistem kepartaian di Majapahit", "Mpu Tantular melarang masyarakat Nusantara menggunakan bahasa daerah selain bahasa Sanskerta"], "k": "A", "e": "Dalam Kitab Sutasoma abad XIV karya Mpu Tantular, Bhinneka Tunggal Ika mencerminkan toleransi dan kerukunan hidup antarumat beragama (khususnya Hindu-Siwa dan Buddha) di bawah naungan Kerajaan Majapahit. Kesadaran hidup bersama dalam keberagaman ini telah tumbuh jauh sebelum era modern."}, {"q": "Dalam perjalanan sejarah perumusan simbol kenegaraan Republik Indonesia, terdapat peran penting tokoh perumus konstitusi yang pertama kali mengusulkan kepada Bung Karno agar ungkapan 'Bhinneka Tunggal Ika' dijadikan semboyan sesanti negara, sebelum kemudian dimasukkan ke dalam rancangan Lambang Negara Garuda Pancasila. Tokoh yang berjasa mengusulkan hal tersebut adalah...", "a": ["Muh. Yamin", "Dr. Radjiman Wediodiningrat", "Sutan Syahrir", "Mr. Assaat", "Haji Agus Salim"], "k": "A", "e": "Dalam proses perumusan konstitusi Indonesia, Muh. Yamin tercatat sebagai tokoh yang pertama kali mengusulkan kepada Bung Karno agar Bhinneka Tunggal Ika dijadikan semboyan sesanti negara, yang kemudian dicantumkan pada pita putih Garuda Pancasila."}, {"q": "Secara visual dan konstitusional, kalimat 'Bhinneka Tunggal Ika' ditulis menggunakan huruf Latin pada sehelai pita putih yang dicengkeram erat oleh kedua kaki burung Garuda Pancasila. Makna simbolis dari pencengkeraman pita bertuliskan semboyan tersebut oleh Garuda Pancasila adalah...", "a": ["Persatuan dan kesatuan bangsa Indonesia di atas keberagaman merupakan prinsip yang dipegang teguh dan dijaga kekuatannya oleh seluruh elemen negara secara berkelanjutan", "Keberagaman budaya daerah hanya boleh dipertahankan apabila berasal dari pulau Jawa saja", "Pemerintah pusat berhak mencabut identitas adat istiadat masyarakat daerah demi stabilitas politik", "Huruf Latin digunakan untuk menggantikan seluruh aksara daerah agar aksara lokal tidak lagi dipelajari", "Semboyan negara hanya berlaku sebagai hiasan seremonial saat peringatan hari kemerdekaan"], "k": "A", "e": "Pita putih bertuliskan Bhinneka Tunggal Ika yang dicengkeram erat oleh Garuda Pancasila melambangkan bahwa bangsa Indonesia berpegang teguh pada persatuan dan kesatuan di tengah segala keberagaman suku, bahasa, budaya, dan agama."}, {"q": "Dalam memahami semboyan Bhinneka Tunggal Ika secara utuh, para pemikir kebangsaan membedakan dimensi antara 'ke-bhinneka-an' dan 'ke-tunggal-ika-an'. Hubungan dialektis yang tepat di antara keduanya adalah...", "a": ["Ke-bhinneka-an merupakan realitas sosial yang bersifat kodrati dalam masyarakat Indonesia, sedangkan ke-tunggal-ika-an adalah cita-cita kebangsaan yang harus terus diwujudkan melalui negara merdeka dan berdaulat", "Ke-bhinneka-an merupakan cita-cita yang ingin dihapuskan, sedangkan ke-tunggal-ika-an adalah penyeragaman budaya lokal", "Ke-bhinneka-an hanya berlaku pada bidang ekonomi, sedangkan ke-tunggal-ika-an hanya berlaku pada bidang militer", "Keduanya merupakan konsep yang saling meniadakan sehingga salah satunya harus dikorbankan", "Ke-tunggal-ika-an merupakan warisan sistem feodal kolonial, sedangkan ke-bhinneka-an adalah hasil globalisasi"], "k": "A", "e": "Ke-bhinneka-an adalah realitas sosial yang nyata ada pada masyarakat Indonesia (beragam suku, agama, bahasa, adat), sedangkan ke-tunggal-ika-an adalah cita-cita kebangsaan untuk bersatu dalam negara Indonesia yang merdeka dan berdaulat sebagai 'jembatan emas'."}, {"q": "Prinsip nasionalisme Indonesia (Persatuan Indonesia) tersusun dalam empat pilar 'kesatuan majemuk tunggal', yakni kesatuan sejarah, kesatuan nasib, kesatuan kebudayaan, dan kesatuan asas kerohanian. Apabila sekelompok pemuda dari berbagai daerah di Indonesia mengadakan festival kolaborasi seni tradisi yang memadukan musik sasando NTT, gamelan Bali, dan angklung Jawa Barat menjadi harmoni musik kebangsaan tanpa menghilangkan ciri khas masing-masing, aktivitas tersebut mencerminkan perwujudan...", "a": ["Kesatuan kebudayaan, di mana keanekaragaman budaya daerah tumbuh dan saling memperkaya menjadi bentuk kebudayaan nasional", "Kesatuan asas kerohanian yang menyeragamkan seluruh keyakinan agama", "Kesatuan nasib akibat penderitaan penjajahan bangsa asing di masa lampau", "Penghapusan identitas budaya daerah demi efisiensi anggaran kebudayaan", "Asimilasi paksa yang meleburkan budaya minoritas ke dalam budaya mayoritas"], "k": "A", "e": "Kesatuan kebudayaan dalam prinsip kesatuan majemuk tunggal berarti keanekaragaman kebudayaan daerah di Indonesia tumbuh berkembang menjadi suatu bentuk kebudayaan nasional yang saling memperkaya tanpa menghilangkan kekhasan asalnya."}, {"q": "Perhatikan empat unsur kesatuan majemuk tunggal berikut:\n1) Kesatuan sejarah\n2) Kesatuan nasib\n3) Kesatuan kebudayaan\n4) Kesatuan asas kerohanian\nKetika bangsa Indonesia dari berbagai latar belakang etnis dan agama memiliki kesamaan cita-cita luhur, pandangan hidup, dan nilai moral yang seluruhnya tersimpul di dalam Pancasila sebagai dasar negara, hal ini menegaskan terpenuhinya unsur...", "a": ["Kesatuan asas kerohanian", "Kesatuan nasib", "Kesatuan geografis maritim", "Kesatuan bahasa daerah", "Kesatuan administrasi kolonial"], "k": "A", "e": "Kesatuan asas kerohanian adalah adanya ide, cita-cita, dan nilai-nilai kerohanian bersama yang secara keseluruhan tersimpul dalam Pancasila."}, {"q": "Sumpah Pemuda tanggal 28 Oktober 1928 merupakan tonggak sejarah luar biasa karena berhasil meruntuhkan sekat egosentrisme kedaerahan. Dalam ikrar Sumpah Pemuda terkandung tiga aspek persatuan Indonesia, yaitu aspek satu nusa, aspek satu bangsa, dan aspek satu bahasa. Alasan rasional dipilihnya bahasa Melayu menjadi bahasa Indonesia sebagai 'bahasa persatuan' dalam aspek satu bahasa adalah...", "a": ["Agar wilayah kepulauan dan bangsa baru yang terdiri atas ratusan suku bangsa berbeda dapat berkomunikasi secara setara, demokratis, dan efektif tanpa dominasi feodal salah satu suku besar", "Karena bahasa daerah lain dilarang digunakan di lingkungan keluarga dan upacara adat", "Karena pemerintah kolonial Belanda mewajibkan seluruh organisasi pemuda memakai bahasa Melayu", "Karena seluruh penduduk Nusantara pada tahun 1928 sudah tidak lagi menggunakan bahasa daerah", "Untuk menggantikan sepenuhnya seluruh kosakata sastra lokal di berbagai provinsi"], "k": "A", "e": "Aspek satu bahasa dalam Sumpah Pemuda bertujuan agar bangsa Indonesia yang terdiri atas beragam suku bangsa dan bahasa daerah memiliki sarana komunikasi bersama yang inklusif dan pemersatu tanpa meniadakan bahasa daerah."}, {"q": "Proklamasi Kemerdekaan 17 Agustus 1945 sering disebut sebagai 'jembatan emas' bagi bangsa Indonesia yang majemuk. Makna metafora 'jembatan emas' dalam konteks Bhinneka Tunggal Ika adalah...", "a": ["Negara Indonesia yang merdeka dan berdaulat menjadi wahana konstitusional untuk merangkul seluruh keberagaman dalam satu ikatan bangsa guna mewujudkan cita-cita dan tujuan nasional", "Kemerdekaan hanya diperuntukkan bagi kelompok masyarakat yang tinggal di ibu kota negara", "Setelah proklamasi kemerdekaan, seluruh perbedaan suku dan agama otomatis hilang dengan sendirinya", "Negara merdeka berfungsi menyeragamkan seluruh pola pikir dan adat istiadat warga negara", "Jembatan emas bermakna kebebasan setiap daerah untuk memisahkan diri dari NKRI"], "k": "A", "e": "Wahana yang digagas sebagai 'jembatan emas' untuk merangkul keberagaman dalam sebuah bangsa adalah negara Indonesia yang merdeka dan berdaulat dari Sabang sampai Merauke."}, {"q": "Dalam wawasan kebangsaan Indonesia, pernyataan bahwa 'keragaman merupakan kekayaan yang harus dipersatukan, tetapi tidak boleh diseragamkan' mengandung implikasi penting bagi perumusan kebijakan publik, yakni...", "a": ["Kebijakan nasional harus berlandaskan persatuan dan kesetaraan hukum sambil tetap menghormati, melindungi, dan memberi ruang hidup bagi kekhasan budaya serta kearifan lokal tiap daerah", "Pemerintah pusat harus menetapkan satu jenis pakaian adat, satu tarian, dan satu bahasa lokal untuk seluruh provinsi", "Prinsip persatuan Indonesia menuntut penghapusan seluruh lembaga adat di desa-desa", "Keberagaman budaya dianggap sebagai penghambat modernisasi sehingga harus ditinggalkan", "Setiap daerah wajib menerapkan peraturan daerah yang bertentangan dengan konstitusi nasional"], "k": "A", "e": "Prinsip persatuan tidak boleh dipersempit maknanya menjadi penyeragaman. Keragaman suku, agama, dan budaya adalah kekayaan bangsa yang harus dipersatukan di bawah Pancasila dan UUD 1945 tanpa menyeragamkan identitas lokalnya."}, {"q": "Kasus: Di sebuah lingkungan kerja instansi pemerintah, dua orang pegawai baru berasal dari daerah yang berbeda. Pegawai A menganggap adat dan logat daerahnya paling unggul sehingga sering meremehkan cara komunikasi Pegawai B yang lebih halus dan lambat. Jika ditinjau dari nilai dasar Bhinneka Tunggal Ika, sikap Pegawai A bertentangan dengan prinsip...", "a": ["Kesetaraan martabat antarbudaya serta kesadaran bahwa perbedaan latar belakang merupakan modal untuk saling melengkapi, bukan alasan untuk bersikap etnosentris", "Kompetisi bebas yang membenarkan dominasi kelompok mayoritas atas minoritas", "Penyeragaman dialek seluruh pegawai negeri menjadi satu logat daerah tertentu", "Pemisahan ruang kerja berdasarkan kesamaan suku bangsa dan asal provinsi", "Pengabaian profesionalisme kerja demi menjaga solidaritas kesukuan"], "k": "A", "e": "Bhinneka Tunggal Ika mengajarkan untuk melepaskan egosentrisme kedaerahan dan menjadikan perbedaan sebagai modal membangun bangsa dengan sikap saling menghormati dalam kesetaraan."}, {"q": "Pancasila memiliki kedudukan sentral dalam menjaga keberlangsungan bangsa Indonesia yang majemuk dari segi agama, etnis, ras, bahasa, dan golongan. Hubungan fungsional antara Bhinneka Tunggal Ika dan Pancasila adalah...", "a": ["Pancasila menjadi landasan falsafah hidup, ideologi negara, dan sumber kaidah hukum yang mengikat serta menyatukan seluruh kemajemukan bangsa yang tercermin dalam semboyan Bhinneka Tunggal Ika", "Bhinneka Tunggal Ika menggantikan kedudukan Pancasila sebagai dasar negara apabila terjadi konflik sosial", "Pancasila hanya berlaku bagi warga negara yang memeluk agama mayoritas, sedangkan Bhinneka Tunggal Ika untuk minoritas", "Pancasila berfungsi menyeragamkan seluruh perbedaan agama dan suku di Indonesia", "Bhinneka Tunggal Ika berada di atas Pembukaan UUD 1945 sehingga dapat mengubah sila-sila Pancasila"], "k": "A", "e": "Pancasila adalah landasan dan falsafah hidup bangsa Indonesia yang majemuk serta sumber kaidah hukum NKRI, sehingga menjadi titik temu (common platform) yang memungkinkan semboyan Bhinneka Tunggal Ika terwujud nyata."}, {"q": "Dalam UUD 1945 hasil amandemen, Pasal 6A ayat (3) mensyaratkan bahwa pasangan calon Presiden dan Wakil Presiden yang terpilih harus memperoleh suara lebih dari 50% dengan sedikitnya 20% suara di setiap provinsi yang tersebar di lebih dari setengah jumlah provinsi di Indonesia. Keterkaitan aturan konstitusional ini dengan semangat Bhinneka Tunggal Ika adalah...", "a": ["Menjamin bahwa Presiden dan Wakil Presiden memiliki legitimasi representatif dari berbagai wilayah Indonesia yang majemuk sehingga benar-benar menjadi simbol persatuan nasional", "Membatasi hak pilih warga negara yang tinggal di provinsi dengan jumlah penduduk sedikit", "Mewajibkan Presiden dan Wakil Presiden berasal dari satu suku bangsa yang sama", "Menghapuskan peran partai politik dalam mengusulkan pasangan calon kepala negara", "Menjadikan pemilihan presiden hanya ditentukan oleh suara di pulau Jawa saja"], "k": "A", "e": "Pasal 6A ayat (3) UUD 1945 memastikan Presiden dan Wakil Presiden terpilih merupakan pilihan mayoritas rakyat yang tersebar secara geografis dan kultural di berbagai wilayah Indonesia, sehingga mempertegas perannya sebagai simbol persatuan nasional."}, {"q": "Pencantuman ketentuan mengenai Pemerintahan Daerah dalam Pasal 18, Pasal 18A, dan Pasal 18B UUD 1945 merupakan wujud nyata implementasi Bhinneka Tunggal Ika dalam sistem ketatanegaraan karena...", "a": ["Mengakomodasi semangat otonomi daerah, mengakui satuan pemerintahan daerah yang bersifat khusus/istimewa, serta menghormati kesatuan masyarakat hukum adat beserta hak-hak tradisionalnya dalam bingkai NKRI", "Memberikan hak kepada setiap provinsi untuk membentuk negara bagian yang berdaulat penuh", "Menyerahkan seluruh urusan pertahanan, moneter, dan peradilan kepada pemerintah kabupaten/kota", "Menghapuskan kewenangan pemerintah pusat dalam melakukan pembinaan dan pengawasan daerah", "Memisahkan pengelolaan sumber daya alam antarprovinsi tanpa perimbangan keuangan nasional"], "k": "A", "e": "Pasal 18, 18A, dan 18B UUD 1945 menampung semangat otonomi daerah untuk memperjuangkan kesejahteraan daerah sekaligus mengakui kekhususan/keistimewaan daerah dan masyarakat hukum adat dalam kesatuan NKRI."}, {"q": "Kasus: Sebuah pulau terluar di wilayah perbatasan Indonesia menjadi sasaran klaim sepihak oleh negara tetangga melalui penerbitan peta nasional negara tersebut. Dalam kerangka hubungan Bhinneka Tunggal Ika dan UUD 1945, dasar konstitusional utama yang menegaskan kedaulatan dan batas wilayah Nusantara sebagai satu kesatuan negara kepulauan adalah...", "a": ["Pasal 25A UUD 1945", "Pasal 29 ayat (2) UUD 1945", "Pasal 36A UUD 1945", "Pasal 6A ayat (3) UUD 1945", "Pasal 26 ayat (1) UUD 1945"], "k": "A", "e": "Pasal 25A UUD 1945 mengukuhkan kedaulatan wilayah NKRI sebagai sebuah negara kepulauan yang berciri Nusantara dengan batas-batas dan hak-haknya yang ditetapkan dengan undang-undang, guna menangkal potensi perubahan batas akibat separatisme, sengketa perbatasan, atau pendudukan asing."}, {"q": "Pasal 26 ayat (1) UUD 1945 menyatakan bahwa yang menjadi warga negara ialah orang-orang bangsa Indonesia asli dan orang-orang bangsa lain yang disahkan dengan undang-undang sebagai warga negara, sedangkan Pasal 26 ayat (2) menegaskan penduduk ialah warga negara Indonesia dan orang asing yang bertempat tinggal di Indonesia. Implikasi ketentuan ini terhadap praktik Bhinneka Tunggal Ika di masyarakat adalah...", "a": ["Negara memberikan kepastian status hukum bagi masyarakat keturunan maupun orang asing yang menetap secara sah sebagai penduduk Indonesia dengan hak dan kewajiban sesuai peraturan perundang-undangan tanpa diskriminasi rasial", "Orang asing yang berwisata ke Indonesia selama tiga hari otomatis memperoleh hak memilih dalam pemilu", "Hanya penduduk dari suku tertentu yang berhak memperoleh perlindungan hukum di pengadilan", "Warga negara keturunan bangsa lain tidak memiliki kewajiban menaati hukum nasional Indonesia", "Status kependudukan di Indonesia ditentukan berdasarkan kesamaan agama semata"], "k": "A", "e": "Pasal 26 UUD 1945 mencerminkan keterbukaan dan kepastian hukum bagi keberagaman latar belakang warga negara maupun penduduk Indonesia, di mana hak dan kewajiban diatur secara adil sesuai undang-undang."}, {"q": "Kasus: Pemerintah daerah di suatu kabupaten menerbitkan surat edaran yang melarang pendirian rumah ibadah dan pelaksanaan perayaan hari besar keagamaan kelompok pemeluk agama minoritas meskipun seluruh syarat administratif dan persetujuan warga sekitar telah terpenuhi. Kebijakan pemda tersebut melanggar jaminan kebhinnekaan yang diatur secara tegas dalam UUD 1945...", "a": ["Pasal 29 ayat (2), yang menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu", "Pasal 25A tentang batas wilayah negara kepulauan Nusantara", "Pasal 36A tentang lambang negara Garuda Pancasila", "Pasal 18A tentang hubungan keuangan antara pemerintah pusat dan daerah", "Pasal 6A ayat (3) tentang syarat perolehan suara pemilihan presiden"], "k": "A", "e": "Pasal 29 ayat (2) UUD 1945 merupakan landasan konstitusional perlindungan kemajemukan agama dan kepercayaan di Indonesia dengan menjamin kemerdekaan tiap penduduk untuk memeluk agama dan beribadat menurut agama/kepercayaannya."}, {"q": "Pasal 32 ayat (1) dan ayat (2) UUD 1945 mengatur bahwa negara memajukan kebudayaan nasional Indonesia di tengah peradaban dunia dengan menjamin kebebasan masyarakat dalam memelihara dan mengembangkan nilai-nilai budayanya, serta negara menghormati dan memelihara bahasa daerah sebagai kekayaan budaya nasional. Kedua ayat tersebut menunjukkan bahwa hubungan antara kebudayaan daerah dan kebudayaan nasional bersifat...", "a": ["Saling menopang dan simbiotik; pemeliharaan kebudayaan dan bahasa daerah justru menjadi fondasi bagi kemajuan kebudayaan nasional Indonesia", "Saling bertentangan sehingga kebudayaan daerah harus dibatasi agar kebudayaan nasional dapat tumbuh", "Terpisah secara kaku di mana pemerintah pusat hanya mengurus budaya modern dan mengabaikan masyarakat adat", "Hierarkis di mana hanya satu budaya daerah terbesar yang diakui sebagai kebudayaan nasional", "Sementara hingga seluruh masyarakat beralih sepenuhnya pada budaya global"], "k": "A", "e": "Pasal 32 UUD 1945 menjadi landasan yuridis pengakuan identitas budaya masyarakat tradisional/adat serta menjamin kebebasan masyarakat memelihara dan mengembangkan budaya dan bahasa daerahnya sebagai bagian dari kekayaan kebudayaan nasional."}, {"q": "Penegasan simbol pemersatu bangsa dalam UUD 1945 melalui rumusan 'Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika' tercantum secara eksplisit pada...", "a": ["Pasal 36A UUD 1945", "Pasal 36 UUD 1945", "Pasal 35 UUD 1945", "Pasal 36B UUD 1945", "Pasal 32 ayat (2) UUD 1945"], "k": "A", "e": "Pasal 36A UUD 1945 menegaskan secara konstitusional bahwa Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika (sementara Pasal 35 mengatur Bendera Negara, Pasal 36 Bahasa Negara, dan Pasal 36B Lagu Kebangsaan)."}, {"q": "Perhatikan pasangan pasal-pasal UUD 1945 dan muatan nilai Bhinneka Tunggal Ika berikut:\n1) Pasal 6A ayat (3) → Presiden sebagai simbol persatuan nasional\n2) Pasal 18B ayat (2) → Pengakuan kesatuan masyarakat hukum adat\n3) Pasal 29 ayat (2) → Jaminan kemerdekaan beragama dan beribadat\n4) Pasal 32 ayat (2) → Penghormatan dan pemeliharaan bahasa daerah\nBerdasarkan keempat pasangan di atas, dapat disimpulkan bahwa arsitektur konstitusi UUD 1945...", "a": ["Menjadikan Bhinneka Tunggal Ika bukan sekadar slogan moral, melainkan norma hukum dasar yang terlembaga dalam sistem politik, pemerintahan daerah, kewarganegaraan, kebudayaan, dan kehidupan beragama", "Hanya mengatur persatuan dalam aspek simbolik tanpa memberikan perlindungan hak bagi masyarakat adat", "Menyerahkan perlindungan hak minoritas sepenuhnya pada mekanisme pasar bebas", "Mengutamakan sentralisasi kekuasaan dengan menghapuskan otonomi daerah", "Membatasi kebebasan masyarakat dalam mengembangkan ekspresi budaya lokal"], "k": "A", "e": "Berbagai pasal dalam UUD 1945 (Pasal 6A, 18, 18A, 18B, 25A, 26, 29, 32, dan 36A) mengoperasionalkan nilai Bhinneka Tunggal Ika ke dalam hukum dasar yang konkret di seluruh aspek kehidupan bernegara."}, {"q": "Kasus: Sebuah perusahaan tambang memperoleh izin eksplorasi di wilayah hutan ulayat milik masyarakat hukum adat tanpa pernah melakukan konsultasi, persetujuan, maupun penghormatan terhadap situs sakral dan hak tradisional masyarakat adat setempat. Jika masyarakat adat memperjuangkan hak konstitusionalnya dengan merujuk pada UUD 1945, kombinasi pasal yang paling tepat menjadi landasan hukum mereka adalah...", "a": ["Pasal 18B ayat (2) dan Pasal 32 ayat (1) UUD 1945", "Pasal 6A ayat (3) dan Pasal 25A UUD 1945", "Pasal 26 ayat (1) dan Pasal 36A UUD 1945", "Pasal 29 ayat (2) dan Pasal 35 UUD 1945", "Pasal 1 ayat (1) dan Pasal 37 UUD 1945"], "k": "A", "e": "Pasal 18B ayat (2) UUD 1945 mengakui dan menghormati kesatuan-kesatuan masyarakat hukum adat beserta hak-hak tradisionalnya, sedangkan Pasal 32 ayat (1) menjamin penghormatan negara terhadap identitas budaya dan hak masyarakat tradisional."}, {"q": "Dalam sejarah ketatanegaraan Indonesia sebelum amandemen UUD 1945, para pendiri negara telah menyadari realitas kemajemukan masyarakat Nusantara dengan merumuskan bahwa negara Indonesia terdiri atas *Zelfbesturende landschappen* (daerah-daerah swapraja) dan *Volksgemeenschappen* (desa atau yang setingkat dengan itu seperti nagari, marga, dan subak). Implikasi utama dari pengakuan historis tersebut adalah...", "a": ["Negara Indonesia dibangun dengan menyerap kekhasan tiap kelompok masyarakat untuk membentuk satu bangsa, karena mengabaikan eksistensi mereka akan menggagalkan cita-cita persatuan Indonesia", "Seluruh desa adat dan daerah swapraja dibubarkan setelah kemerdekaan agar seragam di bawah satu sistem", "Hanya struktur pemerintahan desa di pulau Jawa yang diakui secara sah oleh konstitusi", "Pemerintah pusat tidak berwenang mengatur administrasi pemerintahan di tingkat kabupaten", "Setiap desa adat berhak membentuk konstitusi dan mata uang sendiri di luar hukum nasional"], "k": "A", "e": "Pengakuan *Zelfbesturende landschappen* dan *Volksgemeenschappen* dalam penjelasan UUD 1945 pra-amandemen membuktikan bahwa pendiri bangsa membentuk satu bangsa Indonesia dengan menyerap dan menghormati kekhasan lokal, bukan meniadakannya."}, {"q": "Kasus: Di sebuah kota metropolitan, muncul wacana untuk menghapus pelajaran muatan lokal bahasa daerah di seluruh sekolah dengan alasan bahasa daerah dianggap tidak relevan dengan persaingan global. Apabila ditinjau dari amanat UUD 1945 terkait Bhinneka Tunggal Ika, kebijakan penghapusan tersebut keliru karena...", "a": ["Bertentangan dengan Pasal 32 ayat (2) UUD 1945 yang menegaskan bahwa negara menghormati dan memelihara bahasa daerah sebagai kekayaan budaya nasional", "Bahasa daerah merupakan satu-satunya bahasa resmi yang digunakan dalam sidang kabinet", "Pasal 36 UUD 1945 mewajibkan seluruh warga negara hanya berkomunikasi menggunakan bahasa daerah", "Penghapusan bahasa daerah melanggar ketentuan batas wilayah dalam Pasal 25A UUD 1945", "Bahasa daerah hanya boleh dipelajari oleh masyarakat adat yang tinggal di daerah terpencil"], "k": "A", "e": "Pasal 32 ayat (2) UUD 1945 secara tegas mengamanatkan bahwa negara menghormati dan memelihara bahasa daerah sebagai kekayaan budaya nasional, selaras dengan penguasaan bahasa Indonesia dan bahasa asing."}, {"q": "Dalam konteks Pasal 25A UUD 1945 dan Bhinneka Tunggal Ika, menjaga keutuhan batas geografis wilayah NKRI dari Sabang sampai Merauke memiliki makna strategis bagi kemajemukan bangsa, yakni...", "a": ["Keutuhan wilayah darat, laut, dan udara merupakan wadah fisik tempat seluruh suku, agama, ras, dan golongan hidup berdampingan dan bertumbuh bersama sebagai satu bangsa", "Batas wilayah negara hanya penting bagi kepentingan militer tanpa kaitan dengan kesejahteraan warga", "Wilayah kepulauan Indonesia dapat dibagi-bagi menjadi negara-negara kecil berdasarkan kesamaan etnis", "Pengelolaan wilayah perbatasan sepenuhnya diserahkan kepada swasta asing demi percepatan investasi", "Kedaulatan wilayah hanya berlaku pada pulau-pulau besar yang memiliki kepadatan penduduk tinggi"], "k": "A", "e": "Pengukuhan kedaulatan wilayah dalam Pasal 25A UUD 1945 memastikan ruang hidup seluruh masyarakat Indonesia yang beragam tetap utuh dalam satu negara kepulauan Nusantara tanpa terpecah oleh separatisme maupun sengketa eksternal."}, {"q": "Pasal 26 ayat (1) UUD 1945 mengakui orang-orang bangsa Indonesia asli dan orang-orang bangsa lain yang disahkan dengan undang-undang sebagai warga negara. Apabila seorang ASN di bagian pelayanan publik memperlambat pengurusan dokumen kependudukan seorang pemohon hanya karena pemohon tersebut berasal dari etnis keturunan Tionghoa atau Arab, tindakan ASN tersebut merupakan pelanggaran terhadap...", "a": ["Prinsip persamaan kedudukan warga negara dalam hukum dan pemerintahan serta nilai keadilan sosial dalam Bhinneka Tunggal Ika", "Asas efisiensi birokrasi yang membolehkan pembedaan pelayanan berdasarkan latar belakang etnis", "Kebijakan otonomi daerah yang memberi kewenangan diskriminatif kepada petugas layanan", "Prinsip demokrasi perwakilan yang mengutamakan kelompok mayoritas", "Ketentuan batas teritorial laut Indonesia menurut hukum internasional"], "k": "A", "e": "Dalam negara persatuan berlandaskan Bhinneka Tunggal Ika dan UUD 1945 (Pasal 26 dan Pasal 27 ayat 1), setiap warga negara memiliki kedudukan yang sama di hadapan hukum dan pemerintahan tanpa diskriminasi asal-usul keturunan."}, {"q": "Dalam analisis sosiologis mengenai kemajemukan bangsa Indonesia, struktur sosial masyarakat terbagi ke dalam dua dimensi, yaitu diferensiasi (perbedaan) horizontal dan stratifikasi (perbedaan) vertikal. Contoh pasangan fenomena kemajemukan horizontal dan vertikal yang paling tepat adalah...", "a": ["Horizontal: keberagaman suku Minangkabau, Dayak, dan Bugis serta perbedaan bahasa daerah; Vertikal: perbedaan tingkat pendidikan, strata sosial ekonomi, dan jabatan pekerjaan", "Horizontal: perbedaan tingkat pendapatan dan kualitas permukiman; Vertikal: perbedaan agama dan ras", "Horizontal: perbedaan posisi politik di pemerintahan; Vertikal: perbedaan adat istiadat dan warna kulit", "Horizontal: perbedaan gelar akademik; Vertikal: perbedaan asal pulau dan bahasa ibu", "Horizontal: seluruh perbedaan yang bersifat tetap; Vertikal: seluruh perbedaan yang tidak dapat diubah"], "k": "A", "e": "Perbedaan horizontal mencakup keragaman yang bersifat sejajar/tidak bertingkat (suku, ras, bahasa, adat istiadat, agama), sedangkan perbedaan vertikal mencakup capaian yang diperoleh melalui prestasi (strata sosial ekonomi, posisi politik, tingkat pendidikan, kualitas pekerjaan, dan kondisi permukiman)."}, {"q": "Kasus: Di sebuah kawasan industri baru, terjadi ketegangan sosial antara kelompok pekerja pendatang yang menempati perumahan modern berfasilitas lengkap dengan warga lokal di permukiman padat yang mayoritas bekerja di sektor informal dengan upah rendah. Konflik kemudian merembet menjadi sentimen kesukuan. Ditinjau dari teori kemajemukan bangsa Indonesia, akar persoalan yang memicu ketegangan tersebut sebenarnya adalah...", "a": ["Perbedaan vertikal (kesenjangan strata sosial-ekonomi, kualitas pekerjaan, dan kondisi permukiman) yang mengalami politisasi atau pergeseran menjadi konflik identitas horizontal (kesukuan)", "Perbedaan horizontal semata karena dua suku bangsa tidak pernah dapat hidup berdampingan secara damai", "Ketiadaan aturan perundang-undangan yang mengatur hubungan ketenagakerjaan di kawasan industri", "Kesamaan tingkat kesejahteraan antara pekerja pendatang dan warga lokal di sekitar pabrik", "Penyeragaman budaya lokal oleh perusahaan industri di kawasan tersebut"], "k": "A", "e": "Dalam masyarakat majemuk, ketimpangan pada dimensi vertikal (strata ekonomi, pekerjaan, permukiman) sering kali memicu kecemburuan sosial yang mudah disulut menjadi konflik sentimen horizontal (suku/agama/asal daerah) apabila tidak dikelola secara adil."}, {"q": "Konsepsi NKRI sebagai 'negara persatuan' memiliki karakteristik yang berbeda secara fundamental dari negara totalitarian maupun negara individualistik-liberal. Pernyataan berikut yang paling tepat menggambarkan keseimbangan dalam negara persatuan berlandaskan Bhinneka Tunggal Ika adalah...", "a": ["Negara menjamin persamaan kedudukan seluruh warga negara di hadapan hukum dan pemerintahan, serta mengakui otonomi individu secara seimbang dengan kepentingan kolektivitas rakyat tanpa mengabaikan pluralisme", "Negara berhak meniadakan hak asasi individu dan menghapus pluralisme masyarakat demi ketertiban mutlak penguasa", "Kepentingan individu ditempatkan jauh di atas kepentingan bangsa sehingga negara tidak boleh mengatur ketertiban umum", "Negara hanya melindungi hak-hak golongan tertentu yang berjasa besar dalam pembangunan ekonomi", "Pluralisme masyarakat diakui dengan cara memisahkan hukum pidana berdasarkan suku dan agama masing-masing"], "k": "A", "e": "Negara persatuan mempersatukan seluruh bangsa dalam wadah NKRI atas dasar kesamaan kedudukan di hadapan hukum dan pemerintahan, mengakui otonomi individu secara seimbang dengan kolektivitas rakyat, dan bukan negara totalitarian/otoritarian yang menafikan pluralisme maupun hak asasi warga."}, {"q": "Mengapa konsep 'negara persatuan' yang dianut NKRI tidak boleh ditafsirkan sebagai negara yang bersifat totalitarian atau otoritarian?", "a": ["Karena sifat totalitarian/otoritarian mengabaikan realitas pluralisme masyarakat dan menafikan otonomi individu rakyat yang hak serta kewajiban asasinya dijamin secara tegas oleh UUD 1945", "Karena negara persatuan tidak memiliki lembaga penegak hukum maupun pemerintahan pusat yang efektif", "Karena negara persatuan bertujuan menghapuskan seluruh batas wilayah administratif provinsi", "Karena dalam negara persatuan setiap kelompok masyarakat bebas melanggar hukum atas nama kebebasan", "Karena negara totalitarian hanya dapat diterapkan pada negara yang berbentuk federasi"], "k": "A", "e": "Negara persatuan tidak boleh dipahami sebagai cita negara totalitarian atau otoritarian yang mengabaikan pluralisme dan menafikan otonomi individu rakyat yang dijamin hak-hak dan kewajiban asasinya dalam UUD."}, {"q": "Perhatikan perilaku kehidupan bermasyarakat berikut:\n1) Menyelesaikan sengketa pemanfaatan fasilitas umum lingkungan melalui musyawarah warga tanpa main hakim sendiri.\n2) Menggalang gotong royong membantu tetangga yang tertimpa musibah tanpa memandang perbedaan agama dan suku.\n3) Mengutamakan kepentingan ketertiban umum di atas kepentingan kelompok pribadi saat mengadakan acara adat.\n4) Menolak warga pendatang dari luar pulau untuk menyewa tempat tinggal di lingkungan RT.\nPerilaku yang mencerminkan aktualisasi Bhinneka Tunggal Ika dalam kehidupan bermasyarakat ditunjukkan oleh nomor...", "a": ["1, 2, dan 3", "1, 2, dan 4", "1, 3, dan 4", "2, 3, dan 4", "1, 2, 3, dan 4"], "k": "A", "e": "Aktualisasi Bhinneka Tunggal Ika dalam masyarakat meliputi menciptakan kerukunan layaknya keluarga, semangat tolong-menolong dan kerja sama, menyelesaikan urusan bersama lewat musyawarah, serta mengutamakan kepentingan bersama di atas kepentingan pribadi/golongan. Sikap eksklusif menolak warga pendatang (nomor 4) bertentangan dengan nilai tersebut."}, {"q": "Kasus: Dalam rapat musyawarah pembangunan desa (Musrenbangdes), terjadi perdebatan sengit antara dua dusun. Dusun A mendesak agar seluruh dana desa dialokasikan untuk membangun balai kesenian tradisional mereka, sementara Dusun B membutuhkan perbaikan saluran irigasi pertanian yang menopang pangan seluruh warga desa. Sebagai ketua panitia musyawarah yang berpegang pada prinsip Bhinneka Tunggal Ika dalam kehidupan bermasyarakat, keputusan paling bijak yang harus ditempuh adalah...", "a": ["Mengajak peserta musyawarah memprioritaskan perbaikan saluran irigasi karena menyangkut kepentingan dan kebutuhan hidup bersama seluruh warga desa, sambil mengagendakan dukungan bertahap bagi pelestarian seni budaya", "Memenangkan usulan Dusun A karena memiliki jumlah peserta rapat yang hadir lebih banyak", "Membatalkan seluruh program pembangunan desa agar tidak terjadi perdebatan antarwarga", "Membagi anggaran secara paksa tanpa melibatkan perwakilan kedua dusun dalam diskusi", "Menyerahkan seluruh keputusan anggaran desa kepada pihak swasta di luar desa"], "k": "A", "e": "Dalam kehidupan bermasyarakat berlandaskan Bhinneka Tunggal Ika, urusan bersama diselesaikan melalui musyawarah dengan mengutamakan kepentingan bersama dan pemenuhan kebutuhan hidup masyarakat luas di atas kepentingan kelompok tertentu, tanpa mengabaikan pelestarian budaya."}, {"q": "Kemajemukan bangsa Indonesia yang terdiri atas ratusan suku bangsa dan kebudayaan daerah sering kali memunculkan fenomena 'kebudayaan daerah bersifat kewilayahan' (seperti budaya pesisir kota pelabuhan yang merupakan perjumpaan berbagai etnis Nusantara). Dalam perspektif Bhinneka Tunggal Ika, fenomena akulturasi budaya antarsuku di tingkat lokal tersebut menunjukkan bahwa...", "a": ["Interaksi antarkelompok suku bangsa secara alami melahirkan titik temu kultural yang mempererat kohesi sosial dan memperkaya khazanah budaya bangsa", "Kebudayaan daerah harus diisolasi agar tidak pernah bersentuhan dengan kebudayaan suku lainnya", "Percampuran budaya antarsuku di daerah akan menghilangkan identitas bangsa Indonesia", "Hanya budaya yang bersifat homogen yang dapat bertahan di tengah masyarakat modern", "Pemerintah perlu melarang perpindahan penduduk antarpulau demi menjaga kemurnian budaya lokal"], "k": "A", "e": "Selain kebudayaan kelompok suku bangsa, masyarakat Indonesia memiliki kebudayaan daerah bersifat kewilayahan yang merupakan pertemuan berbagai budaya suku bangsa di daerah tersebut, menjadi bukti nyata integrasi sosial dalam kemajemukan."}, {"q": "Kasus: Seorang pimpinan unit kerja di instansi pemerintah pusat harus membentuk tim satuan tugas (satgas) penanganan krisis layanan publik. Ia memiliki kandidat pegawai yang sangat kompeten dari berbagai daerah, agama, dan latar belakang pendidikan. Namun, salah seorang staf menyarankan agar tim diisi hanya oleh pegawai yang berasal dari satu daerah asal yang sama dengan pimpinan agar 'lebih kompak dan mudah diatur'. Sikap pimpinan yang paling sesuai dengan prinsip NKRI sebagai negara persatuan adalah...", "a": ["Menolak saran tersebut dan menyusun tim berdasarkan kompetensi, integritas, serta keterwakilan yang inklusif agar tercipta sinergi perspektif dalam melayani masyarakat yang majemuk", "Menerima saran staf demi menghindari perbedaan cara pandang selama rapat koordinasi tim", "Membentuk dua tim terpisah berdasarkan kesamaan agama dan asal daerah masing-masing pegawai", "Memberikan jabatan strategis hanya kepada pegawai yang memiliki hubungan kekerabatan daerah", "Menunda pembentukan tim satgas hingga seluruh pegawai memiliki latar belakang budaya yang sama"], "k": "A", "e": "Negara persatuan menuntut pengelolaan pemerintahan yang mengatasi paham perseorangan maupun golongan (primordialisme), menjamin persamaan kedudukan warga negara, serta menjadikan keberagaman sebagai kekuatan kolaboratif."}, {"q": "Dalam kehidupan berbangsa, perbedaan vertikal seperti perbedaan tingkat pendidikan, strata sosial-ekonomi, dan kualitas pekerjaan merupakan keniscayaan dalam masyarakat modern. Agar kemajemukan vertikal tersebut tidak berubah menjadi disintegrasi sosial, peran strategis negara menurut nilai Bhinneka Tunggal Ika adalah...", "a": ["Menjamin akses keadilan sosial, pemerataan kesempatan pendidikan, dan mobilitas sosial yang adil bagi seluruh warga negara tanpa diskriminasi latar belakang suku maupun agama", "Menghapuskan seluruh perbedaan profesi dan menetapkan pendapatan yang sama persis bagi setiap warga", "Membatasi akses pendidikan tinggi hanya bagi kelompok masyarakat yang berada di perkotaan", "Membiarkan kesenjangan ekonomi melebar karena dianggap sebagai hukum alam semata", "Memberikan hak istimewa hukum kepada warga negara yang memiliki strata ekonomi paling tinggi"], "k": "A", "e": "Perbedaan vertikal diperoleh melalui capaian/prestasi. Negara berkewajiban menjamin kesetaraan kesempatan, keadilan sosial, dan persamaan di hadapan hukum agar mobilitas sosial terbuka adil bagi semua warga dan mencegah kecemburuan sosial."}, {"q": "Salah satu urgensi Bhinneka Tunggal Ika di dalam negara persatuan adalah menyatukan pandangan dan tingkah laku kebangsaan di atas simbol-simbol pemersatu seperti Bendera Merah Putih, Bahasa Indonesia, dan dasar negara Pancasila. Mengapa penyatuan pandangan dan tingkah laku kebangsaan tersebut tidak bertentangan dengan kebebasan berekspresi budaya lokal?", "a": ["Karena yang disatukan adalah komitmen loyalitas terhadap nilai-nilai dasar kebangsaan dan konstitusi bersama, sementara ekspresi seni, adat, dan tradisi lokal tetap bebas hidup dan berkembang", "Karena simbol pemersatu nasional hanya berlaku di gedung-gedung pemerintahan pusat", "Karena kebudayaan lokal secara otomatis dilebur menjadi satu tarian dan satu bahasa nasional", "Karena warga negara bebas mengabaikan konstitusi selama menggunakan atribut budaya daerah", "Karena penyatuan pandangan kebangsaan hanya diwajibkan bagi aparatur sipil negara"], "k": "A", "e": "Bhinneka Tunggal Ika menyelaraskan pedoman sikap kebangsaan di bawah Pancasila, UUD 1945, Merah Putih, dan Bahasa Indonesia sambil tetap menjaga kebebasan masyarakat mengembangkan kekayaan budaya daerahnya."}, {"q": "Kasus: Di sebuah sekolah menengah negeri yang siswanya berasal dari beragam agama dan suku, pengurus OSIS merencanakan kegiatan 'Pekan Budaya & Lintas Iman' untuk memperkenalkan kuliner tradisional, pakaian adat, dan dialog kerukunan antarumat beragama. Namun, ada pihak luar yang memprotes kegiatan tersebut karena dianggap mencampuradukkan ajaran agama. Sikap kepala sekolah yang paling tepat dalam menyikapi polemik ini adalah...", "a": ["Tetap menyelenggarakan kegiatan dengan menegaskan batasan yang jelas bahwa acara tersebut bertujuan membangun saling pengertian, toleransi, dan penghargaan atas keragaman budaya serta kerukunan umat beragama tanpa mencampuradukkan ritual ibadah", "Membubarkan seluruh kegiatan ekstrakurikuler OSIS agar sekolah terhindar dari diskusi mengenai keberagaman", "Mewajibkan seluruh siswa mengikuti tata cara ibadah salah satu agama mayoritas di sekolah", "Memisahkan kelas belajar siswa berdasarkan latar belakang agama dan suku masing-masing", "Melarang siswa memakai pakaian adat daerahnya saat peringatan hari besar nasional"], "k": "A", "e": "Dialog lintas budaya dan kerukunan antarumat beragama memperkuat semangat kekeluargaan dan saling menghormati dalam Bhinneka Tunggal Ika, selama tetap menghormati kemurnian keyakinan dan tata ibadah masing-masing pemeluk agama."}, {"q": "Dalam membangun pemahaman multikulturalisme di Indonesia, upaya merawat keragaman budaya tidak cukup hanya menjadi slogan di tingkat elite nasional, melainkan harus terinternalisasi hingga ke tingkat lokal dan kehidupan sehari-hari. Indikator keberhasilan internalisasi paham Bhinneka Tunggal Ika pada tingkat komunitas lokal adalah...", "a": ["Tumbuhnya sikap empati, saling percaya, gotong royong lintas identitas, serta kemampuan menyelesaikan perbedaan melalui musyawarah secara damai", "Hilangnya seluruh bahasa ibu dan tradisi lokal karena digantikan sepenuhnya oleh budaya populer asing", "Terbentuknya permukiman eksklusif yang hanya boleh dihuni oleh satu kelompok suku tertentu", "Meningkatnya fanatisme golongan yang menganggap kelompoknya paling berhak atas fasilitas publik", "Kepatuhan warga hanya ketika diawasi langsung oleh aparat keamanan di lapangan"], "k": "A", "e": "Pemahaman keragaman budaya yang diadopsi sebagai pedoman hidup di tingkat lokal tercermin dari kerukunan layaknya keluarga, kerja sama, empati, dan musyawarah mufakat dalam masyarakat."}, {"q": "Perhatikan pernyataan berikut:\n'Dalam negara persatuan, kehidupan orang perorangan ataupun golongan-golongan dalam masyarakat diakui sebagai individu dan kolektivitas warga negara, terlepas dari dasar kesukuan dan keagamaan.'\nMakna yuridis-politis dari prinsip tersebut bagi setiap warga negara Indonesia adalah...", "a": ["Hak sipil dan politik setiap warga negara melekat pada status kewarganegaraannya sebagai bangsa Indonesia, bukan ditentukan oleh seberapa besar jumlah populasi suku atau agamanya", "Hak politik warga negara dihitung secara proporsional berdasarkan asal suku mayoritas di provinsi tersebut", "Kelompok masyarakat dengan jumlah penduduk kecil tidak memiliki hak untuk menyampaikan aspirasi politik", "Individu tidak memiliki hak pribadi karena seluruh aspek hidupnya ditentukan oleh kelompok adat", "Status kewarganegaraan seseorang dapat dicabut apabila ia berpindah domisili ke provinsi lain"], "k": "A", "e": "Dalam negara persatuan, prinsip kewargaan (citizenship) menjamin persamaan kedudukan di hadapan hukum dan pemerintahan bagi setiap warga negara sebagai individu maupun kolektivitas tanpa diskriminasi suku, agama, ras, maupun golongan."}, {"q": "Di era globalisasi dan keterbukaan informasi digital saat ini, arus masuk kebudayaan asing berlangsung sangat cepat dan masif. Dampak negatif yang muncul ketika masyarakat menerima kebudayaan baru dari luar begitu saja tanpa filter nilai kebangsaan adalah...", "a": ["Terjadinya penyimpangan kebudayaan, lunturnya jati diri dan kearifan lokal bangsa, serta meningkatnya sikap individualistis yang menggerus semangat gotong royong", "Semakin kuatnya penguasaan generasi muda terhadap sastra klasik Nusantara", "Hilangnya seluruh persoalan kesenjangan ekonomi antarwilayah di Indonesia", "Berkurangnya penggunaan media sosial sebagai sarana penyebaran informasi publik", "Meningkatnya solidaritas sosial tanpa memerlukan pendidikan karakter di sekolah"], "k": "A", "e": "Dampak buruk globalisasi yang membawa budaya baru secara tak terkendali membuat komposisi budaya semakin kompleks dan berpotensi menimbulkan penyimpangan kebudayaan apabila diterima mentah-mentah tanpa filter Pancasila dan Bhinneka Tunggal Ika."}, {"q": "Kasus: Sebuah algoritma media sosial cenderung menyajikan konten yang sesuai dengan preferensi pengguna sehingga membentuk ruang gema (*echo chamber*). Akibatnya, isu-isu sensitif bernuansa SARA (Suku, Agama, Ras, dan Antargolongan) dan ujaran kebencian mudah viral serta memicu polarisasi tajam di tengah masyarakat. Strategi paling tepat untuk menjaga relevansi Bhinneka Tunggal Ika di ruang digital adalah...", "a": ["Meningkatkan literasi digital berbasis moderasi dan wawasan kebangsaan, melakukan verifikasi fakta sebelum berbagi informasi, serta menindak tegas penyebar hoaks dan ujaran kebencian SARA sesuai hukum yang berlaku", "Memutus seluruh jaringan internet nasional agar masyarakat tidak terpapar informasi dari luar negeri", "Membiarkan ujaran kebencian beredar bebas dengan alasan kebebasan berekspresi tanpa batas", "Membentuk grup media sosial tertutup berdasarkan kesamaan suku untuk saling menyerang kelompok lain", "Menghapus seluruh konten budaya daerah dari platform digital karena dianggap tidak modern"], "k": "A", "e": "Masalah klasik SARA yang diperkuat arus informasi global harus diatasi dengan kesadaran bahwa Indonesia selamanya adalah negara multikultural, disertai literasi digital, sikap saling menghormati, dan penegakan hukum yang adil."}, {"q": "Mengapa semboyan Bhinneka Tunggal Ika diyakini akan selalu relevan mengiringi kehidupan bernegara Indonesia sampai kapan pun, meskipun zaman terus berubah dan teknologi berkembang pesat?", "a": ["Karena secara sosiologis dan historis komposisi rakyat Indonesia akan selalu bersifat multikultural dan majemuk, sehingga bangsa ini senantiasa membutuhkan perekat persatuan di tengah dinamika perubahan", "Karena perkembangan teknologi akan menghapuskan seluruh perbedaan suku dan agama dalam waktu singkat", "Karena semboyan negara tidak diperbolehkan dipelajari secara kritis oleh generasi muda", "Karena Indonesia menutup diri dari segala bentuk pergaulan dan kerja sama internasional", "Karena globalisasi secara otomatis menghilangkan potensi konflik sosial di masyarakat"], "k": "A", "e": "Semboyan Bhinneka Tunggal Ika selamanya relevan karena komposisi rakyat Indonesia akan terus beragam sampai kapan pun. Dinamika zaman dan masuknya budaya baru tidak boleh memudarkan kesadaran bahwa kita tetap satu kesatuan."}, {"q": "Dalam menghadapi arus globalisasi budaya, sikap bijak yang selaras dengan semangat Bhinneka Tunggal Ika adalah tidak bersikap xenofobia (anti-asing secara membabi buta) maupun larut sepenuhnya dalam westernisasi/budaya luar. Contoh penerapan sikap selektif-adaptif tersebut dalam pembangunan bangsa adalah...", "a": ["Menyerap ilmu pengetahuan, teknologi, dan etos kerja modern dari peradaban global untuk memajukan bangsa sambil tetap berpijak pada nilai-nilai Pancasila dan melestarikan budaya Nusantara", "Menolak seluruh teknologi digital dan sistem kesehatan modern karena berasal dari luar negeri", "Mengganti seluruh upacara adat dan bahasa daerah dengan budaya populer asing agar terlihat maju", "Membatasi hubungan diplomatik dan perdagangan hanya dengan negara yang memiliki budaya serumpun", "Menganggap budaya lokal lebih rendah daripada budaya negara-negara industri maju"], "k": "A", "e": "Dalam era globalisasi, masuknya unsur budaya baru disikapi secara terbuka namun selektif dengan berpegang pada jati diri Pancasila dan Bhinneka Tunggal Ika."}, {"q": "Kasus: Di sebuah kabupaten yang masyarakatnya sangat heterogen, menjelang pemilihan kepala daerah muncul selebaran anonim yang mengimbau warga untuk tidak memilih calon pemimpin yang berbeda suku dan agama, serta menuduh bahwa jika kelompok tertentu menang maka hak-hak warga lain akan dirampas. Sebagai seorang ASN yang menjaga netralitas dan merawat Bhinneka Tunggal Ika, tindakan paling tepat yang Anda lakukan adalah...", "a": ["Menjaga netralitas politik praktis, tidak ikut menyebarkan selebaran provokatif tersebut, melaporkan temuan kampanye SARA kepada Bawaslu/pihak berwenang, serta mengedukasi lingkungan sekitar untuk mengutamakan persatuan dan rekam jejak kinerja calon", "Ikut membagikan selebaran tersebut di grup percakapan warga agar masyarakat lebih waspada terhadap kelompok tertentu", "Mengajak rekan sekantor mendukung calon yang memiliki kesamaan latar belakang budaya dengan mayoritas pegawai", "Membiarkan saja konflik horizontal berkembang di lingkungan masyarakat karena bukan urusan kedinasan", "Menolak memberikan pelayanan administrasi kepada warga yang berbeda pilihan politik"], "k": "A", "e": "ASN wajib menjaga netralitas sekaligus menjadi perekat persatuan bangsa dengan menolak politisasi identitas SARA, melaporkannya melalui saluran resmi (Bawaslu), serta mengedukasi masyarakat menjaga kerukunan."}, {"q": "Selain masalah klasik SARA, tantangan serius yang dapat mengancam persatuan dan kesatuan bangsa di era modern adalah ketimpangan sosial dan kesenjangan ekonomi antarwilayah maupun antarkelompok masyarakat. Hubungan antara keadilan ekonomi dengan kokohnya Bhinneka Tunggal Ika adalah...", "a": ["Pemerataan pembangunan dan pengurangan kesenjangan ekonomi memperkuat rasa memiliki seluruh warga terhadap NKRI sehingga perbedaan suku dan agama tidak mudah dieksploitasi menjadi konflik sosial", "Kesenjangan ekonomi tidak memiliki pengaruh apa pun terhadap stabilitas persatuan nasional", "Persatuan bangsa hanya dapat dijaga melalui pidato kenegaraan tanpa perlu pemerataan kesejahteraan", "Pertumbuhan ekonomi cukup dipusatkan di wilayah perkotaan besar agar efisiensi anggaran tercapai", "Perbedaan kelas ekonomi harus dijadikan batas pergaulan sosial di lingkungan sekolah dan kantor"], "k": "A", "e": "Perbedaan SARA maupun ketimpangan sosial dan kesenjangan ekonomi tidak boleh dijadikan pembatas persatuan. Keadilan sosial dan pemerataan kesejahteraan merupakan fondasi nyata agar keberagaman tetap harmonis."}, {"q": "Kasus: Sebuah merek produk fesyen lokal memadukan motif tenun ikat Sumba (NTT), batik tulis Pekalongan (Jawa Tengah), dan songket Palembang (Sumatra Selatan) dalam satu koleksi busana modern yang dipamerkan di ajang mode internasional. Ditinjau dari perspektif Bhinneka Tunggal Ika di era globalisasi, langkah kreatif tersebut menunjukkan bahwa...", "a": ["Keberagaman budaya daerah merupakan keunggulan kompetitif dan modal dasar pembangunan kreatif yang mampu mengangkat martabat kebudayaan nasional di kancah dunia", "Perpaduan motif daerah merusak keaslian masing-masing tradisi sehingga harus dilarang", "Budaya tradisional Indonesia hanya layak dipamerkan di museum tanpa inovasi modern", "Globalisasi selalu berdampak buruk dan mematikan kreativitas pengrajin lokal", "Hanya satu motif budaya daerah yang boleh mewakili Indonesia di forum internasional"], "k": "A", "e": "Dalam konteks Bhinneka Tunggal Ika, keanekaragaman budaya merupakan kekuatan tangguh dan modal dasar pembangunan yang memajukan kebudayaan nasional di tengah peradaban dunia (sejalan dengan Pasal 32 UUD 1945)."}, {"q": "Kasus: Seorang mahasiswa Indonesia yang sedang menempuh studi di luar negeri melihat perdebatan di forum daring antar-sesama pelajar Indonesia mengenai perbedaan adat kebiasaan daerah asal mereka, yang berujung pada saling ejek antardaerah. Jika mahasiswa tersebut ingin menengahi dengan berpedoman pada prinsip kesatuan majemuk tunggal, pesan reflektif yang paling tepat disampaikan adalah...", "a": ["Mengingatkan bahwa seluruh pelajar Indonesia memiliki kesatuan sejarah, kesatuan nasib, dan satu identitas kebangsaan yang sama di mata dunia, sehingga perbedaan adat lokal seharusnya menjadi kebanggaan bersama, bukan bahan perpecahan", "Meminta pelajar dari daerah minoritas untuk menyembunyikan identitas daerahnya selama berada di luar negeri", "Menyatakan bahwa perbedaan adat di Indonesia memang membuktikan bahwa bangsa Indonesia tidak pernah bersatu", "Mengusulkan agar perhimpunan pelajar Indonesia dipecah berdasarkan provinsi asal masing-masing", "Membiarkan saling ejek tersebut terus berlangsung sebagai bagian dari kebebasan berpendapat"], "k": "A", "e": "Kesatuan sejarah dan kesatuan nasib mengingatkan bahwa seluruh anak bangsa berada dalam satu perjalanan sejarah dan identitas yang sama sebagai bangsa Indonesia."}, {"q": "Dalam kehidupan masyarakat multikultural, sering kali muncul sikap eksklusivisme kelompok, yaitu kecenderungan memisahkan diri dari pergaulan masyarakat luas dan hanya mau berinteraksi dengan kelompok yang seiman, sesuku, atau segolongan. Dampak jangka panjang dari sikap eksklusivisme tersebut terhadap ketahanan nasional adalah...", "a": ["Menurunnya modal sosial dan rasa saling percaya antarwarga sehingga masyarakat menjadi rentan terprovokasi isu SARA dan mudah terpecah belah", "Meningkatnya kualitas toleransi karena setiap kelompok tidak pernah saling bertemu", "Mempercepat terwujudnya integrasi nasional yang kokoh di seluruh lapisan masyarakat", "Menghilangkan seluruh perbedaan budaya sehingga masyarakat menjadi seragam", "Memperkuat semangat gotong royong lintas agama dalam pembangunan desa"], "k": "A", "e": "Eksklusivisme mengikis interaksi lintas identitas dan rasa kekeluargaan yang menjadi inti Bhinneka Tunggal Ika, sehingga melemahkan kohesi sosial dan memperbesar kerentanan konflik horizontal."}, {"q": "Kasus: Dalam pembangunan proyek infrastruktur nasional di suatu daerah adat, pemerintah daerah menghadapi penolakan warga karena jalur proyek melintasi area pemakaman leluhur yang dikeramatkan masyarakat setempat. Berdasarkan nilai musyawarah dan penghormatan terhadap keberagaman dalam Bhinneka Tunggal Ika, pendekatan penyelesaian masalah yang paling tepat adalah...", "a": ["Membuka ruang dialog dan musyawarah yang setara bersama tokoh adat dan masyarakat setempat untuk mencari alternatif trase/jalur pembangunan tanpa merusak situs sakral masyarakat adat", "Menggunakan aparat keamanan untuk menggusur area pemakaman secara paksa demi mengejar target waktu proyek", "Membatalkan seluruh program pembangunan pelayanan publik di kabupaten tersebut secara permanen", "Mengabaikan keberatan tokoh adat karena pembangunan fisik dianggap jauh lebih penting daripada nilai budaya", "Memberikan sanksi administratif kepada warga yang menyampaikan aspirasi penolakan"], "k": "A", "e": "Bhinneka Tunggal Ika mengedepankan musyawarah mufakat dan penghormatan terhadap hak serta identitas budaya masyarakat adat (Pasal 18B ayat 2 & Pasal 32 UUD 1945) dalam mewujudkan kesejahteraan bersama."}, {"q": "Perhatikan dua pernyataan mengenai persatuan dalam keberagaman berikut:\n- Pernyataan I: Persatuan Indonesia menuntut setiap warga negara memiliki kesadaran berbangsa yang satu di bawah Pancasila dan UUD 1945.\n- Pernyataan II: Persatuan Indonesia tidak boleh menghilangkan identitas suku, bahasa ibu, agama, dan kearifan lokal yang hidup di masyarakat.\nHubungan logis antara Pernyataan I dan Pernyataan II adalah...", "a": ["Keduanya saling melengkapi dan merupakan hakikat sejati dari Bhinneka Tunggal Ika, yaitu bersatu dalam komitmen kebangsaan tanpa menyeragamkan keberagaman kultural", "Pernyataan I dan II saling bertentangan sehingga negara harus memilih salah satunya saja", "Pernyataan I hanya berlaku pada masa perang kemerdekaan, sedangkan Pernyataan II hanya berlaku di daerah khusus", "Pernyataan II membatalkan kewajiban warga negara untuk menaati hukum nasional yang berlaku seragam", "Keduanya merupakan konsep negara serikat yang memisahkan kedaulatan tiap provinsi"], "k": "A", "e": "Hakikat Bhinneka Tunggal Ika adalah memadukan kesatuan ikatan kebangsaan (tunggal ika) dengan penghormatan terhadap realitas kemajemukan sosial-budaya (bhinneka)."}, {"q": "Kasus: Di sebuah kantor pelayanan terpadu, seorang warga lanjut usia dari daerah pedalaman kesulitan mengisi formulir digital karena keterbatasan penguasaan bahasa Indonesia formal dan teknologi, sehingga ia hanya mampu menjelaskan keperluannya menggunakan bahasa daerah setempat. Sikap petugas pelayanan publik yang mencerminkan pengamalan Bhinneka Tunggal Ika adalah...", "a": ["Melayani warga tersebut dengan ramah, sabar, dan membantu menerjemahkan serta mendampingi pengisian formulir hingga urusannya selesai tanpa merendahkan keterbatasannya", "Meminta warga tersebut pulang dan kembali lagi jika sudah fasih berbahasa Indonesia baku", "Menertawakan logat dan bahasa daerah warga tersebut bersama rekan kerja di meja layanan", "Mendahulukan pemohon lain yang berpakaian lebih rapi dan fasih menggunakan istilah asing", "Menolak memproses berkas permohonan dengan alasan tidak memenuhi standar komunikasi modern"], "k": "A", "e": "Pelayanan publik yang berlandaskan Bhinneka Tunggal Ika menjamin kesetaraan hak setiap warga negara, menghormati keberagaman latar belakang pendidikan dan bahasa daerah, serta menumbuhkan semangat tolong-menolong seperti dalam keluarga."}, {"q": "Secara keseluruhan, apabila seluruh materi mengenai Bhinneka Tunggal Ika disintesiskan menjadi satu pedoman perilaku bagi Aparatur Sipil Negara (ASN) dalam menjalankan tugas pelayanan dan perekat bangsa, rumusan sikap yang paling komprehensif adalah...", "a": ["Menjadikan keberagaman suku, agama, ras, bahasa, dan budaya sebagai kekuatan kolaboratif untuk memberikan pelayanan publik yang adil tanpa diskriminasi, menyelesaikan masalah melalui musyawarah, serta menjaga keutuhan NKRI di bawah Pancasila dan UUD 1945", "Mengutamakan aspirasi kelompok masyarakat mayoritas di daerah penugasan demi menjaga stabilitas jabatan", "Menerapkan standar budaya lokal tertentu kepada seluruh pemohon layanan agar tercipta keseragaman administrasi", "Bersikap pasif terhadap munculnya benih intoleransi di lingkungan kerja selama tidak mengganggu jam kerja", "Membatasi kerja sama lintas daerah agar setiap provinsi berkembang secara mandiri tanpa ketergantungan nasional"], "k": "A", "e": "Sintesis nilai Bhinneka Tunggal Ika bagi ASN mencakup penghormatan terhadap pluralisme, pelayanan publik yang adil dan non-diskriminatif, musyawarah mufakat, serta komitmen menjaga persatuan dan keutuhan NKRI berlandaskan Pancasila dan UUD 1945."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 50 * 60; // 50 menit untuk 50 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 175;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI TARGET SKOR (≥ 175 POIN)' : '✕ BELUM MEMENUHI TARGET SKOR (< 175 POIN)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes Sejarah Indonesia & Dunia (30 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Sejarah Penting Indonesia &amp; Dunia — Penalaran &amp; Pengetahuan (30 Soal)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>30 soal pilihan ganda campuran (analisis historis/penalaran HOTS &amp; pengetahuan sejarah)</b> dari materi <i>Subtes Sejarah Penting Indonesia dan Dunia</i> yang mencakup kerajaan Hindu-Buddha &amp; Islam di Nusantara, Revolusi Prancis/Amerika/Rusia, Perang Dunia I &amp; II, hingga PBB, ASEAN, dan Konferensi Asia Afrika (KAA).</p>
+        <div class="badge-info">
+          <span class="pill">30 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 30 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Target Skor: ≥ 105 (70%)</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 150 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/30</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">30:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 30 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 30</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 150 Poin • Target Ambang Batas: 105)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (30)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Kerajaan Kutai di Kalimantan Timur merupakan kerajaan Hindu tertua di Indonesia yang berdiri pada abad ke-4 Masehi. Bukti sejarah paling terkenal yang menunjukkan puncak keemasan Kerajaan Kutai di bawah pemerintahan Raja Mulawarman adalah ditemukannya...", "a": ["Prasasti Tugu yang berisi penggalian saluran Sungai Gomati", "Tujuh buah Yupa (tiang batu bertulis) yang mencatat upacara kurban 20.000 ekor lembu bagi kaum Brahmana", "Prasasti Kedukan Bukit yang mencatat perjalanan suci Dapunta Hyang", "Prasasti Kalasan yang mencatat pembangunan bangunan suci untuk Dewi Tara", "Kitab Negarakertagama yang menguraikan wilayah kekuasaan Nusantara"], "k": "B", "e": "Peninggalan paling terkenal dari Kerajaan Kutai adalah Yupa (prasasti batu berbentuk tiang pengikat hewan kurban), yang antara lain mencatat kemurahan hati Raja Mulawarman pada masa kejayaan Kutai dengan menyedekahkan 20.000 ekor lembu kepada para Brahmana."}, {"q": "Pada masa pemerintahan Raja Purnawarman, Kerajaan Tarumanegara mencapai masa keemasannya dengan membangun infrastruktur pengendali banjir sekaligus sarana irigasi pertanian berupa penggalian Sungai Gomati dan Sungai Candrabaga sepanjang 6.112 tombak (sekitar 11 km). Catatan sejarah mengenai proyek kesejahteraan rakyat tersebut diabadikan dalam...", "a": ["Prasasti Ciaruteun", "Prasasti Kebon Kopi", "Prasasti Tugu", "Prasasti Jambu", "Prasasti Pasir Awi"], "k": "C", "e": "Prasasti Tugu merupakan salah satu peninggalan penting Raja Purnawarman dari Kerajaan Tarumanegara yang menceritakan penggalian saluran Sungai Candrabaga dan Sungai Gomati sepanjang 6.112 tombak (sekitar 11 km)."}, {"q": "Perhatikan pasangan prasasti peninggalan Kerajaan Sriwijaya dan isi informasinya berikut:\n1) Prasasti Kedukan Bukit: menceritakan perjalanan suci Dapunta Hyang dan pendudukan Jambi/Minanga Tamwan.\n2) Prasasti Telaga Batu: berisi kutukan keras bagi siapa saja yang berkhianat dan tidak taat kepada raja.\n3) Prasasti Talang Tuwo: mencatat pembuatan Taman Sriksetra untuk kemakmuran semua makhluk.\n4) Prasasti Kota Kapur: mengisahkan pembangunan Candi Borobudur oleh Dinasti Syailendra.\nPasangan yang tepat ditunjukkan oleh nomor...", "a": ["(1), (2), dan (3)", "(1), (2), dan (4)", "(1), (3), dan (4)", "(2), (3), dan (4)", "(1) dan (4) saja"], "k": "A", "e": "Prasasti Kedukan Bukit, Telaga Batu, dan Talang Tuwo benar merupakan prasasti Sriwijaya sesuai isinya. Adapun Prasasti Kota Kapur berisi permohonan kepada dewa untuk menjaga kedatuan Sriwijaya dan upaya penaklukan Bumi Jawa."}, {"q": "Sebagai kerajaan maritim bercorak Buddha yang mencapai puncak kejayaan pada masa Raja Balaputradewa, Sriwijaya menguasai jalur perdagangan Selat Malaka selama berabad-abad. Namun, Sriwijaya akhirnya mengalami kemunduran dan keruntuhan karena kombinasi beberapa faktor eksternal dan internal, yaitu...", "a": ["Serangan Kerajaan Cholamandala dari India yang menawan Raja Sri Sanggramawijayatunggawarman, pembangkangan Kerajaan Melayu, serta kebangkitan Majapahit", "Penyerangan oleh pasukan VOC di bawah pimpinan Jan Pieterszoon Coen ke pusat ibu kota Palembang", "Terjadinya perang saudara antara Dinasti Sanjaya dan Dinasti Syailendra memperebutkan Candi Prambanan", "Serangan pasukan Mongol yang dikirim oleh Kubilai Khan ke pesisir Sumatera Selatan", "Perpindahan pusat pemerintahan ke Jawa Timur akibat letusan Gunung Merapi"], "k": "A", "e": "Keruntuhan Sriwijaya disebabkan oleh serangan Kerajaan Cholamandala (India) yang menawan Sri Sanggramawijayatunggawarman, pembangkangan wilayah taklukan seperti Kerajaan Melayu, serta munculnya kekuatan baru seperti Ekspedisi Pamalayu Singasari dan berdirinya Majapahit yang menggeser jalur perdagangan."}, {"q": "Pada masa Kerajaan Mataram Lama, terdapat dua dinasti besar dengan corak keagamaan berbeda yang memerintah secara berdampingan, yakni Dinasti Syailendra yang bercorak Buddha (pembangun Candi Borobudur di masa Raja Samaratungga) dan Dinasti Sanjaya yang bercorak Hindu (pembangun Candi Prambanan). Pernikahan politik antara Rakai Pikatan dan Pramodhawardhani menjadi simbol penting dalam sejarah Nusantara karena...", "a": ["Menghapuskan seluruh ajaran Buddha di Pulau Jawa dan menggantinya dengan Hindu", "Mempersatukan kedua dinasti serta menunjukkan harmoni dan toleransi hidup berdampingan antara umat Hindu dan Buddha", "Memindahkan pusat Kerajaan Mataram Lama secara langsung ke wilayah Kalimantan Timur", "Mengakhiri pengaruh perdagangan maritim Kerajaan Sriwijaya di Selat Sunda", "Membentuk persekutuan dagang Uli Lima dan Uli Sembilan di kepulauan Maluku"], "k": "B", "e": "Pada masa Rakai Pikatan yang menikah dengan Pramodhawardhani (putri Samaratungga dari Dinasti Syailendra), kedua dinasti dipersatukan sehingga umat Hindu dan Buddha hidup rukun berdampingan."}, {"q": "Raja terakhir Kerajaan Mataram Lama di Jawa Tengah yang memindahkan pusat kerajaannya ke wilayah Jawa Timur dan mengawali berdirinya dinasti serta babak kerajaan baru di Jawa Timur adalah...", "a": ["Dyah Balitung", "Rakai Panangkaran", "Mpu Sindok", "Ken Arok", "Raden Wijaya"], "k": "C", "e": "Mpu Sindok merupakan raja terakhir Mataram Lama periode Jawa Tengah yang memindahkan pusat pemerintahan ke Jawa Timur (mendirikan Dinasti Isyana)."}, {"q": "Kerajaan Singasari mencapai puncak kejayaannya pada masa pemerintahan Raja Kertanegara. Salah satu kebijakan geopolitik maritim paling terkenal yang dilancarkan oleh Kertanegara untuk membendung ekspansi Kekaisaran Mongol sekaligus memperluas pengaruh Singasari di Sumatera adalah...", "a": ["Sumpah Palapa", "Ekspedisi Pamalayu", "Perjanjian Giyanti", "Perang Bubat", "Pelayaran Hongi"], "k": "B", "e": "Pada masa kejayaan Singasari, Raja Kertanegara mengirimkan Ekspedisi Pamalayu untuk menjalin persekutuan sekaligus menundukkan Kerajaan Melayu dan melemahkan pengaruh Sriwijaya di Sumatera."}, {"q": "Kerajaan Majapahit yang didirikan oleh Raden Wijaya mencapai puncak kejayaan sebagai kerajaan maritim dan agraris terbesar di Nusantara pada masa pemerintahan Raja Hayam Wuruk berkat dukungan strategi penyatuan Nusantara yang dicetuskan oleh Mahapatih Gajah Mada melalui...", "a": ["Sumpah Palapa", "Dasasila Bandung", "Deklarasi Bangkok", "Prasasti Nalanda", "Piagam Jakarta"], "k": "A", "e": "Puncak kejayaan Majapahit terjadi pada masa pemerintahan Raja Hayam Wuruk dengan didampingi Mahapatih Gajah Mada yang terkenal dengan ikrar penyatuan Nusantara yaitu Sumpah Palapa."}, {"q": "Agama dan kebudayaan Islam mulai berkembang pesat di Nusantara sejak abad ke-13 Masehi melalui jalur perdagangan yang dibawa oleh para pedagang dari Arab, Persia, Gujarat (India), dan Tiongkok. Kerajaan Islam pertama yang berdiri di Indonesia adalah...", "a": ["Kerajaan Demak dengan raja pertama Raden Patah", "Kerajaan Samudra Pasai dengan raja pertama Sultan Malik as-Saleh", "Kerajaan Aceh Darussalam dengan raja terkenal Sultan Iskandar Muda", "Kerajaan Mataram Islam dengan raja pertama Panembahan Senapati", "Kerajaan Gowa-Tallo dengan raja terkenal Sultan Hasanuddin"], "k": "B", "e": "Kerajaan Samudra Pasai (di pesisir utara Aceh) yang didirikan oleh Sultan Malik as-Saleh merupakan kerajaan bercorak Islam pertama di Indonesia."}, {"q": "Setelah jatuhnya Malaka ke tangan Portugis pada tahun 1511, para pedagang muslim mengalihkan pusat aktivitas perdagangan dan pelayaran mereka ke Kerajaan Aceh Darussalam. Pada masa pemerintahan Sultan Iskandar Muda, Aceh berkembang pesat menjadi pusat perdagangan sekaligus pusat pendidikan dan penyebaran agama Islam di Nusantara sehingga dijuluki...", "a": ["Mutiara dari Timur", "Serambi Mekah", "Bumi Para Raja", "Negeri Tirai Bambu", "Zamrud Khatulistiwa"], "k": "B", "e": "Karena menjadi pusat pelayaran pedagang muslim pascajatuhnya Malaka serta pusat studi dan pengembangan agama Islam, Aceh dijuluki sebagai Serambi Mekah."}, {"q": "Kerajaan Islam pertama di Pulau Jawa yang didirikan oleh Raden Patah dan berperan penting sebagai pusat kegiatan dakwah para Wali Songo dalam menyebarkan agama Islam di tanah Jawa adalah...", "a": ["Kerajaan Mataram Islam", "Kerajaan Demak", "Kerajaan Banten", "Kerajaan Cirebon", "Kerajaan Pajang"], "k": "B", "e": "Kerajaan Demak (dengan raja-rajanya seperti Raden Patah, Adipati Unus, dan Sultan Trenggono) merupakan kerajaan Islam pertama di Pulau Jawa sekaligus pusat kegiatan Wali Songo."}, {"q": "Perhatikan dua tokoh raja kerajaan Islam di Nusantara yang gigih menentang monopoli perdagangan VOC pada abad ke-17 berikut:\n1) Melancarkan serangan besar-besaran sebanyak dua kali (1628 dan 1629) ke pusat kedudukan VOC di Batavia.\n2) Memimpin perlawanan sengit terhadap VOC di Sulawesi Selatan hingga dijuluki 'Ayam Jantan dari Timur' oleh Belanda.\nKedua tokoh tersebut secara berturut-turut adalah...", "a": ["Sultan Iskandar Muda dan Sultan Baabullah", "Sultan Agung dan Sultan Hasanuddin", "Raden Patah dan Sultan Trenggono", "Sultan Hairun dan Pangeran Nuku", "Panembahan Senapati dan Sultan Malik as-Saleh"], "k": "B", "e": "Sultan Agung (Raja Mataram Islam) menyerang markas VOC di Batavia sebanyak dua kali (1628 & 1629), sedangkan Sultan Hasanuddin (Raja Gowa-Tallo di Makassar) dikenal gigih melawan monopoli VOC hingga dijuluki Ayam Jantan dari Timur."}, {"q": "Dalam sejarah kerajaan-kerajaan Islam di kepulauan Maluku penghasil rempah-rempah, terdapat dua persekutuan dagang dan wilayah yang bersaing memperebutkan pengaruh sebelum datangnya bangsa Eropa, yaitu persekutuan lima wilayah (Uli Lima) dan persekutuan sembilan wilayah (Uli Sembilan). Kerajaan yang memimpin Uli Lima dan Uli Sembilan secara berturut-turut adalah...", "a": ["Tidore dan Ternate", "Ternate dan Tidore", "Gowa dan Tallo", "Demak dan Pajang", "Aceh dan Samudra Pasai"], "k": "B", "e": "Uli Lima merupakan persekutuan lima wilayah yang dipimpin oleh Kerajaan Ternate, sedangkan Uli Sembilan merupakan persekutuan sembilan wilayah yang dipimpin oleh Kerajaan Tidore."}, {"q": "Revolusi Prancis (1789–1799) meletus akibat ketidakpuasan rakyat terhadap kekuasaan monarki absolut Raja Louis XVI, utang negara yang menumpuk, pemborosan istana oleh Ratu Marie Antoinette, serta ketidakadilan pajak antar-golongan. Klimaks dari pergolakan rakyat Prancis yang menandai runtuhnya simbol absolutisme dan diperingati sebagai hari nasional Prancis adalah peristiwa...", "a": ["Penandatanganan Declaration of Independence pada 4 Juli 1776", "Penyerbuan Penjara Bastille pada tanggal 14 Juli 1789", "Penggulingan Tsar Nicholas II pada Februari 1917", "Penyerangan Jerman ke Danzig pada 1 September 1939", "Penandatanganan Perjanjian Versailles pada 28 Juni 1919"], "k": "B", "e": "Klimaks situasi politik Revolusi Prancis terjadi pada 14 Juli 1789 ketika rakyat menyerbu Penjara Bastille (lambang kesewenang-wenangan raja absolut), yang kini diperingati sebagai Hari Bastille / hari nasional Prancis dengan semboyan Liberte, Egalite, Fraternite."}, {"q": "Revolusi Prancis melahirkan tiga semboyan perjuangan yang sangat berpengaruh terhadap perkembangan demokrasi dan hak asasi manusia di seluruh dunia, termasuk pergerakan nasional Indonesia, yaitu 'Liberte, Egalite, Fraternite'. Arti dari ketiga semboyan tersebut secara berturut-turut adalah...", "a": ["Kebebasan, Persamaan, dan Persaudaraan", "Keadilan, Kemakmuran, dan Kedaulatan", "Persatuan, Kesatuan, dan Kesejahteraan", "Keterbukaan, Restrukturisasi, dan Demokrasi", "Kebenaran, Keberanian, dan Pengorbanan"], "k": "A", "e": "Semboyan Revolusi Prancis 'Liberte, Egalite, Fraternite' berarti Kebebasan (Liberte), Persamaan (Egalite), dan Persaudaraan (Fraternite)."}, {"q": "Pertentangan antara Inggris dan 13 wilayah koloninya di Amerika Utara dipicu oleh kebijakan pajak yang memberatkan rakyat koloni tanpa adanya perwakilan di parlemen Inggris ('no taxation without representation'). Semangat kemerdekaan rakyat koloni semakin berkobar setelah terbitnya pamflet berjudul 'Common Sense' yang ditulis oleh...", "a": ["George Washington", "Thomas Paine", "Abraham Lincoln", "Franklin D. Roosevelt", "Montesquieu"], "k": "B", "e": "Tulisan Thomas Paine berjudul 'Common Sense' menyulut semangat rakyat koloni Amerika untuk melepaskan diri dari Inggris, yang berujung pada Declaration of Independence pada 4 Juli 1776."}, {"q": "Pada tahun 1917, Revolusi Rusia menggulingkan kekuasaan absolut Tsar Nicholas II dan melahirkan negara komunis Uni Soviet (USSR) di bawah pimpinan Lenin yang kemudian diteruskan oleh Stalin. Memasuki akhir dekade 1980-an (1987), pemimpin Uni Soviet Mikhail Gorbachev meluncurkan dua kebijakan pembaruan yaitu 'glasnost' dan 'perestroika' yang bertujuan membuka diri dan merestrukturisasi ekonomi-politik. Arti dari istilah glasnost dan perestroika secara berturut-turut adalah...", "a": ["Restrukturisasi dan keterbukaan", "Keterbukaan (openness) dan restrukturisasi (restructuring)", "Sentralisasi dan nasionalisasi", "Kebebasan dan persaudaraan", "Perlucutan senjata dan isolasionisme"], "k": "B", "e": "Mikhail Gorbachev (1987) melahirkan kebijakan glasnost yang berarti keterbukaan (openness) dan perestroika yang berarti restrukturisasi atau penataan kembali (restructuring)."}, {"q": "Perang Dunia I (1914–1918) dipicu oleh ketegangan aliansi militer di Eropa dan meletus secara langsung setelah terjadinya peristiwa pembunuhan Putra Mahkota Austria-Hungaria, Archduke Franz Ferdinand, di Sarajevo pada 28 Juni 1914 oleh seorang nasionalis Serbia bernama...", "a": ["Gavrilo Princip", "Otto von Bismarck", "Benito Mussolini", "Adolf Hitler", "Kaiser Wilhelm II"], "k": "A", "e": "Pembunuhan Putra Mahkota Austria Franz Ferdinand oleh Gavrilo Princip memicu ultimatum Austria kepada Serbia hingga akhirnya Austria menyatakan perang terhadap Serbia pada 28 Juli 1914 dan meluas menjadi Perang Dunia I."}, {"q": "Dalam Perang Dunia I, negara-negara yang bertikai terbagi menjadi Blok Sentral (Jerman, Austria-Hungaria, Turki, Italia, Bulgaria) dan Blok Sekutu (Inggris, Prancis, Rusia, Serbia, Jepang, Amerika Serikat, dll.). Setelah Blok Sentral mengalami kekalahan menyusul masuknya Amerika Serikat ke pihak Sekutu, ditandatangani perjanjian damai antara Sekutu dan Jerman yang isinya sangat memberatkan Jerman, yaitu...", "a": ["Perjanjian Sevres", "Perjanjian Versailles", "Perjanjian Trianon", "Perjanjian Potsdam", "Perjanjian San Francisco"], "k": "B", "e": "Perjanjian Versailles (ditandatangani 28 Juni 1919) merupakan perjanjian damai antara Sekutu dan Jerman setelah Perang Dunia I yang mewajibkan Jerman membayar pampasan perang besar dan menyerahkan wilayah koloninya. (Sevres untuk Turki, Trianon untuk Hungaria, St. Germain untuk Austria, Neuilly untuk Bulgaria)."}, {"q": "Perang Dunia II di medan Eropa resmi meletus pada tanggal 1 September 1939 ketika pasukan Jerman Nazi di bawah Adolf Hitler menginvasi wilayah...", "a": ["Stalingrad (Uni Soviet)", "Danzig (Polandia)", "Pearl Harbor (Hawaii)", "Normandia (Prancis)", "Belgia dan Belanda"], "k": "B", "e": "Pada tanggal 1 September 1939, Jerman menyerang Danzig (Polandia), yang mendorong Inggris dan Prancis menyatakan perang terhadap Jerman pada 3 September 1939 sebagai awal meletusnya Perang Dunia II."}, {"q": "Setelah kota Hiroshima dan Nagasaki dijatuhi bom atom oleh Sekutu pada tanggal 6 dan 9 Agustus 1945, Jepang menyatakan menyerah tanpa syarat kepada Sekutu pada tanggal 15 Agustus 1945 (dan ditandatangani secara resmi di atas kapal USS Missouri di Teluk Tokyo pada 2 September 1945). Dampak langsung kekalahan Jepang tersebut bagi perjuangan bangsa Indonesia adalah...", "a": ["Belanda langsung mengakui kedaulatan penuh Republik Indonesia pada 16 Agustus 1945", "Terjadinya kekosongan kekuasaan (vacuum of power) di Indonesia yang segera dimanfaatkan para pemuda dan pemimpin bangsa untuk memproklamasikan kemerdekaan pada 17 Agustus 1945", "Pasukan Sekutu langsung menyerahkan seluruh persenjataan Jepang kepada tentara Belanda di Jakarta", "Jepang tetap mempertahankan pemerintahan militer di Indonesia hingga tahun 1950", "PBB langsung mengirimkan pasukan perdamaian Garuda ke wilayah Indonesia"], "k": "B", "e": "Menyerahnya Jepang tanpa syarat kepada Sekutu pada 15 Agustus 1945 menciptakan momentum vacuum of power (kekosongan kekuasaan) di Indonesia yang dimanfaatkan secara cepat oleh bangsa Indonesia untuk memproklamasikan kemerdekaan pada 17 Agustus 1945."}, {"q": "Perserikatan Bangsa-Bangsa (PBB) resmi berdiri pada tanggal 24 Oktober 1945 melalui penandatanganan Piagam PBB (United Nations Charter). Landasan awal pembentukan PBB dirintis melalui pertemuan antara Perdana Menteri Inggris Winston Churchill dan Presiden AS Franklin D. Roosevelt pada 14 Agustus 1941 yang menghasilkan piagam perdamaian dunia bernama...", "a": ["Declaration of Independence", "Atlantic Charter (Piagam Atlantik)", "Magna Charta", "Dasasila Bandung", "Deklarasi Bangkok"], "k": "B", "e": "Pada 14 Agustus 1941 lahir Atlantic Charter yang diprakarsai oleh Winston Churchill dan Franklin D. Roosevelt, kemudian dilanjutkan Declaration of United Nations (1 Januari 1942), hingga peresmian PBB pada 24 Oktober 1945."}, {"q": "Dalam struktur enam organ utama PBB, Dewan Keamanan (Security Council) memiliki peran krusial dalam menjaga perdamaian dan keamanan internasional. Dewan Keamanan PBB beranggotakan 15 negara yang terdiri dari 10 anggota tidak tetap dan 5 anggota tetap yang memiliki hak veto (hak membatalkan keputusan DK-PBB). Kelima negara anggota tetap pemegang hak veto tersebut adalah...", "a": ["Amerika Serikat, Inggris, Prancis, Rusia, dan Tiongkok", "Amerika Serikat, Jerman, Jepang, Inggris, dan Prancis", "Rusia, Tiongkok, India, Brasil, dan Afrika Selatan", "Inggris, Prancis, Italia, Kanada, dan Australia", "Amerika Serikat, Rusia, Jerman, Turki, dan Tiongkok"], "k": "A", "e": "Lima anggota tetap Dewan Keamanan PBB yang memiliki hak veto adalah Amerika Serikat (USA), Inggris, Prancis, Rusia, dan Tiongkok (Cina)."}, {"q": "Perhatikan empat badan khusus di bawah naungan Perserikatan Bangsa-Bangsa (PBB) beserta bidang tugasnya berikut:\n1) ILO: menangani masalah perburuhan internasional.\n2) FAO: menangani masalah pangan dan pertanian dunia.\n3) UNESCO: menangani bidang pendidikan, ilmu pengetahuan, dan kebudayaan.\n4) UNCTAD: menangani masalah kesehatan dan pemberantasan wabah penyakit.\nPasangan badan PBB dan bidang tugasnya yang tepat ditunjukkan oleh nomor...", "a": ["(1), (2), dan (3)", "(1), (2), dan (4)", "(1), (3), dan (4)", "(2), (3), dan (4)", "(1) dan (4) saja"], "k": "A", "e": "ILO (perburuhan), FAO (pangan), dan UNESCO (pendidikan & kebudayaan) sudah tepat. Adapun kesehatan ditangani oleh WHO, sedangkan UNCTAD menangani bidang perdagangan dan pembangunan."}, {"q": "Indonesia diterima menjadi anggota ke-60 PBB pada tanggal 28 September 1950. Namun, pada tanggal 7 Januari 1965, Indonesia sempat menyatakan keluar dari keanggotaan PBB sebelum akhirnya kembali bergabung pada 28 September 1966. Alasan utama keputusan Presiden Soekarno menarik Indonesia keluar dari PBB pada tahun 1965 adalah...", "a": ["Penolakan PBB memberikan bantuan dana restorasi Candi Borobudur", "Reaksi keras Indonesia atas terpilihnya Federasi Malaysia sebagai anggota tidak tetap Dewan Keamanan PBB di tengah konfrontasi Indonesia–Malaysia", "PBB menjatuhkan sanksi embargo ekonomi terhadap ekspor rempah-rempah Indonesia", "Keinginan Indonesia membentuk organisasi tandingan di kawasan Eropa Timur", "Penolakan PBB mengakui kedaulatan Indonesia atas wilayah Irian Barat"], "k": "B", "e": "Pada 7 Januari 1965, Indonesia keluar dari PBB sebagai bentuk protes keras atas diterimanya Malaysia menjadi anggota tidak tetap Dewan Keamanan PBB di tengah masa konfrontasi, lalu kembali aktif pada 28 September 1966."}, {"q": "Hubungan Indonesia dengan PBB bersifat timbal balik dan konstruktif. Di satu sisi PBB pernah membantu penyelesaian sengketa Indonesia–Belanda melalui UNCI serta masalah Irian Barat; di sisi lain Indonesia berkontribusi aktif dalam mewujudkan perdamaian dunia sesuai amanat Pembukaan UUD 1945 dengan cara...", "a": ["Menggunakan hak veto dalam sidang Dewan Keamanan PBB", "Mengirimkan Kontingen Pasukan Garuda dalam berbagai misi pemeliharaan perdamaian PBB di wilayah konflik dunia", "Menjadi markas besar Mahkamah Internasional dan Bank Dunia", "Membentuk aliansi pakta pertahanan militer di kawasan Asia Tenggara", "Memimpin Dewan Perwalian PBB untuk mengelola negara-negara jajahan"], "k": "B", "e": "Peran aktif Indonesia dalam misi perdamaian dunia di bawah bendera PBB diwujudkan secara konsisten melalui pengiriman Kontingen Pasukan Garuda ke berbagai negara konflik."}, {"q": "Association of Southeast Asian Nations (ASEAN) didirikan pada tanggal 8 Agustus 1967 di Bangkok atas dasar persamaan letak geografis, persamaan kepentingan sebagai negara berkembang, persamaan budaya rumpun Austronesia, serta persamaan nasib sejarah yakni sama-sama pernah mengalami penjajahan imperialisme Barat, KECUALI satu negara pendiri yaitu...", "a": ["Singapura", "Thailand", "Filipina", "Malaysia", "Indonesia"], "k": "B", "e": "Seluruh negara pendiri ASEAN pernah mengalami penjajahan imperialisme Barat kecuali Thailand yang berhasil mempertahankan kemerdekaannya melalui diplomasi."}, {"q": "Deklarasi Bangkok tanggal 8 Agustus 1967 yang menandai berdirinya ASEAN ditandatangani oleh lima Menteri Luar Negeri dari negara pendiri. Pasangan tokoh Menteri Luar Negeri dan negara asalnya yang tepat adalah...", "a": ["Adam Malik (Indonesia), Tun Abdul Razak (Malaysia), S. Rajaratnam (Singapura), Narciso Ramos (Filipina), dan Thanat Khoman (Thailand)", "Ali Sastroamidjojo (Indonesia), Tunku Abdul Rahman (Malaysia), Lee Kuan Yew (Singapura), Ferdinand Marcos (Filipina), dan U Nu (Thailand)", "Adam Malik (Indonesia), Mahathir Mohamad (Malaysia), S. Rajaratnam (Singapura), Carlos Romulo (Filipina), dan Thanat Khoman (Thailand)", "Moh. Hatta (Indonesia), Tun Abdul Razak (Malaysia), Goh Chok Tong (Singapura), Narciso Ramos (Filipina), dan Bhumibol (Thailand)", "Subandrio (Indonesia), Tun Abdul Razak (Malaysia), S. Rajaratnam (Singapura), Benigno Aquino (Filipina), dan Thanat Khoman (Thailand)"], "k": "A", "e": "Lima tokoh penandatangan Deklarasi Bangkok 8 Agustus 1967 adalah: Adam Malik (Indonesia), Tun Abdul Razak (Malaysia), S. Rajaratnam (Singapura), Narciso Ramos (Filipina), dan Thanat Khoman (Thailand)."}, {"q": "Konferensi Asia Afrika (KAA) yang diselenggarakan di Bandung pada tanggal 18–24 April 1955 melahirkan 'Dasasila Bandung' sebagai pedoman solidaritas bangsa-bangsa Asia dan Afrika melawan kolonialisme. Sebelum KAA digelar, kelima negara pemrakarsa terlebih dahulu mengadakan Konferensi Pancanegara di Bogor pada 28 Desember 1954. Kelima negara pemrakarsa KAA tersebut adalah...", "a": ["Indonesia, India, Pakistan, Burma (Myanmar), dan Sri Lanka", "Indonesia, Malaysia, Singapura, Thailand, dan Filipina", "Indonesia, Mesir, Yugoslavia, India, dan Ghana", "Indonesia, Tiongkok, Jepang, Korea Selatan, dan India", "Indonesia, Arab Saudi, Irak, Iran, dan Suriah"], "k": "A", "e": "Lima negara pemrakarsa KAA 1955 (yang juga menyelenggarakan Konferensi Kolombo dan Konferensi Pancanegara di Bogor 28 Desember 1954) adalah Indonesia (Ali Sastroamidjojo), India (Jawaharlal Nehru), Pakistan (Ali Jinnah/Mohammed Ali Bogra), Burma (U Nu), dan Sri Lanka (Sir John Kotelawala)."}, {"q": "Dari rangkaian sejarah kerajaan Nusantara hingga peran aktif Indonesia dalam Konferensi Asia Afrika 1955, PBB, dan pendirian ASEAN 1967, benang merah nilai kebangsaan yang paling relevan untuk diaktualisasikan oleh seorang ASN dalam menghadapi dinamika geopolitik global saat ini adalah...", "a": ["Menutup diri dari seluruh kerja sama internasional demi menjaga kemurnian budaya lokal", "Menjaga persatuan dan kemandirian bangsa di dalam negeri sekaligus berperan aktif membangun perdamaian, solidaritas regional, dan keadilan dunia sesuai prinsip politik luar negeri bebas aktif", "Mengutamakan aliansi pakta pertahanan militer dengan salah satu negara adidaya pemegang hak veto", "Mengembalikan sistem pemerintahan kerajaan maritim seperti pada masa Sriwijaya dan Majapahit", "Menolak seluruh bantuan maupun kerja sama dengan badan-badan khusus PBB"], "k": "B", "e": "Sejarah membuktikan bahwa kejayaan Nusantara bertumpu pada persatuan dan keterbukaan maritim yang berdaulat, sementara diplomasi Indonesia (KAA 1955, Pasukan Garuda PBB, ASEAN 1967) mencerminkan politik luar negeri bebas aktif untuk ikut melaksanakan ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 30 * 60; // 30 menit untuk 30 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 105;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI TARGET SKOR (≥ 105 POIN)' : '✕ BELUM MEMENUHI TARGET SKOR (< 105 POIN)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>

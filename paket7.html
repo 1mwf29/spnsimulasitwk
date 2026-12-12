@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes Negara Kesatuan Republik Indonesia / NKRI (50 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Negara Kesatuan Republik Indonesia (NKRI) — Penalaran, Studi Kasus &amp; Konseptual (50 Soal)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>50 soal pilihan ganda berbasis penalaran, studi kasus HOTS, dan pemahaman konseptual</b> dari materi <i>Subtes Negara Kesatuan Republik Indonesia (NKRI)</i>—mencakup teori negara (definisi, terbentuknya &amp; terjadinya negara, bentuk negara), sejarah nama Indonesia &amp; pergerakan nasional, perjuangan mempertahankan kemerdekaan &amp; ancaman disintegrasi bangsa, serta konsep NKRI menurut UUD 1945 dan wilayah Indonesia (Deklarasi Djuanda &amp; Hukum Laut 1982).</p>
+        <div class="badge-info">
+          <span class="pill">50 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 50 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Target Skor: ≥ 175 (70%)</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 250 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/50</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">50:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 50 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 50</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 250 Poin • Target Ambang Batas: 175)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (50)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Dalam kajian ilmu negara, Kraneburg mendefinisikan negara sebagai organisasi yang timbul karena kehendak dari suatu golongan atau bangsanya sendiri, sementara G.W.F. Hegel memandangnya sebagai organisasi kesusilaan yang muncul sebagai sintesis antara kemerdekaan individual dan kemerdekaan universal. Implikasi filosofis dari pandangan Hegel tersebut bagi penyelenggaraan pemerintahan di NKRI adalah...", "a": ["Negara berhak menghapus seluruh kebebasan individu demi kepentingan penguasa", "Negara berfungsi menyelaraskan kebebasan hak asasi tiap warga negara dengan kepentingan umum dan nilai moral bersama sehingga tercipta ketertiban yang berkeadilan", "Kebebasan individu bersifat mutlak tanpa boleh dibatasi oleh norma hukum maupun kesusilaan", "Negara hanya bertugas menjaga keamanan fisik tanpa perlu memperhatikan aspek moral dan etika publik", "Kepentingan golongan mayoritas secara otomatis meniadakan hak-hak konstitusional warga minoritas"], "k": "B", "e": "Menurut G.W.F. Hegel, negara merupakan organisasi kesusilaan yang menjadi sintesis dari kemerdekaan individual dan kemerdekaan universal. Artinya, negara memadukan dan menyelaraskan kebebasan individu dengan kepentingan umum secara etis dan berkeadilan."}, {"q": "Pada abad pertengahan di Eropa, sejumlah monarki absolut melegitimasi kekuasaannya dengan doktrin bahwa raja adalah wakil Tuhan di bumi sehingga segala titah raja tidak dapat diganggu gugat oleh parlemen maupun rakyat. Landasan pemikiran politik yang menopang sistem kekuasaan semacam ini dikenal dalam teori terbentuknya negara sebagai...", "a": ["Teori perjanjian masyarakat (J.J. Rousseau)", "Teori hukum alam (Aristoteles)", "Teori ketuhanan/teokrasi (Friedrich Julius Stahl dan Thomas Aquinas)", "Teori kekuasaan/kekuatan (Niccolò Machiavelli)", "Teori pemisahan kekuasaan (Montesquieu)"], "k": "C", "e": "Teori ketuhanan/teokrasi (dikemukakan antara lain oleh Friedrich Julius Stahl, Thomas Aquinas, dan Agustinus) beranggapan bahwa negara terbentuk atas kehendak Tuhan dan penguasa adalah pilihan Tuhan sehingga memiliki kekuasaan mutlak."}, {"q": "Kasus: Sebuah rezim militer merebut kekuasaan melalui kudeta bersenjata, menaklukkan wilayah-wilayah otonom di sekitarnya dengan kekuatan fisik, dan menyatakan bahwa hukum hanyalah alat untuk mempertahankan dominasi pihak yang paling kuat. Pola terbentuknya negara semacam ini sesuai dengan pandangan Niccolò Machiavelli dalam...", "a": ["Teori perjanjian masyarakat (kontrak sosial)", "Teori hukum alam yang bersifat kodrati", "Teori kekuasaan/kekuatan yang memandang negara lahir dari penaklukan dan dominasi kekuatan", "Teori teokrasi yang bersumber dari mandat keagamaan", "Teori peleburan (fusi) antarnegara berdaulat"], "k": "C", "e": "Teori kekuasaan/kekuatan (Machiavelli) menyatakan bahwa terbentuknya negara didasarkan atas kekuasaan dan kekuatan, misalnya melalui pendudukan dan penaklukan."}, {"q": "Pemikiran Thomas Hobbes, John Locke, dan J.J. Rousseau meletakkan dasar bagi lahirnya negara demokrasi konstitusional modern dengan memandang negara sebagai wujud kesepakatan warga sebelum bernegara untuk menyerahkan sebagian haknya demi perlindungan bersama. Jika dikaitkan dengan praktik demokrasi di Indonesia, refleksi nyata dari teori perjanjian masyarakat tersebut tampak pada...", "a": ["Penetapan kepala daerah secara turun-temurun berdasarkan garis keturunan kerajaan", "Penyusunan dan pengesahan UUD 1945 sebagai kontrak sosial tertinggi bangsa serta penyelenggaraan pemilu berkala untuk memberi mandat kepada wakil rakyat dan pemimpin", "Pemberlakuan hukum rimba di mana kelompok terkuat berhak menguasai sumber daya alam", "Penyerahan seluruh kedaulatan rakyat kepada satu lembaga negara tanpa batas waktu", "Penghapusan seluruh mekanisme partisipasi publik dalam penyusunan undang-undang"], "k": "B", "e": "Teori perjanjian masyarakat (Hobbes, Locke, Rousseau) memandang negara sebagai hasil kesepakatan/kontrak sosial masyarakat bernegara. Di Indonesia, UUD 1945 merupakan kontrak sosial tertinggi bangsa dan pemilu merupakan mekanisme pemberian mandat rakyat."}, {"q": "Dalam hukum internasional dan ilmu negara, terdapat perbedaan mendasar antara terjadinya negara melalui 'pemecahan' (seperti pecahnya Yugoslavia menjadi Bosnia, Montenegro, dan Serbia) dengan 'pemisahan diri / separation' (seperti pemisahan Pakistan dan Bangladesh dari India). Indikator utama yang membedakan kedua proses tersebut adalah...", "a": ["Pada pemecahan, negara lama lenyap/hilang menjadi beberapa negara baru; sedangkan pada pemisahan diri, negara lama tetap eksis sementara sebagian wilayahnya membentuk negara baru", "Pada pemecahan selalu terjadi melalui penjajahan bangsa asing, sedangkan pemisahan diri melalui penggabungan dua negara", "Pada pemecahan hanya berlaku di wilayah kepulauan, sedangkan pemisahan diri hanya di wilayah daratan", "Pada pemisahan diri seluruh wilayah negara lama bergabung ke dalam federasi internasional", "Tidak ada perbedaan konseptual karena kedua istilah tersebut bermakna identik"], "k": "A", "e": "Pada pemecahan, negara lama pecah sehingga negara lama hilang/tidak ada lagi (contoh: Yugoslavia). Sebaliknya, pada pemisahan diri (separation), sebagian wilayah memisahkan diri menjadi negara baru sementara negara lama tetap ada (contoh: India yang tetap ada setelah berdirinya Pakistan dan Bangladesh)."}, {"q": "Sebelum tahun 1990, wilayah Jerman terbagi menjadi Republik Federal Jerman (Jerman Barat) dan Republik Demokratik Jerman (Jerman Timur). Setelah runtuhnya Tembok Berlin, kedua negara berdaulat tersebut sepakat bergabung menjadi satu negara Jerman yang berdaulat penuh. Dalam teori terjadinya negara secara sekunder, peristiwa ini diklasifikasikan sebagai...", "a": ["Occupatie (penaklukan wilayah kosong)", "Fusi (peleburan dua negara atau lebih menjadi satu negara baru yang berdaulat)", "Separation (pemisahan diri sebagian wilayah)", "Revolution (perlawanan terhadap penjajah)", "Pendudukan wilayah tak berpemerintahan"], "k": "B", "e": "Peleburan/fusi adalah penggabungan dua negara atau lebih menjadi suatu negara baru yang berdaulat, sebagaimana penggabungan Jerman Barat dan Jerman Timur menjadi negara Jerman."}, {"q": "Terbentuknya Negara Kesatuan Republik Indonesia melalui Proklamasi 17 Agustus 1945 tidak dapat dikategorikan sebagai 'penyerahan/pemberian kemerdekaan' oleh pihak kolonial, melainkan melalui proses 'perjuangan atau revolution'. Argumen historis-konstitusional yang mendasari klasifikasi tersebut adalah...", "a": ["Kemerdekaan Indonesia diberikan secara sukarela oleh Kerajaan Belanda melalui perjanjian di Den Haag pada tahun 1945", "Wilayah Nusantara yang semula berbentuk kerajaan-kerajaan dijajah oleh kolonial, lalu rakyat dan kaum revolusioner melakukan perlawanan serta memproklamasikan kemerdekaan atas kekuatan bangsa sendiri", "Wilayah kepulauan Indonesia merupakan tanah kosong tak berpenghuni yang diduduki oleh bangsa asing", "Indonesia terbentuk akibat pecahnya negara serikat menjadi beberapa negara bagian kecil", "Proklamasi kemerdekaan Indonesia disahkan terlebih dahulu oleh parlemen militer Jepang di Tokyo"], "k": "B", "e": "Terjadinya negara melalui perjuangan/revolution terjadi ketika suatu wilayah berpenduduk dijajah bangsa lain, lalu rakyat dan kaum revolusioner mengadakan perlawanan serta membentuk negara baru yang berdaulat sendiri, sebagaimana perjuangan bangsa Indonesia mewujudkan NKRI."}, {"q": "Perhatikan perbandingan dua peristiwa terbentuknya negara berikut:\n(1) Pada tahun 1847, para bekas budak negro asal Amerika mengambil alih sebuah daerah kosong yang belum dikuasai pemerintahan negara mana pun hingga akhirnya merdeka sebagai negara Liberia.\n(2) Bangsa Inggris melakukan eksplorasi ke daratan Australia yang telah dihuni suku Aborigin tetapi belum memiliki organisasi pemerintahan, lalu membentuk koloni yang berkembang menjadi negara Australia.\nSecara berturut-turut, kedua peristiwa tersebut merupakan contoh terjadinya negara melalui...", "a": ["Fusi dan pemecahan", "Penaklukan/occupatie dan pendudukan wilayah", "Revolusi dan penyerahan kemerdekaan", "Pemisahan diri dan peleburan", "Teokrasi dan perjanjian masyarakat"], "k": "B", "e": "Liberia merupakan contoh occupatie/penaklukan daerah kosong yang dikuasai lalu dimerdekakan (1847), sedangkan Australia merupakan contoh pendudukan wilayah yang berpenghuni (suku Aborigin) namun belum memiliki pemerintahan."}, {"q": "Dalam sistem ketatanegaraan modern, negara kesatuan dan negara serikat (federasi) memiliki arsitektur kekuasaan yang berbeda. Jika suatu negara dinyatakan berbentuk negara kesatuan yang bersusun tunggal, konsekuensi logis terhadap hubungan antara pemerintah pusat dan daerah adalah...", "a": ["Setiap provinsi memiliki konstitusi sendiri yang kedudukannya sejajar dengan undang-undang dasar negara", "Tidak ada negara di dalam negara; kedaulatan tunggal berada di tingkat pusat, sementara daerah memperoleh pelimpahan wewenang otonomi dalam bingkai negara kesatuan", "Pemerintah daerah berhak menentukan kebijakan moneter, pertahanan, dan hubungan diplomatik luar negeri secara mandiri", "Negara bagian memiliki hak untuk memisahkan diri sewaktu-waktu apabila tidak sepakat dengan pemerintah pusat", "Kepala daerah dipilih untuk memimpin negara bagian yang berdaulat penuh ke dalam maupun ke luar"], "k": "B", "e": "Negara kesatuan adalah negara yang bersusun tunggal (tidak ada negara di dalam negara). Hanya ada satu kedaulatan negara, dan daerah-daerah dibentuk sebagai bagian integral yang menjalankan otonomi."}, {"q": "Dalam rumusan UUD 1945, pembagian wilayah Indonesia menggunakan frasa 'Negara Kesatuan Republik Indonesia dibagi atas daerah-daerah provinsi...' alih-alih menggunakan frasa 'terdiri atas'. Pilihan diksi konstitusional 'dibagi atas' tersebut mengandung makna filosofis-yuridis bahwa...", "a": ["Indonesia awalnya terdiri atas negara-negara bagian terpisah yang kemudian bergabung menjadi federasi", "NKRI merupakan satu kesatuan utuh yang lahir lebih dahulu, kemudian wilayahnya dibagi ke dalam daerah-daerah administratif sehingga daerah tidak dapat dipisahkan dari NKRI", "Setiap daerah provinsi memiliki kedaulatan asal yang lebih tinggi daripada pemerintah pusat", "Pembagian wilayah provinsi bersifat sementara dan dapat dibubarkan oleh pemerintah daerah masing-masing", "Pemerintah pusat tidak berwenang mengatur perimbangan keuangan antara pusat dan daerah"], "k": "B", "e": "Kalimat 'dibagi atas' menegaskan bahwa NKRI pada hakikatnya adalah satu kesatuan yang utuh terlebih dahulu, baru kemudian dibagi atas daerah-daerah, sehingga daerah-daerah tersebut merupakan bagian tak terpisahkan dari NKRI (berbeda dengan federasi yang 'terdiri atas' negara-negara bagian)."}, {"q": "Penamaan wilayah kepulauan Indonesia mengalami evolusi panjang dari catatan bangsa asing hingga menjadi identitas politik pergerakan kemerdekaan. Perbedaan mendasar antara istilah 'Hindia Belanda' (Nederlandsch-Indie) dengan istilah 'Indonesia' ketika dipopulerkan oleh Suwardi Suryaningrat pada tahun 1913 melalui Indonesisch Pers-Bureau adalah...", "a": ["Hindia Belanda merupakan istilah geografis yang digunakan sejak masa Kerajaan Majapahit, sedangkan Indonesia berasal dari catatan pelaut Tionghoa", "Hindia Belanda merupakan sebutan kolonial yang merepresentasikan kepemilikan jajahan Belanda, sedangkan Indonesia digunakan kaum nasionalis sebagai ekspresi identitas kebangsaan dan politik menuju kemerdekaan", "Hindia Belanda digunakan oleh pemerintah pendudukan Jepang, sedangkan Indonesia diciptakan oleh Gubernur Jenderal Van Mook", "Hindia Belanda merujuk khusus pada pulau Jawa dan Madura, sedangkan Indonesia hanya merujuk pada kepulauan Maluku", "Kedua istilah tersebut memiliki makna politik yang sama dalam administrasi pemerintahan kolonial"], "k": "B", "e": "Nederlandsch-Indie (Hindia Belanda) adalah nama kolonial milik Belanda, sedangkan sejak tahun 1900-an istilah 'Indonesia' digunakan golongan nasionalis untuk ekspresi politiknya—dipelopori sarjana/tokoh Indonesia pertama Suwardi Suryaningrat (Ki Hajar Dewantara) lewat Indonesisch Pers-Bureau di Belanda tahun 1913."}, {"q": "Dalam catatan sejarah kuno, wilayah kepulauan kita pernah disebut 'Nan-hai' oleh bangsa Tionghoa, 'Dwipantara' oleh bangsa India, dan 'Nusantara' oleh pujangga pada masa Kerajaan Majapahit. Munculnya sebutan 'Nusantara' pada era Majapahit menunjukkan bahwa...", "a": ["Konsep kesatuan wilayah kepulauan di bawah satu naungan politik dan kemakmuran sudah tumbuh dalam kesadaran sejarah bangsa jauh sebelum kolonialisme Barat masuk", "Kerajaan Majapahit mengadopsi sistem administrasi pemerintahan kolonial Jepang (To-Indo)", "Istilah Nusantara hanya digunakan untuk menyebut wilayah daratan India dan Tiongkok Selatan", "Kerajaan Sriwijaya dan Majapahit memisahkan wilayah kepulauan menjadi negara-negara kecil yang saling bermusuhan", "Sebutan Nusantara pertama kali dicetuskan oleh pemerintah kolonial Belanda pada abad ke-19"], "k": "A", "e": "Sebutan Nusantara yang muncul pada masa Kerajaan Majapahit terinspirasi dari kejayaan Sriwijaya dan Majapahit yang berhasil mempersatukan wilayah kepulauan dan menghadirkan kemakmuran bersama."}, {"q": "Mahapatih Gajah Mada mengucapkan 'Sumpah Palapa' dengan tekad tidak akan menikmati palapa (beristirahat/berhenti berpuasa) sebelum berhasil mempersatukan seluruh wilayah Nusantara di bawah panji Majapahit. Nilai strategis yang dapat dipetik oleh aparatur sipil negara (ASN) dalam menjaga keutuhan NKRI masa kini dari spirit Sumpah Palapa tersebut adalah...", "a": ["Mengutamakan ekspansi militer ke negara-negara tetangga demi memperluas batas wilayah", "Komitmen total, pengorbanan kepentingan pribadi, dan konsistensi kerja keras dalam merawat persatuan wilayah kepulauan yang majemuk", "Menyeragamkan seluruh bahasa daerah dan adat istiadat lokal menjadi satu budaya tunggal", "Menolak segala bentuk kerja sama perdagangan dengan bangsa asing", "Memusatkan seluruh anggaran pembangunan hanya di pulau Jawa sebagai pusat pemerintahan"], "k": "B", "e": "Sumpah Palapa mencerminkan tekad pengabdian tanpa pamrih dan komitmen kuat untuk mempersatukan wilayah kepulauan Nusantara yang beragam menjadi satu kesatuan yang makmur."}, {"q": "Perlawanan rakyat Indonesia terhadap penjajahan pada abad ke-19—seperti Perang Rakyat Maluku (Pattimura, 1817), Perang Paderi (Tuanku Imam Bonjol, 1821–1827), Perang Diponegoro (1825–1830), Perang Puputan Buleleng (1846–1849), Perang Banjar (Pangeran Antasari, 1859–1862), Perang Aceh (1873–1905), dan Perang Tapanuli (Sisingamangaraja XII, 1878–1907)—secara umum masih mudah dipatahkan oleh strategi devide et impera Belanda karena...", "a": ["Perlawanan masih bersifat kedaerahan, belum terkoordinasi secara nasional, dan sangat bergantung pada figur pemimpin lokal", "Rakyat di daerah sama sekali tidak memiliki semangat pengorbanan untuk melawan penjajah", "Belanda tidak pernah menggunakan kekuatan militer dalam menaklukkan kerajaan-kerajaan di Nusantara", "Seluruh perlawanan daerah tersebut hanya dilakukan melalui jalur diplomasi di parlemen Belanda", "Pergerakan daerah saat itu sudah berada di bawah satu komando partai politik nasional"], "k": "A", "e": "Perang perjuangan sebelum tahun 1908 memiliki pola perjuangan fisik yang bersifat kedaerahan (lokal), tidak serentak/terkoordinasi secara nasional, dan bergantung pada pemimpin kharismatik setempat sehingga mudah dipecah belah oleh kolonial."}, {"q": "Lahirnya Budi Utomo pada 20 Mei 1908 yang diprakarsai oleh Dr. Wahidin Sudirohusodo dan dr. Sutomo diperingati sebagai Hari Kebangkitan Nasional. Perubahan paradigma perjuangan bangsa Indonesia yang ditandai oleh peristiwa ini adalah...", "a": ["Peralihan dari perlawanan bersenjata yang bersifat kedaerahan menuju perjuangan melalui organisasi modern dengan kesadaran kebangsaan", "Dimulainya perlawanan bersenjata secara serentak di seluruh pelabuhan Hindia Belanda", "Pembentukan tentara sukarela PETA untuk membantu Jepang menghadapi sekutu", "Penandatanganan perjanjian pengakuan kedaulatan Indonesia oleh Kerajaan Belanda", "Pembubaran seluruh organisasi keagamaan dan kepemudaan di tingkat daerah"], "k": "A", "e": "Budi Utomo (20 Mei 1908) menandai tonggak kebangkitan nasional karena mengubah corak perjuangan dari perlawanan fisik kedaerahan menjadi perjuangan terorganisasi secara modern untuk memajukan pendidikan dan martabat bangsa."}, {"q": "Pada tahun 1911 Haji Samanhudi mendirikan Sarekat Dagang Islam (SDI) di Surakarta untuk melindungi pedagang pribumi dari persaingan tidak sehat dan monopoli, yang kemudian bertransformasi menjadi Sarekat Islam (SI) pada tahun 1912 di bawah pimpinan H.O.S. Cokroaminoto. Perkembangan dari SDI ke SI menunjukkan bahwa...", "a": ["Gerakan ekonomi kerakyatan yang berlandaskan solidaritas keagamaan dapat berkembang menjadi kekuatan sosial-politik massa yang menentang ketidakadilan kolonial", "Organisasi pergerakan nasional dilarang membahas persoalan kesejahteraan ekonomi masyarakat", "Perjuangan kemerdekaan hanya dapat digerakkan oleh kalangan bangsawan keraton semata", "Sarekat Islam dibentuk oleh pemerintah kolonial Belanda untuk mendukung sistem tanam paksa", "Persatuan pedagang pribumi tidak memiliki kaitan dengan kesadaran politik kebangsaan"], "k": "A", "e": "Transformasi SDI (1911) menjadi Sarekat Islam (1912) menunjukkan bagaimana kesadaran solidaritas ekonomi dan agama berkembang menjadi gerakan massa sosial-politik besar melawan diskriminasi kolonial."}, {"q": "Pada 25 Desember 1912 di Bandung, Tiga Serangkai (Douwes Dekker, R.M. Suwardi Suryaningrat, dan dr. Cipto Mangunkusumo) mendirikan Indische Partij. Dibandingkan organisasi lain yang berdiri pada masa awal pergerakan, Indische Partij dianggap sangat radikal oleh pemerintah kolonial Belanda karena...", "a": ["Secara terang-terangan menuntut kemerdekaan penuh Hindia (Indonesia) dari Belanda serta mengusung nasionalisme inklusif bagi seluruh penduduk yang menganggap Hindia sebagai tanah airnya", "Mengajukan permohonan agar Indonesia dijadikan provinsi tetap di bawah Kerajaan Belanda", "Membatasi keanggotaannya hanya bagi kaum priyayi di lingkungan keraton Yogyakarta", "Bekerja sama dengan tentara Jepang untuk mengusir pasukan Sekutu dari Asia", "Menolak seluruh bentuk pendidikan modern dan kebudayaan Barat di sekolah-sekolah"], "k": "A", "e": "Indische Partij yang didirikan Tiga Serangkai pada 25 Desember 1912 merupakan organisasi politik pertama yang secara tegas dan terbuka mencantumkan tujuan mencapai kemerdekaan penuh dan membangun nasionalisme inklusif (Indiers)."}, {"q": "Organisasi mahasiswa Indonesia di Belanda yang semula bernama Indische Vereeniging (1908) mengubah namanya menjadi Perhimpunan Indonesia (PI) pada tahun 1925 di bawah tokoh-tokoh seperti Drs. Mohammad Hatta, Mr. Ahmad Subardjo, dan Ali Sastroamijoyo. Dampak strategis kiprah Perhimpunan Indonesia bagi perjuangan kemerdekaan di tanah air adalah...", "a": ["Memperkenalkan nama 'Indonesia' sebagai identitas politik perjuangan di forum internasional serta menanamkan asas kemandirian (self-help) dan non-kooperasi terhadap kolonial", "Menggalang bantuan senjata berat dari parlemen Belanda untuk dikirim ke Bandung", "Menyetujui rencana pembentukan negara federal di bawah pimpinan Ratu Belanda", "Membubarkan seluruh organisasi pemuda kedaerahan yang ada di Jakarta dan Surabaya", "Menjadikan bahasa Belanda sebagai bahasa persatuan dalam Kongres Pemuda II"], "k": "A", "e": "Perhimpunan Indonesia (PI) berperan besar menginternasionalisasikan nama 'Indonesia' sebagai identitas bangsa merdeka, merumuskan Manifesto Politik 1925 (persatuan nasional, solidaritas, non-kooperasi, dan swadaya), serta menginspirasi pergerakan di dalam negeri."}, {"q": "Dalam sejarah pergerakan nasional, Ir. Soekarno mendirikan Partai Nasional Indonesia (PNI) pada 4 Juli 1927 di Bandung dengan asas non-kooperasi dan marhaenisme. Namun setelah PNI dibubarkan dan Soekarno ditangkap, muncul perbedaan strategi yang melahirkan Partindo (1931) dan Pendidikan Nasional Indonesia / PNI Baru (1931) yang dipimpin oleh Drs. Mohammad Hatta dan Sutan Syahrir. Fokus utama strategi PNI Baru pimpinan Hatta-Syahrir adalah...", "a": ["Membentuk kader-kader pergerakan yang memiliki kesadaran politik dan pendidikan matang agar gerakan tidak lumpuh ketika pemimpin utamanya ditangkap kolonial", "Mengandalkan rapat raksasa yang bertumpu pada satu figur orator tunggal tanpa kaderisasi", "Bekerja sama penuh dengan pemerintah Hindia Belanda melalui keanggotaan di Volksraad", "Mengubah arah perjuangan menjadi gerakan perdagangan ekspor-impor di Surakarta", "Menyerahkan nasib kemerdekaan Indonesia kepada keputusan Liga Bangsa-Bangsa"], "k": "A", "e": "PNI Baru (Pendidikan Nasional Indonesia) yang dipimpin Mohammad Hatta dan Sutan Syahrir menekankan pendidikan politik dan pembentukan kader-kader militan yang sadar berorganisasi, sehingga perjuangan tetap berjalan meskipun pucuk pimpinan ditahan Belanda."}, {"q": "Pada tahun 1939, berbagai partai politik nasionalis bergabung membentuk Gabungan Politik Indonesia (GAPI) yang diprakarsai oleh M.H. Thamrin, Amir Syarifuddin, dan Abikusno Tjokrosujono dengan semboyan 'Indonesia Berparlemen'. Munculnya tuntutan 'Indonesia Berparlemen' oleh GAPI dilatarbelakangi oleh...", "a": ["Penolakan Belanda terhadap Petisi Sutarjo serta meningkatnya ancaman perang dunia (fasisme), sehingga bangsa Indonesia menuntut hak menentukan nasib sendiri melalui parlemen yang dipilih rakyat", "Keinginan partai-partai politik Indonesia untuk membubarkan seluruh organisasi keagamaan seperti Muhammadiyah", "Dukungan GAPI terhadap rencana Belanda mempertahankan sistem pemerintahan kolonial tanpa parlemen", "Kesepakatan GAPI dengan pemerintah militer Jepang untuk membentuk PUTERA", "Tuntutan untuk memindahkan ibu kota Kerajaan Belanda ke Jakarta"], "k": "A", "e": "GAPI (1939) menyatukan berbagai aliran partai politik dengan tuntutan utama 'Indonesia Berparlemen' sebagai respons atas penolakan Petisi Sutarjo dan situasi genting menjelang Perang Dunia II, agar rakyat Indonesia memiliki parlemen sejati."}, {"q": "Selama masa pendudukan Jepang (1942–1945), pemerintah militer Jepang membentuk berbagai organisasi seperti Gerakan Tiga A (1942), PUTERA (1943) yang dipimpin Empat Serangkai (Soekarno, Hatta, Ki Hajar Dewantara, K.H. Mas Mansyur), Jawa Hokokai (1944), hingga PETA (1943). Meskipun Jepang membentuk organisasi tersebut untuk memobilisasi rakyat melawan Sekutu, para tokoh nasionalis justru memanfaatkannya secara taktis untuk...", "a": ["Menanamkan kesadaran nasionalisme, melatih mental serta keterampilan militer pemuda sebagai modal mempertahankan kemerdekaan kelak", "Membantu Jepang menghapuskan penggunaan bahasa Indonesia di seluruh sekolah", "Menyerahkan seluruh kekayaan alam Indonesia secara permanen kepada Kekaisaran Jepang", "Membubarkan cita-cita kemerdekaan Indonesia demi terwujudnya Asia Timur Raya di bawah Jepang", "Menghalangi perumusan dasar negara dan rancangan UUD dalam sidang BPUPKI"], "k": "A", "e": "Para tokoh nasionalis seperti Empat Serangkai di PUTERA maupun para perwira PETA memanfaatkan fasilitas organisasi bentukan Jepang untuk membangun komunikasi dengan rakyat, menanamkan nasionalisme, dan melatih pemuda secara militer yang kelak menjadi tulang punggung TNI."}, {"q": "Perhatikan rangkaian peristiwa krusial menjelang dan sesudah Proklamasi Kemerdekaan RI berikut:\n1) Pembentukan BPUPKI (1 Maret 1945) & PPKI (7 Agustus 1945)\n2) Peristiwa Rengasdengklok (16 Agustus 1945)\n3) Proklamasi Kemerdekaan RI (17 Agustus 1945)\n4) Sidang I PPKI (18 Agustus 1945) & Sidang II PPKI (19 Agustus 1945)\nMakna penting dari diselenggarakannya Sidang I PPKI pada 18 Agustus 1945 sehari setelah Proklamasi adalah...", "a": ["Melengkapi syarat konstitutif berdirinya negara yang berdaulat dengan mengesahkan UUD 1945, memilih Presiden dan Wakil Presiden, serta membentuk Komite Nasional sebagai pembantu Presiden", "Menyerahkan kembali kedaulatan wilayah Jawa, Sumatra, dan Madura kepada pemerintah Belanda", "Membentuk delapan negara bagian federasi yang berdiri sendiri di luar Republik Indonesia", "Menyetujui pembayaran utang pemerintah Hindia Belanda sebesar 4,3 miliar gulden", "Memindahkan pusat pemerintahan darurat Republik Indonesia ke Bukittinggi"], "k": "A", "e": "Sehari setelah proklamasi, Sidang I PPKI tanggal 18 Agustus 1945 menetapkan dan mengesahkan Pembukaan dan Batang Tubuh UUD 1945, memilih Ir. Soekarno dan Drs. Moh. Hatta sebagai Presiden dan Wakil Presiden, serta membentuk Komite Nasional sebagai pembantu Presiden."}, {"q": "Dalam upaya mempertahankan kemerdekaan melalui jalur diplomasi antara tahun 1947 hingga 1949, delegasi Indonesia menempuh serangkaian perundingan mulai dari Perjanjian Linggajati (1947), Perjanjian Renville (1948), Perjanjian Roem-Royen (1949), hingga Konferensi Meja Bundar (1949). Jika diamati dari luas wilayah kekuasaan de facto RI yang diakui Belanda, pergeseran dari Linggajati ke Renville menunjukkan...", "a": ["Wilayah RI semakin meluas hingga mencakup seluruh Papua dan Kalimantan", "Wilayah RI menyempit drastis dari semula meliputi Jawa, Sumatra, dan Madura (Linggajati) menjadi hanya meliputi sebagian Jawa Tengah/Yogyakarta dan sebagian Sumatra di balik garis demarkasi Van Mook (Renville)", "Belanda langsung mengakui kedaulatan penuh NKRI atas seluruh bekas wilayah Hindia Belanda", "Terbentuknya Uni Indonesia-Belanda yang dipimpin langsung oleh Presiden Republik Indonesia", "Berakhirnya seluruh agresi militer Belanda di wilayah kepulauan Indonesia"], "k": "B", "e": "Dalam Perjanjian Linggajati (25 Maret 1947), Belanda mengakui kekuasaan de facto RI atas Jawa, Sumatra, dan Madura. Namun setelah Agresi Militer Belanda I, Perjanjian Renville (17 Januari 1948) mempersempit wilayah RI sehingga Belanda hanya mengakui wilayah RI yang sangat terbatas (Yogyakarta dan sekitarnya) dan TNI harus hijrah."}, {"q": "Ketika Belanda melancarkan Agresi Militer II pada 19 Desember 1948 dan menduduki ibu kota Yogyakarta serta menawan Presiden Soekarno dan Wakil Presiden Mohammad Hatta, eksistensi Republik Indonesia tetap terjaga di mata dunia internasional karena...", "a": ["Sebelum ditawan, Presiden Soekarno mengirimkan mandat kepada Mr. Syafruddin Prawiranegara di Bukittinggi untuk membentuk Pemerintah Darurat Republik Indonesia (PDRI)", "Para pemimpin Republik Indonesia menyerahkan mandat pemerintahan kepada Ratu Belanda", "Dewan Keamanan PBB langsung membubarkan Negara Republik Indonesia dan menggantinya dengan RIS", "TNI menghentikan seluruh perlawanan gerilya di pedesaan Jawa dan Sumatra", "Sultan Hamid II mengambil alih jabatan Presiden Republik Indonesia di Yogyakarta"], "k": "A", "e": "Pada 19 Desember 1948 saat Yogyakarta diduduki Belanda dalam Agresi Militer II, Presiden Soekarno memberikan mandat kepada Mr. Syafruddin Prawiranegara untuk membentuk Pemerintah Darurat Republik Indonesia (PDRI) beribu kota di Bukittinggi, membuktikan pemerintahan RI tetap eksis."}, {"q": "Serangan Umum 1 Maret 1949 yang digagas oleh Sri Sultan Hamengkubuwono IX bersama Panglima Besar Jenderal Sudirman dan dipimpin di lapangan oleh Letkol Soeharto berhasil menguasai ibu kota Yogyakarta selama 6 jam. Nilai strategis paling menentukan dari serangan tersebut bagi posisi tawar Indonesia adalah...", "a": ["Mematahkan propaganda Belanda di forum PBB yang mengklaim bahwa TNI dan Republik Indonesia sudah hancur lebur, sehingga mendorong PBB mendesak Belanda kembali ke meja perundingan (Roem-Royen)", "Mengusir seluruh pasukan Belanda keluar dari wilayah Irian Barat secara permanen", "Membatalkan seluruh hasil Konferensi Meja Bundar yang dilaksanakan di Den Haag", "Mengubah bentuk negara Republik Indonesia Serikat kembali menjadi negara kesatuan", "Menangkap seluruh pimpinan delegasi Belanda di Yogyakarta"], "k": "A", "e": "Serangan Umum 1 Maret 1949 membuktikan kepada dunia internasional dan Dewan Keamanan PBB bahwa TNI masih kuat dan RI masih ada, sehingga mematahkan klaim Belanda dan memaksa Belanda kembali berunding melalui Perjanjian Roem-Royen."}, {"q": "Hasil Konferensi Meja Bundar (KMB) tanggal 23 Agustus – 2 November 1949 menghasilkan pengakuan kedaulatan oleh Belanda pada 27 Desember 1949. Namun, di balik keberhasilan pengakuan kedaulatan tersebut, delegasi Indonesia di bawah Drs. Moh. Hatta harus menerima kompromi berat yang kelak memicu dinamika politik dalam negeri, yakni...", "a": ["Indonesia berubah bentuk menjadi negara federal (RIS), tergabung dalam Uni Indonesia-Belanda, menanggung utang Hindia Belanda setelah tahun 1942 sebesar 4,3 miliar gulden, dan penundaan status Irian Barat", "Belanda tetap memegang kendali penuh atas kebijakan luar negeri dan pertahanan seluruh wilayah RIS", "Seluruh wilayah Republik Indonesia di Yogyakarta dilebur ke dalam Kerajaan Belanda", "Presiden Soekarno dan Wakil Presiden Hatta harus melepaskan seluruh jabatan kenegaraan", "Pemerintah RIS wajib mengganti ideologi Pancasila dengan konstitusi kerajaan"], "k": "A", "e": "Dalam KMB (1949), Belanda mengakui kedaulatan RIS pada 27 Desember 1949 dengan konsekuensi bentuk negara serikat (RIS), pembentukan Uni Indonesia-Belanda, pembayaran utang Hindia Belanda setelah 1942 sebesar 4,3 miliar gulden, dan pembahasan status Irian Barat ditunda setahun."}, {"q": "Perhatikan tabel ancaman disintegrasi bangsa berikut:\n- Pemberontakan PKI Madiun (1948) oleh Muso & Amir Syarifuddin\n- Pemberontakan DI/TII Jawa Barat (1949) oleh S.M. Kartosuwiryo\n- Gerakan 30 September / PKI (1965) oleh D.N. Aidit\nBenang merah yang menyatukan ketiga peristiwa pemberontakan tersebut apabila ditinjau dari aspek ancaman terhadap ketahanan nasional adalah...", "a": ["Ketiganya berupaya mengganti ideologi dasar negara Pancasila dengan ideologi lain (komunisme atau negara agama tertentu) melalui jalan kekerasan", "Ketiganya bertujuan mempertahankan bentuk negara federal RIS agar tidak kembali menjadi NKRI", "Ketiganya dipicu semata-mata oleh tuntutan perimbangan dana otonomi daerah di luar pulau Jawa", "Ketiganya berhasil diselesaikan sepenuhnya melalui perundingan damai tanpa operasi militer", "Ketiganya merupakan gerakan mahasiswa yang menuntut pelaksanaan pemilu pertama tahun 1955"], "k": "A", "e": "PKI Madiun (1948), DI/TII Kartosuwiryo (ingin mendirikan NII), dan G30S/PKI (1965) memiliki persamaan mendasar sebagai pemberontakan ideologis yang berupaya menyingkirkan/mengganti dasar negara Pancasila."}, {"q": "Dalam menumpas pemberontakan DI/TII di berbagai daerah antara tahun 1949 hingga 1962, pemerintah menempuh pendekatan yang berbeda-beda sesuai akar masalah lokalnya. Perbedaan mencolok antara penyelesaian DI/TII Jawa Barat (Kartosuwiryo) dengan DI/TII Aceh (Daud Beureueh) terletak pada...", "a": ["DI/TII Jawa Barat ditumpas melalui operasi militer dengan taktik pagar besi oleh Pasukan Siliwangi, sedangkan DI/TII Aceh diselesaikan secara damai melalui Musyawarah Kerukunan Rakyat Aceh (MKRA) dan pemulihan status keistimewaan Aceh", "DI/TII Jawa Barat diselesaikan melalui referendum PBB, sedangkan DI/TII Aceh melalui intervensi militer asing", "Kedua pemberontakan tersebut sama-sama bertujuan mendirikan negara berideologi komunis di tingkat provinsi", "DI/TII Aceh dipimpin oleh Kahar Muzakkar, sedangkan DI/TII Jawa Barat dipimpin oleh Ibnu Hajar", "Pemerintah memenuhi seluruh tuntutan DI/TII Jawa Barat untuk mengganti dasar negara Pancasila"], "k": "A", "e": "DI/TII Jawa Barat ditumpas lewat operasi militer dengan taktik pagar besi hingga Kartosuwiryo tertangkap Pasukan Siliwangi, sedangkan DI/TII Aceh (yang dipicu penurunan status keistimewaan Aceh menjadi karesidenan) diselesaikan melalui jalan damai Musyawarah Kerukunan Rakyat Aceh (MKRA)."}, {"q": "Pada awal tahun 1950, muncul serangkaian pergolakan bersenjata seperti Angkatan Perang Ratu Adil (APRA) di Bandung yang dipimpin Kapten Raymond Westerling bersama Sultan Hamid II, Pemberontakan Andi Aziz di Makassar, serta Republik Maluku Selatan (RMS) yang diproklamasikan Dr. C.R.S. Soumokil pada 25 April 1950. Akar persoalan politik-ketatanegaraan yang memicu ketiga gerakan tersebut adalah...", "a": ["Penolakan terhadap proses peleburan negara-negara bagian RIS kembali ke dalam Negara Kesatuan Republik Indonesia (NKRI) serta ketidakpuasan terkait peleburan unsur KNIL ke dalam APRIS", "Keinginan rakyat di daerah tersebut untuk mengubah Pancasila menjadi ideologi Marxis-Leninis", "Penolakan terhadap hasil Pemilihan Umum pertama tahun 1955 yang dimenangkan partai-partai besar", "Protes terhadap kebijakan pemerintah pusat yang memindahkan ibu kota negara ke Bukittinggi", "Tuntutan agar Indonesia kembali bergabung ke dalam Uni Indonesia-Belanda di bawah Ratu Yuliana"], "k": "A", "e": "APRA, Andi Aziz, dan RMS adalah pergolakan yang muncul pada masa transisi dari RIS menuju NKRI (1950), dilatarbelakangi kepentingan mempertahankan negara-negara bagian RIS (seperti Negara Pasundan dan NIT) serta penolakan kedatangan TNI/APRIS."}, {"q": "Kasus: Pada tahun 1957–1958 muncul pergolakan PRRI di Sumatra (Kolonel Ahmad Husein) dan PERMESTA di Sulawesi Utara (Kolonel Ventje Sumual). Kedua gerakan ini dipicu oleh ketimpangan pembangunan ekonomi dan rasa ketidakadilan hubungan keuangan antara pemerintah pusat dengan daerah-daerah penghasil di luar Jawa. Pelajaran penting dari peristiwa PRRI/PERMESTA bagi tata kelola pemerintahan NKRI saat ini adalah...", "a": ["Pembangunan nasional harus dijalankan secara merata dan berkeadilan di seluruh wilayah Indonesia disertai pelaksanaan otonomi daerah dan perimbangan keuangan pusat-daerah yang proporsional", "Pemerintah pusat sebaiknya menghentikan seluruh aliran anggaran ke provinsi di luar pulau Jawa", "Setiap daerah yang merasa tidak puas dengan kebijakan anggaran berhak membentuk pemerintahan tandingan bersenjata", "Sistem negara kesatuan harus diganti menjadi konfederasi agar tiap pulau mengelola pajaknya sendiri", "Aspirasi masyarakat daerah tidak perlu diakomodasi dalam perencanaan pembangunan nasional"], "k": "A", "e": "PRRI dan PERMESTA dipicu ketidakpuasan daerah atas ketimpangan ekonomi dan alokasi pembangunan pusat-daerah. Pelajarannya, keutuhan NKRI menuntut pemerataan pembangunan dan otonomi daerah serta perimbangan keuangan yang adil."}, {"q": "Dalam menumpas pemberontakan Republik Maluku Selatan (RMS) pada tahun 1950, negara harus membayar mahal dengan gugurnya sejumlah perwira terbaik TNI seperti Letkol Slamet Riyadi, Letkol Sudiarto, dan Mayor Abdullah. Nilai bela negara yang tercermin dari pengorbanan para prajurit tersebut bagi generasi masa kini adalah...", "a": ["Kesediaan berkorban jiwa dan raga demi mempertahankan kedaulatan dan keutuhan wilayah NKRI dari segala bentuk separatisme", "Penggunaan kekuatan senjata untuk menyelesaikan setiap perbedaan pendapat di lingkungan kampus", "Kepatuhan tanpa kritik terhadap segala kebijakan penguasa meskipun bertentangan dengan konstitusi", "Mengutamakan kepentingan kelompok kesukuan di atas kepentingan bangsa dan negara", "Menolak integrasi budaya antarwilayah Indonesia bagian barat dan bagian timur"], "k": "A", "e": "Gugurnya Letkol Slamet Riyadi, Letkol Sudiarto, dan Mayor Abdullah dalam penumpasan RMS merupakan wujud nyata rela berkorban jiwa dan raga demi mempertahankan keutuhan wilayah NKRI."}, {"q": "Pemberontakan DI/TII di Sulawesi Selatan (Abdul Kahar Muzakkar) dan DI/TII di Kalimantan Selatan (Ibnu Hajar) bermula dari persoalan ketidakpuasan penataan bekas anggota laskar pejuang kemerdekaan (seperti Komando Gerilya Sulawesi Selatan dan Kesatuan Rakyat yang Tertindas) dalam tubuh angkatan perang reguler (APRIS). Hal ini menunjukkan bahwa pasca-perang kemerdekaan, tantangan krusial integrasi bangsa juga mencakup...", "a": ["Rekonsiliasi sosial-kelembagaan dan pengelolaan transisi pascakonflik secara adil bagi seluruh elemen pejuang kemerdekaan agar tidak termarginalkan", "Penghapusan seluruh kesatuan tentara nasional dan menggantinya dengan laskar kedaerahan", "Penyerahan urusan keamanan dalam negeri kepada pasukan perdamaian internasional", "Pemisahan wilayah Kalimantan dan Sulawesi menjadi negara bagian yang berdiri sendiri", "Penerapan darurat militer permanen di seluruh provinsi di Indonesia"], "k": "A", "e": "Kasus Kahar Muzakkar dan Ibnu Hajar menunjukkan pentingnya tata kelola transisi pascaperang yang adil dalam mengintegrasikan laskar-laskar pejuang ke dalam institusi negara agar ketidakpuasan tidak dimanfaatkan menjadi gerakan separatisme."}, {"q": "Ketika terjadi peristiwa G30S/PKI pada tahun 1965 yang dipimpin D.N. Aidit dengan tujuan mengganti dasar negara Pancasila menjadi ideologi komunis-Marxis, operasi pemulihan keamanan yang dipimpin Kolonel Sarwo Edhy Wibowo segera merebut kembali objek vital komunikasi nasional yaitu...", "a": ["Kantor besar RRI (Radio Republik Indonesia) dan Telkom", "Pelabuhan Tanjung Priok dan Bandara Kemayoran", "Gedung Konstituante di Bandung dan Istana Bogor", "Stasiun kereta api Gambir dan Balai Kota Jakarta", "Markas besar PBB dan Kedutaan Besar Belanda"], "k": "A", "e": "Dalam penumpasan G30S/PKI, pasukan yang dipimpin Kolonel Sarwo Edhy Wibowo segera merebut kembali objek vital komunikasi negara yaitu kantor besar RRI dan Telkom untuk memutus propaganda kudeta dan memulihkan kendali negara."}, {"q": "Jika dibandingkan secara menyeluruh antara berbagai ancaman disintegrasi bangsa periode 1948–1965, terdapat tiga kategori latar belakang konflik: (1) konflik ideologi (PKI Madiun, DI/TII, G30S/PKI), (2) konflik kepentingan negara federal vs kesatuan (APRA, Andi Aziz, RMS), dan (3) konflik sistem pemerintahan/otonomi & ketimpangan pusat-daerah (PRRI, PERMESTA). Pemetaan ini penting dalam perumusan kebijakan ketahanan nasional modern karena...", "a": ["Setiap potensi ancaman disintegrasi membutuhkan strategi penanganan yang tepat sasaran—baik penguatan ideologi Pancasila, pemerataan pembangunan ekonomi daerah, maupun penegakan hukum yang tegas", "Seluruh persoalan sosial di daerah cukup diselesaikan dengan pendekatan militer tanpa dialog pembangunan", "Konflik ideologi dan ketimpangan ekonomi merupakan hal wajar yang tidak memengaruhi persatuan nasional", "Pemerintah pusat harus menghapus otonomi daerah agar tidak ada lagi aspirasi dari provinsi", "Ancaman disintegrasi bangsa hanya mungkin terjadi pada masa penjajahan Belanda"], "k": "A", "e": "Memahami akar konflik (ideologi, kepentingan politik, maupun ketimpangan ekonomi pusat-daerah) memungkinkan negara merancang kebijakan ketahanan nasional yang komprehensif: pembinaan ideologi Pancasila, pemerataan ekonomi, otonomi daerah, dan penegakan hukum."}, {"q": "Kasus: Di sebuah daerah perbatasan yang minim infrastruktur jalan, listrik, dan layanan kesehatan, muncul sentimen kekecewaan warga yang membandingkan kesejahteraan mereka dengan warga di negara tetangga, sehingga isu separatisme mulai berhembus di media sosial. Merujuk pada pelajaran sejarah PRRI/PERMESTA dan konsep NKRI dalam UUD 1945, langkah paling strategis dan konstitusional yang harus diprioritaskan pemerintah adalah...", "a": ["Mempercepat pemerataan pembangunan infrastruktur, pelayanan dasar, dan pemberdayaan ekonomi masyarakat perbatasan disertai penguatan wawasan kebangsaan", "Memblokir seluruh akses informasi masyarakat perbatasan tanpa memperbaiki kualitas layanan publik", "Membiarkan kondisi tersebut karena daerah perbatasan memiliki jumlah penduduk yang sedikit", "Menyerahkan pengelolaan wilayah perbatasan kepada pemerintah negara tetangga untuk sementara", "Membekukan pemerintahan daerah setempat dan menarik seluruh dana transfer daerah"], "k": "A", "e": "Pelajaran dari PRRI/PERMESTA serta amanat UUD 1945 menegaskan bahwa menjaga keutuhan NKRI tidak cukup hanya dengan pendekatan keamanan, melainkan wajib diwujudkan melalui pemerataan kesejahteraan dan pelayanan publik di seluruh daerah, termasuk wilayah terluar."}, {"q": "Dalam catatan sejarah ketatanegaraan Indonesia, bentuk negara federal (RIS) hanya bertahan kurang dari delapan bulan (27 Desember 1949 – 17 Agustus 1950) sebelum akhirnya rakyat di berbagai negara bagian menuntut pembubaran negara-negara bagian dan kembali ke NKRI. Fakta sejarah ini membuktikan bahwa...", "a": ["Negara kesatuan merupakan bentuk negara yang paling sesuai dengan kehendak rakyat dan karakter kemajemukan bangsa Indonesia sejak Sumpah Pemuda 1928 dan Proklamasi 1945", "Bentuk negara serikat/federal adalah cita-cita asli para pendiri bangsa dalam Sidang I PPKI", "Kembali ke NKRI dilakukan atas perintah langsung pemerintah Kerajaan Belanda", "Negara kesatuan meniadakan seluruh keberagaman budaya dan adat istiadat daerah", "Masyarakat di luar pulau Jawa menolak bergabung dalam satu negara kesatuan"], "k": "A", "e": "Singkatnya usia RIS (Desember 1949–Agustus 1950) karena gelombang tuntutan rakyat di negara-negara bagian untuk bergabung kembali ke RI membuktikan bahwa negara kesatuan merupakan pilihan paling tepat dan berakar kuat pada kehendak rakyat Indonesia."}, {"q": "Dalam kesepakatan dasar MPR saat melakukan perubahan UUD 1945 pada tahun 1999–2002, seluruh fraksi sepakat bahwa pasal-pasal dalam UUD 1945 dapat diubah mengikuti perkembangan zaman, kecuali Pembukaan UUD 1945 dan Pasal 1 ayat (1) tentang bentuk Negara Kesatuan Republik Indonesia. Alasan konstitusional mengapa Pasal 1 ayat (1) tidak boleh diubah adalah...", "a": ["Pasal 1 ayat (1) merupakan komitmen fundamental mempertahankan bentuk NKRI yang menjiwai dan mengayomi seluruh pasal berikutnya dalam UUD 1945", "Pasal 1 ayat (1) hanya mengatur tata cara pemilihan kepala desa dan kelurahan", "Perubahan Pasal 1 ayat (1) harus mendapat izin tertulis dari Dewan Keamanan PBB", "Pasal 1 ayat (1) merupakan bagian dari Aturan Tambahan yang bersifat sementara", "Pasal 1 ayat (1) sudah diubah sebanyak empat kali pada masa Orde Baru"], "k": "A", "e": "Pasal 1 ayat (1) UUD 1945 ('Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik') dipertahankan tanpa perubahan dan dikunci dalam Pasal 37 ayat (5) karena merupakan komitmen fundamental bangsa untuk menjaga keutuhan NKRI yang mengayomi seluruh pasal lain dalam UUD 1945."}, {"q": "Keterkaitan antara konsep negara kesatuan dalam Pasal 1 ayat (1) UUD 1945 dengan Pembukaan UUD 1945 Alinea Keempat tampak jelas pada rumusan tujuan negara yang pertama, yaitu...", "a": ["Ikut melaksanakan ketertiban dunia yang berdasarkan kemerdekaan dan perdamaian abadi", "Melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia", "Memajukan kesejahteraan umum melalui perdagangan bebas antarnegara bagian", "Mencerdaskan kehidupan bangsa dengan menyeragamkan seluruh kurikulum daerah", "Membentuk pemerintahan federal yang terdiri atas negara-negara bagian"], "k": "B", "e": "Prinsip kesatuan dalam NKRI dipertegas dalam Alinea Keempat Pembukaan UUD 1945 pada tujuan pertama negara, yaitu 'melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia'—yang bermakna perlindungan menyeluruh bagi seluruh rakyat dan seluruh wilayah tanah air tanpa terkecuali."}, {"q": "Kasus: Sebuah rancangan kebijakan otonomi khusus di suatu provinsi diusulkan agar pemerintah provinsi tersebut memiliki kewenangan mencetak mata uang daerah sendiri, membentuk angkatan bersenjata daerah yang terpisah dari TNI, serta menandatangani perjanjian pertahanan dengan negara asing. Dalam kerangka konsep NKRI menurut UUD 1945, usulan tersebut ditolak karena...", "a": ["Pelaksanaan otonomi daerah merupakan bagian tak terpisahkan dari negara kesatuan untuk meningkatkan kesejahteraan masyarakat daerah, bukan menciptakan negara di dalam negara", "Otonomi daerah di Indonesia hanya berlaku bagi daerah yang tidak memiliki sumber daya alam", "Pemerintah daerah dilarang mengelola anggaran pendapatan dan belanja daerah sendiri", "UUD 1945 melarang adanya pemerintah daerah provinsi dan kabupaten/kota", "Kewenangan mencetak mata uang berada di tangan Dewan Perwakilan Daerah"], "k": "A", "e": "Butir-butir konsep negara kesatuan dalam UUD 1945 menegaskan pengukuhan NKRI (Pasal 1 ayat 1), memperkuat prinsip negara kesatuan tanpa sedikit pun mengubahnya menjadi negara federal, serta mendorong pelaksanaan otonomi daerah sebagai bagian tak terpisahkan dari negara kesatuan."}, {"q": "Secara geologis, wilayah kepulauan Nusantara terletak pada zona pertemuan tiga lempeng tektonik besar dunia, yaitu Lempeng Eurasia, Lempeng Indo-Australia, dan Lempeng Pasifik. Konsekuensi logis dari kondisi geologis tersebut terhadap kebijakan ketahanan wilayah dan tata kelola pemerintahan di NKRI adalah...", "a": ["Wilayah Indonesia memiliki kekayaan sumber daya mineral dan kesuburan vulkanik tinggi sekaligus kerawanan bencana alam geologis, sehingga negara wajib mengintegrasikan mitigasi bencana ke dalam tata ruang dan pembangunan", "Wilayah daratan Indonesia terbebas sepenuhnya dari ancaman gempa bumi dan aktivitas gunung berapi", "Pemerintah tidak perlu mengalokasikan anggaran penanggulangan bencana di wilayah kepulauan", "Batas wilayah laut Indonesia ditentukan berdasarkan pergerakan lempeng tektonik setiap tahun", "Seluruh penduduk di wilayah pertemuan lempeng wajib dipindahkan ke satu pulau saja"], "k": "A", "e": "Pertemuan tiga lempeng besar (Eurasia, Indo-Australia, Pasifik) menjadikan Indonesia kaya sumber daya alam sekaligus rawan gempa/tsunami/letusan gunung api, sehingga kesadaran wawasan Nusantara menuntut kebijakan pembangunan dan mitigasi bencana yang terintegrasi."}, {"q": "Sebelum dicetuskannya Deklarasi Djuanda pada 13 Desember 1957, wilayah laut Indonesia masih mengacu pada Territoriale Zee en Maritieme Kringen Ordonantie (TZMKO) 1939 buatan kolonial Belanda yang menetapkan lebar laut teritorial hanya 3 mil dari garis pantai tiap-tiap pulau. Kelemahan fatal aturan kolonial 1939 tersebut bagi keutuhan NKRI adalah...", "a": ["Perairan dan laut-laut di antara pulau-pulau Indonesia berstatus sebagai laut bebas internasional sehingga kapal perang maupun kapal asing bebas melintas dan memisahkan pulau-pulau Indonesia", "Seluruh wilayah perairan Nusantara tertutup total bagi pelayaran perdagangan nasional", "Batas wilayah laut Indonesia menjadi terlalu luas hingga 200 mil dari garis dasar kepulauan", "Pemerintah Indonesia berhak menangkap setiap kapal asing yang melintas di Samudra Pasifik", "Pulau-pulau di Indonesia terhubung oleh daratan dangkal yang tidak dapat dilayari kapal"], "k": "A", "e": "Berdasarkan aturan kolonial 1939 (3 mil tiap pulau), laut-laut di antara pulau-pulau Nusantara menjadi laut bebas (kantong-kantong perairan internasional) yang memisahkan pulau satu dengan lainnya dan membahayakan kedaulatan NKRI."}, {"q": "Deklarasi Djuanda tanggal 13 Desember 1957 menegaskan bahwa segala perairan di sekitar, di antara, dan yang menghubungkan pulau-pulau yang termasuk daratan Republik Indonesia adalah bagian yang wajar dari wilayah daratan negara Republik Indonesia ('Laut sebagai pemersatu bangsa'). Perjuangan diplomasi Indonesia atas prinsip Deklarasi Djuanda ini akhirnya diakui secara internasional melalui...", "a": ["Konvensi Hukum Laut Internasional PBB (UNCLOS) tahun 1982", "Perjanjian Linggajati tahun 1947", "Konferensi Meja Bundar tahun 1949", "Deklarasi Bangkok tahun 1967", "Piagam Jakarta tanggal 22 Juni 1945"], "k": "A", "e": "Gagasan negara kepulauan (archipelagic state) dalam Deklarasi Djuanda 13 Desember 1957 diperjuangkan secara konsisten hingga akhirnya diakui dalam Konvensi Hukum Laut Internasional (UNCLOS) tahun 1982."}, {"q": "Kasus: Sebuah kapal penelitian kelautan milik lembaga asing memasuki perairan sejauh 8 mil dari garis dasar pangkal pulau terluar Indonesia tanpa mengantongi izin resmi dari pemerintah Indonesia, dengan dalih mereka hanya melakukan riset ilmiah dan tidak menangkap ikan. Berdasarkan rezim wilayah laut menurut Hukum Laut Internasional (UNCLOS 1982), tindakan kapal asing tersebut melanggar kedaulatan Indonesia karena...", "a": ["Wilayah sejauh 8 mil dari garis dasar masih berada di dalam Batas Laut Teritorial (12 mil), di mana Indonesia memiliki hak kedaulatan penuh sehingga negara lain hanya boleh berlayar dengan izin/ketentuan pemerintah Indonesia", "Wilayah tersebut termasuk Zona Ekonomi Eksklusif (200 mil) di mana Indonesia hanya memiliki hak berdaulat atas sumber daya alam", "Wilayah tersebut merupakan laut lepas yang bebas dieksplorasi oleh semua negara tanpa pemberitahuan", "Batas laut teritorial Indonesia hanya berlaku sejauh 3 mil sejak berlakunya Deklarasi Djuanda", "Riset kelautan asing tidak memerlukan izin apabila dilakukan pada jarak di bawah 12 mil"], "k": "A", "e": "Batas Laut Teritorial ditarik dari garis dasar dengan jarak 12 mil ke arah laut. Di dalam batas laut teritorial ini, Indonesia mempunyai hak kedaulatan penuh (termasuk ruang udara di atasnya dan dasar laut di bawahnya), sehingga kapal asing hanya dapat melintas/beraktivitas sesuai izin dan ketentuan pemerintah Indonesia."}, {"q": "Kasus: Pada jarak 145 mil laut dari garis pangkal pulau terluar Indonesia (di luar batas laut teritorial 12 mil), kapal penangkap ikan berbendera asing kedapatan menjaring ribuan ton ikan tuna secara ilegal tanpa izin pemerintah Indonesia. Ketika dicegat patroli KRI TNI AL, nakhoda kapal asing berdalih bahwa wilayah tersebut sudah berada di luar laut teritorial 12 mil sehingga bebas diambil siapa saja. Dasar hukum yang digunakan TNI AL untuk menindak kapal asing tersebut adalah...", "a": ["Ketentuan Batas Zona Ekonomi Eksklusif (ZEE) sejauh 200 mil dari garis dasar pulau terluar, di mana Indonesia memiliki hak berdaulat untuk segala kegiatan eksplorasi dan eksploitasi sumber daya alam hayati maupun non-hayati", "Ketentuan Batas Laut Teritorial yang ditarik sejauh 200 mil dengan kedaulatan penuh menutup pelayaran internasional", "Ketentuan Batas Landas Kontinen yang melarang seluruh kapal dagang asing melintas di permukaan laut", "Perjanjian Renville tahun 1948 yang membagi wilayah perairan Indonesia dan Belanda", "Aturan kolonial TZMKO 1939 yang menetapkan batas perikanan sejauh 3 mil"], "k": "A", "e": "Batas Zona Ekonomi Eksklusif (ZEE) adalah wilayah laut sejauh 200 mil dari garis dasar pulau terluar saat air surut. Pada zona ini Indonesia memiliki hak berdaulat atas segala kegiatan eksplorasi dan eksploitasi sumber daya alam permukaan laut, dasar laut, dan di bawah laut (termasuk sumber daya hayati seperti perikanan)."}, {"q": "Dalam pembagian zona maritim menurut Hukum Laut Internasional 1982, terdapat perbedaan karakteristik objek pengaturan antara Batas Landas Kontinen dengan Batas Zona Ekonomi Eksklusif (ZEE). Jika ZEE mencakup kolom air hingga permukaan laut sejauh 200 mil untuk eksplorasi dan eksploitasi sumber daya alam, maka Batas Landas Kontinen secara spesifik merujuk pada...", "a": ["Dasar laut dan tanah di bawahnya yang merupakan kelanjutan geologis/geomorfologis dari benua dengan kedalaman tidak lebih dari 150 meter dan diukur dari garis dasar pantai paling jauh 200 mil", "Ruang udara di atas wilayah daratan ibu kota negara hingga ketinggian atmosfer terluar", "Perairan pedalaman yang menghubungkan sungai-sungai besar di pulau Kalimantan dan Sumatra", "Jarak 12 mil dari garis pantai saat pasang tertinggi untuk kepentingan pertahanan pantai", "Wilayah perairan bebas di luar 200 mil yang dikelola secara kolektif oleh organisasi internasional"], "k": "A", "e": "Batas Landas Kontinen adalah dasar laut yang secara geologis maupun geomorfologis merupakan kelanjutan dari kontinen/benua dengan kedalaman tidak lebih dari 150 meter, diukur dari garis dasar pantai ke arah luar dengan jarak paling jauh 200 mil."}, {"q": "Perhatikan tiga zona wilayah laut Indonesia berikut:\n1) Batas Laut Teritorial (12 mil dari garis dasar)\n2) Batas Landas Kontinen (kelanjutan benua di dasar laut, kedalaman ≤ 150 m, maksimal 200 mil)\n3) Batas Zona Ekonomi Eksklusif / ZEE (200 mil dari pulau terluar saat air surut)\nApabila sebuah perusahaan energi lepas pantai asing ingin mengebor cadangan minyak dan gas bumi di dasar laut pada jarak 110 mil dari garis dasar pulau terluar Indonesia tanpa kerja sama dan izin resmi pemerintah RI, tindakan tersebut melanggar hak Indonesia pada...", "a": ["Batas Landas Kontinen dan Zona Ekonomi Eksklusif (ZEE), karena eksplorasi dan eksploitasi sumber daya alam di dasar laut dan di bawah laut hingga jarak 200 mil merupakan hak berdaulat Indonesia", "Batas Laut Teritorial 12 mil saja karena pengeboran dilakukan di permukaan laut", "Perjanjian Roem-Royen yang mengatur batas pertambangan lepas pantai", "Wilayah laut bebas internasional yang tidak tunduk pada hukum negara pantai mana pun", "Ketentuan batas udara di atas pulau-pulau terluar Indonesia"], "k": "A", "e": "Pada jarak 110 mil dari garis dasar (dalam rentang 200 mil), hak eksplorasi dan eksploitasi sumber daya alam di dasar laut dan tanah di bawahnya (seperti minyak dan gas bumi) melekat pada hak berdaulat Indonesia atas Landas Kontinen dan ZEE."}, {"q": "Konsep 'Garis Dasar' (baseline) menjadi elemen teknis yang sangat menentukan dalam penarikan batas laut teritorial (12 mil), landas kontinen (200 mil), maupun ZEE (200 mil) bagi Indonesia sebagai negara kepulauan. Pengertian garis dasar yang tepat menurut hukum laut adalah...", "a": ["Garis khayal yang menghubungkan titik-titik dari ujung-ujung terluar pulau-pulau terluar di Indonesia saat air surut", "Garis batas administratif yang memisahkan wilayah kabupaten dan kota di setiap provinsi", "Garis imajiner yang membagi wilayah waktu Indonesia menjadi WIB, WITA, dan WIT", "Garis pantai pada saat air laut mengalami pasang tertinggi di pulau Jawa", "Garis lurus yang menghubungkan ibu kota Jakarta dengan seluruh ibu kota negara ASEAN"], "k": "A", "e": "Garis dasar adalah garis khayal yang menghubungkan titik-titik dari ujung-ujung terluar pulau di Indonesia (diukur saat air surut), yang menjadi pangkal pengukuran batas laut teritorial, landas kontinen, dan ZEE."}, {"q": "Kasus: Dalam sebuah forum diskusi mahasiswa, seorang peserta berpendapat bahwa penguatan otonomi daerah di Indonesia justru melemahkan konsep Negara Kesatuan Republik Indonesia karena memberi ruang bagi daerah untuk mengatur urusannya sendiri. Berdasarkan butir-butir konsep NKRI dalam UUD 1945, argumen tandingan yang paling tepat untuk meluruskan pandangan tersebut adalah...", "a": ["Otonomi daerah dalam UUD 1945 justru dirancang sebagai bagian tak terpisahkan dari negara kesatuan guna mempercepat pemerataan kesejahteraan masyarakat di daerah sehingga ikatan persatuan dalam NKRI semakin kokoh", "Otonomi daerah memang bertujuan mengubah Indonesia secara bertahap menjadi negara serikat", "Otonomi daerah hanya diberikan kepada provinsi yang ingin memisahkan diri dari pemerintah pusat", "UUD 1945 tidak mengenal pembagian urusan antara pemerintah pusat dan pemerintah daerah", "Penguatan otonomi daerah berarti meniadakan kewenangan Presiden sebagai kepala pemerintahan"], "k": "A", "e": "Dalam konsep negara kesatuan menurut UUD 1945, pelaksanaan otonomi daerah didorong sebagai bagian tak terpisahkan dari negara kesatuan dengan tujuan meningkatkan kesejahteraan masyarakat di daerah, sehingga justru memperkuat legitimasi dan keutuhan NKRI."}, {"q": "Semboyan 'Laut sebagai pemersatu bangsa' yang lahir dari Deklarasi Djuanda 13 Desember 1957 membawa perubahan cara pandang geopolitik yang mendasar bagi bangsa Indonesia. Sebelum deklarasi tersebut laut dipandang sebagai pemisah antarpulau, sedangkan sesudahnya laut dipandang sebagai penghubung yang menyatukan seluruh wilayah Nusantara menjadi satu kesatuan politik, ekonomi, sosial-budaya, dan pertahanan-keamanan. Aktualisasi konkret dari cara pandang ini dalam kebijakan pembangunan nasional adalah...", "a": ["Pembangunan konektivitas maritim (tol laut), pelabuhan terpadu, dan distribusi logistik antarwilayah agar disparitas harga antara kawasan barat dan timur Indonesia berkurang", "Memusatkan seluruh pembangunan industri dan transportasi hanya pada jaringan jalan tol di satu pulau besar", "Menghentikan seluruh aktivitas pelayaran antar-pulau guna menjaga kelestarian terumbu karang", "Membatasi mobilitas penduduk dan perdagangan antarprovinsi demi efisiensi anggaran daerah", "Menyerahkan pengawasan selat-selat strategis Nusantara kepada armada angkatan laut negara asing"], "k": "A", "e": "Memandang laut sebagai pemersatu bangsa menuntut kebijakan konektivitas maritim (seperti tol laut, pelabuhan, dan logistik antarpulau) untuk menyatukan perekonomian nasional dan mengurangi ketimpangan antarwilayah."}, {"q": "Kasus: Sebuah pulau kecil terluar di wilayah perbatasan Indonesia tidak berpenghuni tetap dan minim penanda batas negara, sehingga berpotensi diklaim oleh negara tetangga. Apabila dikaitkan dengan amanat Pembukaan UUD 1945 Alinea Keempat ('melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia') serta prinsip kedaulatan NKRI, kebijakan komprehensif yang paling tepat dilakukan pemerintah adalah...", "a": ["Melakukan pendataan dan penegasan koordinat titik dasar batas negara, menempatkan pos pengamanan terpadu TNI/Polri, serta mengembangkan potensi ekonomi kelautan dan infrastruktur dasar di pulau terluar tersebut", "Membiarkan pulau kecil tersebut tanpa pengelolaan karena tidak memberikan kontribusi pajak yang besar", "Menjual atau menyewakan pulau-pulau kecil terluar kepada korporasi asing untuk dijadikan wilayah otonom asing", "Menunggu hingga terjadi sengketa di Mahkamah Internasional baru melakukan penegasan batas wilayah", "Menarik garis dasar wilayah Indonesia hanya dari pulau-pulau besar yang berpenduduk padat"], "k": "A", "e": "Melindungi seluruh tumpah darah Indonesia menuntut kehadiran nyata negara di pulau-pulau kecil terluar melalui penegasan titik dasar batas negara, penjagaan pertahanan-keamanan, serta pengelolaan dan pembangunan kawasan perbatasan."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 50 * 60; // 50 menit untuk 50 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 175;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI TARGET SKOR (≥ 175 POIN)' : '✕ BELUM MEMENUHI TARGET SKOR (< 175 POIN)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>

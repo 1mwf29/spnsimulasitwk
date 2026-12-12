@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes Demokrasi Indonesia (30 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Demokrasi Indonesia &amp; Kewarganegaraan — Penalaran &amp; Pengetahuan (30 Soal)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>30 soal pilihan ganda campuran (penalaran/studi kasus HOTS &amp; pengetahuan historis-konseptual)</b> dari materi <i>Subtes Demokrasi Indonesia</i> yang mencakup asas kewarganegaraan (ius soli &amp; ius sanguinis), sejarah &amp; bentuk demokrasi dunia, hingga periodisasi demokrasi Indonesia (Revolusi Kemerdekaan, Parlementer, Terpimpin, Orde Baru, dan Reformasi).</p>
+        <div class="badge-info">
+          <span class="pill">30 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 30 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Target Skor: ≥ 105 (70%)</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 150 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/30</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">30:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 30 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 30</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 150 Poin • Target Ambang Batas: 105)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (30)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Sepasang suami istri berkewarganegaraan Tiongkok (yang menganut asas ius sanguinis) sedang bekerja di Amerika Serikat (yang menganut asas ius soli), lalu melahirkan seorang anak di negara Amerika Serikat tersebut. Berdasarkan penerapan asas kewarganegaraan kedua negara, status kewarganegaraan anak tersebut saat lahir adalah...", "a": ["Apatride (tidak memiliki kewarganegaraan sama sekali)", "Bipatride (berkewarganegaraan ganda: Tiongkok dan Amerika Serikat)", "Hanya berkewarganegaraan Tiongkok karena mengikuti darah orang tua", "Hanya berkewarganegaraan Amerika Serikat karena lahir di wilayah AS", "Otomatis menjadi warga negara Indonesia apabila singgah di Indonesia"], "k": "B", "e": "Anak tersebut memperoleh kewarganegaraan Tiongkok berdasarkan asas ius sanguinis (pertalian darah/keturunan dari orang tua warga negara Tiongkok) sekaligus memperoleh kewarganegaraan Amerika Serikat berdasarkan asas ius soli (tempat kelahiran di wilayah AS), sehingga mengalami bipatride (kewarganegaraan ganda)."}, {"q": "Sepasang suami istri yang berasal dari negara X (menganut asas ius soli) melahirkan seorang anak ketika sedang menetap di negara Y (menganut asas ius sanguinis). Dampak hukum kewarganegaraan yang dialami oleh anak tersebut akibat perbedaan asas antara kedua negara adalah...", "a": ["Bipatride, karena diakui oleh negara X dan negara Y secara bersamaan", "Apatride, karena negara X hanya mengakui kelahiran di wilayahnya sedangkan negara Y hanya mengakui keturunan warganya", "Naturalisasi istimewa secara otomatis dari Perserikatan Bangsa-Bangsa", "Hak opsi untuk memilih salah satu kewarganegaraan sejak lahir", "Hak repudiasi untuk menolak kedua kewarganegaraan orang tuanya"], "k": "B", "e": "Negara X (ius soli) tidak memberikan kewarganegaraan karena anak lahir di luar wilayah X, sedangkan Negara Y (ius sanguinis) juga tidak memberikan kewarganegaraan karena orang tuanya bukan warga negara Y. Akibatnya anak tersebut menjadi apatride (tanpa kewarganegaraan)."}, {"q": "Negara Inggris, Mesir, dan Amerika Serikat pada dasarnya menerapkan asas penentuan kewarganegaraan berdasarkan daerah atau negara tempat seseorang dilahirkan tanpa memandang kewarganegaraan orang tuanya. Dalam hukum kewarganegaraan, asas ini dikenal dengan istilah...", "a": ["Ius Sanguinis", "Ius Soli", "Ius Constitutum", "Ius Constituendum", "Stelsel Aktif"], "k": "B", "e": "Asas Ius Soli (hukum tempat kelahiran) menentukan kewarganegaraan seseorang berdasarkan daerah atau negara di mana ia dilahirkan, yang dianut antara lain oleh Amerika Serikat, Inggris, dan Mesir."}, {"q": "Secara etimologis, istilah demokrasi berasal dari bahasa Yunani yaitu 'demos' (rakyat) dan 'kratos/kratein' (kekuasaan). Konsep dasar demokrasi sebagai 'government by the people' mengandung makna fundamental bahwa...", "a": ["Kekuasaan tertinggi negara berada di tangan para bangsawan dan kaum gereja", "Sistem pemerintahan dan kedaulatan tertinggi negara berada di tangan serta keputusan rakyat", "Kepala negara memiliki hak suci untuk memerintah secara absolut tanpa batas", "Partai politik tunggal memegang kendali penuh atas seluruh kebebasan warga negara", "Lembaga yudikatif berwenang penuh menggantikan seluruh fungsi lembaga perwakilan rakyat"], "k": "B", "e": "Konsep dasar demokrasi (rakyat berkuasa / government by the people) bermakna bahwa sistem pemerintahan dan kedaulatan tertinggi negara berada di tangan rakyat dan dijalankan berdasarkan keputusan rakyat."}, {"q": "Praktik demokrasi pertama kali tumbuh di negara-kota (polis) Yunani Kuno pada abad ke-6 hingga ke-3 SM dalam bentuk demokrasi langsung (direct democracy). Alasan utama sistem demokrasi langsung murni seperti di Yunani Kuno tidak lagi dapat diterapkan untuk seluruh pengambilan keputusan negara modern saat ini adalah...", "a": ["Rakyat modern tidak lagi memiliki hak politik untuk menyampaikan pendapat", "Jumlah penduduk negara modern sangat besar, wilayahnya sangat luas, dan persoalan kenegaraan semakin kompleks sehingga memerlukan lembaga perwakilan", "Demokrasi langsung bertentangan dengan prinsip hak asasi manusia dan supremasi hukum", "Negara modern seluruhnya kembali ke sistem monarki absolut abad pertengahan", "Lembaga legislatif hanya dibentuk pada negara-negara yang menganut sistem komunis"], "k": "B", "e": "Di Yunani Kuno, demokrasi langsung dapat dijalankan karena wilayah polis kecil dan jumlah warga negaranya sedikit. Pada negara modern dengan jutaan penduduk dan wilayah luas, penyaluran kehendak rakyat dilakukan melalui demokrasi tidak langsung (perwakilan), kecuali untuk hal tertentu seperti referendum."}, {"q": "Pada abad pertengahan (abad ke-6 hingga ke-15 M), gagasan demokrasi Yunani Kuno tenggelam di dunia Barat karena struktur masyarakat ditandai oleh sistem feodal. Ciri utama struktur sosial dan kekuasaan pada masa feodalisme abad pertengahan tersebut adalah...", "a": ["Hubungan hierarkis antara vassal (budak/bawahan) dan lord (tuan tanah) serta dominasi kekuasaan Paus dan kaum gereja", "Pemilihan umum secara langsung dan rahasia oleh seluruh lapisan rakyat jelata", "Pemisahan kekuasaan secara tegas antara badan legislatif, eksekutif, dan yudikatif", "Penghapusan seluruh hak istimewa kaum bangsawan oleh golongan kelas menengah", "Penerapan kontrak sosial yang membatasi kekuasaan absolut raja secara menyeluruh"], "k": "A", "e": "Masyarakat abad pertengahan (6–15 M) ditandai dengan struktur sosial feodal (hubungan antara vassal/budak dan lord/tuan) serta kehidupan sosial dan spiritual yang dikuasai oleh Paus dan kaum gereja."}, {"q": "Meskipun lahir dalam suasana feodal sebagai perjanjian antara sejumlah bangsawan dan Raja John di Inggris serta belum berlaku bagi rakyat jelata, dokumen Magna Charta (Piagam Besar tahun 1215) tetap dianggap sebagai tonggak penting perkembangan gagasan demokrasi karena...", "a": ["Menghapuskan sistem kerajaan Inggris dan menggantinya dengan negara republik", "Untuk pertama kalinya membatasi kekuasaan raja yang sebelumnya sewenang-wenang dan mengakui adanya hak-hak yang harus dihormati penguasa", "Memberikan hak pilih universal kepada seluruh kaum buruh dan petani di Eropa", "Membentuk parlemen modern yang dipilih melalui pemilihan umum langsung", "Menetapkan paham demokrasi komunis yang menghapuskan perbedaan kelas sosial"], "k": "B", "e": "Magna Charta (1215) menjadi tonggak awal demokrasi dan konstitusionalisme karena membatasi kekuasaan absolut raja melalui perjanjian tertulis dengan para bangsawan, menegaskan bahwa raja pun tunduk pada hukum."}, {"q": "Pada abad ke-15 hingga ke-17 M, muncul negara-negara monarki absolut di mana raja memerintah tanpa batas berdasarkan konsep hak suci raja (divine right of kings). Gerakan perlawanan dari golongan menengah (middle class) kemudian mendobrak absolutisme raja tersebut melalui gagasan...", "a": ["Feodalisme gereja", "Kontrak Sosial (Social Contract)", "Demokrasi terpimpin", "Oligarki militer", "Sentralisasi kekuasaan"], "k": "B", "e": "Kecaman terhadap absolutisme raja (divine right of kings) mendapat dukungan kuat dari golongan menengah (middle class) dan berujung pada pendobrakan kekuasaan absolut raja melalui gagasan Kontrak Sosial (bahwa kekuasaan negara berasal dari perjanjian rakyat)."}, {"q": "Di negara Swiss, selain memiliki parlemen, rakyat secara rutin diminta memberikan suara secara langsung dalam pemungutan suara nasional (referendum) untuk menyetujui atau menolak rancangan undang-undang maupun perubahan konstitusi tanpa sekadar bergantung pada keputusan anggota parlemen. Berdasarkan cara penyaluran kehendak rakyat dan sistem demokrasi modern, mekanisme tersebut merupakan wujud dari...", "a": ["Demokrasi tidak langsung dan demokrasi parlementer", "Demokrasi langsung dan demokrasi sistem referendum", "Demokrasi komunis dan sentralisasi kekuasaan", "Demokrasi liberal tanpa lembaga peradilan", "Demokrasi terpimpin berporoskan nasakom"], "k": "B", "e": "Demokrasi langsung/sistem referendum adalah mekanisme di mana rakyat secara langsung mengemukakan kehendaknya melalui pemungutan suara langsung tanpa hanya melalui badan legislatif/perwakilan."}, {"q": "Perhatikan perbandingan karakteristik tiga bentuk demokrasi berdasarkan paham yang dianut berikut:\n1) Menitikberatkan pada kebebasan individu untuk bergerak, berpikir, dan mengeluarkan pendapat.\n2) Menitikberatkan pada paham kesamaan yang menghapuskan perbedaan kelas di antara sesama rakyat.\n3) Berprinsip mengambil kebaikan serta membuang kelemahan dari kedua kutub paham tersebut.\nSecara berturut-turut, ketiga bentuk demokrasi tersebut adalah...", "a": ["Demokrasi liberal, demokrasi komunis, dan demokrasi gabungan", "Demokrasi parlementer, demokrasi referendum, dan demokrasi langsung", "Demokrasi komunis, demokrasi liberal, dan demokrasi konstitusional", "Demokrasi langsung, demokrasi tidak langsung, dan demokrasi modern", "Demokrasi gabungan, demokrasi liberal, dan demokrasi terpimpin"], "k": "A", "e": "Berdasarkan paham yang dianut: Demokrasi liberal menekankan kebebasan individu (bergerak, berpikir, berpendapat); Demokrasi komunis menekankan kesamaan tanpa kelas sosial; Demokrasi gabungan memadukan kebaikan dan membuang kelemahan dari demokrasi liberal dan komunis."}, {"q": "Di sebuah negara demokrasi modern, kedudukan lembaga legislatif (parlemen) berada lebih tinggi daripada eksekutif karena Perdana Menteri dan kabinet dibentuk oleh parlemen serta dapat dijatuhkan sewaktu-waktu melalui mosi tidak percaya, sementara Raja atau Presiden hanya berkedudukan sebagai kepala negara simbolik (lambang). Sistem yang diterapkan negara tersebut adalah...", "a": ["Demokrasi dengan pemisahan kekuasaan (presidensial)", "Demokrasi parlementer", "Demokrasi sistem referendum murni", "Demokrasi terpimpin", "Monarki absolut"], "k": "B", "e": "Demokrasi parlementer ditandai dengan posisi kekuasaan legislatif (parlemen/DPR) yang dominan atas eksekutif pemerintahan, sedangkan Presiden atau Raja hanya berperan sebagai kepala negara yang berkedudukan sebagai lambang."}, {"q": "Dalam bentuk demokrasi modern yang menerapkan pemisahan kekuasaan, fungsi penyelenggaraan negara dibagi secara jelas ke dalam tiga cabang utama, yaitu kekuasaan legislatif untuk membuat undang-undang, kekuasaan eksekutif untuk melaksanakan undang-undang, dan kekuasaan yudikatif untuk...", "a": ["Menetapkan garis-garis besar haluan negara", "Mengawasi pelaksanaan undang-undang serta menegakkan hukum dan keadilan", "Membubarkan partai politik secara sepihak tanpa proses peradilan", "Mengangkat menteri-menteri kabinet dalam pemerintahan", "Menyusun rancangan anggaran pendapatan dan belanja negara"], "k": "B", "e": "Dalam demokrasi dengan pemisahan kekuasaan, legislatif membuat UU, eksekutif melaksanakan UU, dan yudikatif mengawasi pelaksanaan UU serta menegakkan hukum dan keadilan."}, {"q": "Pada awal kemerdekaan Indonesia (1945–1950), kekuasaan negara masih terpusat dan Presiden secara konstitusional berdasarkan aturan peralihan UUD 1945 memiliki kekuasaan yang sangat besar sehingga berpotensi menjadi diktator. Untuk mencegah sentralisasi kekuasaan dan menumbuhkan kehidupan demokratis, pemerintah mengeluarkan Maklumat Wakil Presiden yang berdampak besar bagi sejarah politik Indonesia, yaitu...", "a": ["Membubarkan seluruh lembaga perwakilan rakyat dan membentuk kabinet presidensial tunggal", "Memungkinkan terbentuknya sejumlah partai politik yang menjadi peletak dasar sistem multipartai di Indonesia", "Menetapkan berlakunya kembali UUD 1945 melalui dekrit presiden", "Menyerahkan kedaulatan penuh kepada pemerintahan militer di seluruh provinsi", "Menghapuskan hak-hak politik warga negara selama masa revolusi fisik"], "k": "B", "e": "Melalui Maklumat Wakil Presiden (Maklumat 3 November 1945), pemerintah mendorong pembentukan sejumlah partai politik sebagai sarana penyaluran aspirasi rakyat, yang menjadi peletak dasar sistem kepartaian (multipartai) di Indonesia."}, {"q": "Salah satu capaian penting perkembangan demokrasi pada Masa Revolusi Kemerdekaan (1945–1950) di tengah perjuangan mempertahankan kedaulatan bangsa dari agresi militer Belanda adalah...", "a": ["Pemberian hak-hak politik secara menyeluruh kepada warga negara dan tumbuhnya sistem kepartaian", "Stabilitas kabinet pemerintahan selama lima tahun penuh tanpa pergantian menteri", "Pelaksanaan pemilihan umum langsung untuk memilih Presiden dan Wakil Presiden", "Penghapusan seluruh partai politik oposisi demi persatuan nasional", "Pembentukan lembaga Dewan Perwakilan Daerah dan Mahkamah Konstitusi"], "k": "A", "e": "Pada masa Revolusi Kemerdekaan (1945–1950), meski masih terdapat sentralisasi kekuasaan di awal kemerdekaan, pemerintah memberikan hak-hak politik secara menyeluruh dan membuka ruang terbentuknya partai-partai politik."}, {"q": "Periode Demokrasi Parlementer (1950–1959) sering disebut sebagai salah satu masa kejayaan demokrasi di Indonesia karena hampir seluruh elemen demokrasi tumbuh subur dalam kehidupan politik nasional. Indikator utama berjalannya elemen demokrasi pada periode tersebut adalah...", "a": ["Lembaga perwakilan rakyat (parlemen) memainkan peranan sangat tinggi dalam mengontrol proses politik serta terselenggaranya Pemilu 1955 yang demokratis", "Presiden memegang kekuasaan tunggal sebagai pemimpin besar revolusi tanpa pengawasan parlemen", "Hanya terdapat satu partai politik dominan yang memenangkan setiap pemilu dengan suara mayoritas mutlak", "Kebebasan pers dan kebebasan berserikat dibatasi ketat demi stabilitas pembangunan ekonomi", "Tidak pernah terjadi pergantian kabinet selama sembilan tahun masa berlakunya UUDS 1950"], "k": "A", "e": "Pada masa Demokrasi Parlementer (1950–1959), parlemen memainkan peran yang sangat tinggi dalam proses politik, kebebasan pers dan berserikat sangat tinggi, serta berhasil diselenggarakan Pemilu 1955 yang demokratis."}, {"q": "Meskipun memiliki kebebasan politik yang tinggi, praktik Demokrasi Parlementer (1950–1959) pada akhirnya dinilai gagal dan berujung pada dikeluarkannya Dekrit Presiden 5 Juli 1959. Berikut ini yang BUKAN merupakan faktor penyebab kegagalan Demokrasi Parlementer 1950–1959 adalah...", "a": ["Dominannya politik aliran sehingga memicu konflik tajam dan jatuh-bangunnya kabinet dalam waktu singkat", "Landasan sosial ekonomi masyarakat yang masih lemah pascakemerdekaan", "Ketidakmampuan Dewan Konstituante bersidang untuk menyusun UUD baru pengganti UUDS 1950", "Persamaan kepentingan antara Presiden Soekarno dan kalangan Angkatan Darat yang sama-sama tidak puas dengan proses politik berjalan", "Terlalu kuatnya dominasi kekuasaan Presiden yang membubarkan seluruh partai politik sejak tahun 1950"], "k": "E", "e": "Pada periode 1950–1959 kekuasaan justru didominasi oleh parlemen/partai politik, bukan oleh Presiden. Kegagalan periode ini disebabkan oleh politik aliran, lemahnya sosial ekonomi, gagalnya Konstituante mengganti UUDS 1950, serta kesamaan kepentingan Presiden Soekarno dan Angkatan Darat."}, {"q": "Pada era Demokrasi Parlementer (1950–1959), partai-partai politik cenderung mengutamakan kepentingan kelompok ideologisnya masing-masing dibandingkan kepentingan nasional bersama, sehingga kabinet koalisi mudah pecah dan rata-rata hanya bertahan kurang dari satu tahun. Fenomena sosiologis-politik yang menghambat stabilitas pemerintahan tersebut dikenal dengan istilah...", "a": ["Politik etis", "Politik aliran", "Politik luar negeri bebas aktif", "Politik mercusuar", "Politik pintu terbuka"], "k": "B", "e": "Dominannya politik aliran (pengelompokan masyarakat dan partai berdasarkan sekat ideologi/aliran sosial tertentu secara kaku) membawa konsekuensi buruk terhadap pengelolaan konflik dan stabilitas kabinet pada masa Demokrasi Parlementer."}, {"q": "Menurut Ketetapan MPRS Nomor VIII/MPRS/1965, Demokrasi Terpimpin dirumuskan sebagai kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan yang berintikan musyawarah untuk mufakat secara gotong royong di antara semua kekuatan nasional yang progresif revolusioner dengan berporoskan...", "a": ["Trias Politica", "Nasakom (Nasionalis, Agama, dan Komunis)", "Pancasila murni dan konsekuen", "Desentralisasi dan otonomi daerah", "Dwifungsi ABRI dan Golkar"], "k": "B", "e": "Demokrasi Terpimpin (1959–1965) menurut Tap MPRS No. VIII/MPRS/1965 berporoskan Nasakom (Nasionalis, Agama, dan Komunis)."}, {"q": "Dalam pelaksanaannya selama kurun waktu 1959–1965, Demokrasi Terpimpin justru menyimpang dari prinsip kedaulatan rakyat dan UUD 1945. Ciri utama penyimpangan ketatanegaraan yang menandai periode Demokrasi Terpimpin adalah...", "a": ["Dominasi kekuasaan Presiden yang sangat besar, terbatasnya peran partai politik, serta berkembangnya pengaruh PKI", "Meningkatnya supremasi parlemen yang dapat menjatuhkan Presiden melalui mosi tidak percaya", "Terlaksananya rotasi kekuasaan eksekutif secara berkala setiap lima tahun melalui pemilu langsung", "Penguatan otonomi daerah seluas-luasnya dan penghapusan sentralisasi pemerintahan", "Berdirinya Mahkamah Konstitusi yang membatalkan berbagai dekret dan penetapan presiden"], "k": "A", "e": "Ciri utama Demokrasi Terpimpin (1959–1965) adalah dominasi Presiden yang sangat besar (bahkan diangkat menjadi Presiden seumur hidup), terbatasnya peran partai politik, dan menguatnya pengaruh Partai Komunis Indonesia (PKI)."}, {"q": "Pada awal berdirinya, pemerintahan Orde Baru berkomitmen melaksanakan Demokrasi Pancasila secara murni dan konsekuen serta membawa harapan baru bagi rakyat melalui keberhasilan pembangunan nasional terencana dan pelaksanaan pemilu secara berkala. Program pembangunan lima tahunan yang dijalankan pada masa Orde Baru dikenal dengan nama...", "a": ["Rencana Pembangunan Semesta Berencana", "Pelita (Pembangunan Lima Tahun) I hingga V", "Program Rencana Pembangunan Jangka Menengah Nasional (RPJMN)", "Program Nawa Cita Pembangunan Nasional", "Gerakan Banteng Nasional"], "k": "B", "e": "Pada awal Orde Baru, pemerintah berhasil mendorong pembangunan di segala bidang melalui program Pelita (Pembangunan Lima Tahun) I, II, III, IV, dan V serta menyelenggarakan pemilu secara berkala (1971, 1977, 1982, 1987, 1992, 1997)."}, {"q": "Meskipun berhasil menyelenggarakan enam kali Pemilihan Umum (1971, 1977, 1982, 1987, 1992, dan 1997) dan meningkatkan pertumbuhan ekonomi, perjalanan demokrasi pada masa Orde Baru pada akhirnya dianggap gagal dan memicu gerakan Reformasi 1998 karena...", "a": ["Terlalu seringnya pergantian Presiden setiap satu tahun sehingga pembangunan terhenti", "Hampir tidak adanya rotasi kekuasaan eksekutif, rekrutmen politik tertutup, pemilu yang jauh dari semangat demokratis, terbatasnya pengakuan HAM, serta merajalelanya KKN", "Bubarnya seluruh lembaga tinggi negara akibat konflik antara parlemen dan Dewan Konstituante", "Diterapkannya sistem pemilu langsung dengan puluhan partai politik peserta pemilu", "Diberikannya kebebasan pers tanpa batas sehingga memicu instabilitas politik"], "k": "B", "e": "Kegagalan demokrasi masa Orde Baru disebabkan oleh: (1) hampir tidak ada rotasi kekuasaan eksekutif, (2) rekrutmen politik yang tertutup, (3) pemilu yang jauh dari semangat demokratis, (4) pengakuan HAM yang terbatas, dan (5) tumbuhnya KKN (Korupsi, Kolusi, dan Nepotisme) yang merajalela."}, {"q": "Gerakan Reformasi 1998 menuntut pembaruan menyeluruh dalam sistem ketatanegaraan dan kehidupan berdemokrasi di Indonesia. Kebijakan reformasi tersebut berpuncak pada dilakukannya amandemen terhadap Batang Tubuh UUD 1945 sebanyak empat kali (1999–2002) karena...", "a": ["Batang Tubuh UUD 1945 sebelum amandemen dinilai terlalu multitafsir dan memberikan kekuasaan eksekutif yang terlalu besar sehingga menjadi sumber kegagalan tatanan kenegaraan era Orde Baru", "Bangsa Indonesia berkeinginan mengganti dasar negara Pancasila dengan paham demokrasi liberal Barat", "Seluruh lembaga perwakilan rakyat sepakat mengembalikan bentuk negara menjadi negara serikat", "Amandemen UUD 1945 bertujuan menghapuskan pemilihan umum secara langsung oleh rakyat", "UUD 1945 sebelum amandemen melarang pembentukan partai politik baru di Indonesia"], "k": "A", "e": "Kebijakan reformasi berpuncak pada amandemen Batang Tubuh UUD 1945 karena pasal-pasal yang multitafsir dan kekuasaan Presiden yang terlalu besar (executive heavy) dianggap sebagai sumber utama kegagalan tatanan kehidupan kenegaraan pada era Orde Baru."}, {"q": "Demokrasi yang diterapkan Indonesia pada era Reformasi (1998 sampai sekarang) tetap berlandaskan Demokrasi Pancasila, namun memiliki perbedaan mendasar dibandingkan praktik demokrasi pada era Orde Baru. Salah satu wujud nyata perbedaan tersebut dalam tata kelola pemerintahan daerah adalah...", "a": ["Kepala daerah seluruh Indonesia ditunjuk langsung oleh Presiden tanpa melalui pemilihan", "Rotasi kekuasaan dilaksanakan secara demokratis mulai dari tingkat pemerintahan pusat hingga tingkat desa", "Rekrutmen jabatan politik hanya terbuka bagi satu golongan kekaryaan tertentu", "Kebebasan warga negara untuk menyampaikan pendapat di muka umum dilarang sepenuhnya", "Pemilu hanya diikuti oleh tiga organisasi peserta pemilu yang ditetapkan pemerintah"], "k": "B", "e": "Perbedaan Demokrasi Reformasi dibandingkan era sebelumnya meliputi: pemilu yang jauh lebih demokratis, rotasi kekuasaan dilaksanakan mulai dari tingkat pusat sampai tingkat desa, pola rekrutmen politik yang terbuka, serta terjaminnya hak dasar dan kebebasan berpendapat."}, {"q": "Pada era Reformasi, setiap warga negara yang memenuhi syarat konstitusional memiliki kesempatan yang sama untuk mencalonkan diri menjadi anggota legislatif, kepala daerah, maupun presiden melalui mekanisme seleksi yang transparan dan kompetitif. Hal ini menunjukkan perbaikan kualitas demokrasi pada aspek...", "a": ["Pola rekrutmen politik untuk pengisian jabatan politik yang dilakukan secara terbuka", "Pemusatan kekuasaan pemerintahan di tangan lembaga kepresidenan", "Penerapan sistem demokrasi komunis tanpa perbedaan kelas", "Penghapusan peran partai politik dalam pemilihan umum", "Pembatasan hak berserikat dan berkumpul bagi masyarakat sipil"], "k": "A", "e": "Salah satu ciri utama Demokrasi Masa Reformasi adalah pola rekrutmen politik untuk pengisian jabatan-jabatan politik yang dilakukan secara terbuka, berbeda dengan era Orde Baru yang tertutup."}, {"q": "Dalam kajian perkembangan demokrasi di Indonesia, Demokrasi Pancasila pada era Reformasi memiliki sejumlah kemiripan dengan iklim kehidupan politik pada masa Demokrasi Parlementer (1950–1959), khususnya dalam hal...", "a": ["Kebebasan menyampaikan pendapat, kebebasan pers, sistem multipartai yang kompetitif, serta kuatnya fungsi pengawasan lembaga perwakilan rakyat", "Kedudukan Presiden yang hanya berfungsi sebagai kepala negara simbolik tanpa kekuasaan pemerintahan", "Ketidakmampuan lembaga legislatif menyelesaikan pembentukan undang-undang dasar", "Penerapan konsep Nasakom sebagai poros utama kekuatan politik nasional", "Penunjukan anggota parlemen secara langsung oleh Presiden tanpa pemilihan umum"], "k": "A", "e": "Demokrasi era Reformasi memiliki kemiripan iklim demokratis dengan era Parlementer 1950–1959 dalam hal terjaminnya kebebasan pers dan berpendapat, tumbuhnya sistem multipartai, pemilu yang kompetitif, serta kuatnya fungsi kontrol DPR, namun tetap mempertahankan sistem pemerintahan presidensial."}, {"q": "Perhatikan pasangan periode demokrasi di Indonesia dan karakteristik utamanya berikut:\n1) Masa Revolusi Kemerdekaan (1945–1950): Lahirnya Maklumat Wakil Presiden yang menjadi peletak dasar sistem kepartaian.\n2) Masa Demokrasi Parlementer (1950–1959): Dominasi kekuasaan eksekutif sehingga parlemen tidak memiliki fungsi pengawasan.\n3) Masa Demokrasi Terpimpin (1959–1965): Dominasi kekuasaan Presiden dan menguatnya pengaruh PKI dengan poros Nasakom.\n4) Masa Orde Baru (1966–1998): Terjadinya rotasi kekuasaan eksekutif secara teratur setiap lima tahun sekali.\nPasangan yang tepat ditunjukkan oleh nomor...", "a": ["(1) dan (2)", "(1) dan (3)", "(2) dan (4)", "(3) dan (4)", "(1) dan (4)"], "k": "B", "e": "Pernyataan (1) dan (3) tepat. Pernyataan (2) salah karena pada masa Parlementer justru parlemen sangat dominan atas eksekutif. Pernyataan (4) salah karena pada masa Orde Baru hampir tidak ada rotasi kekuasaan eksekutif."}, {"q": "Dalam sebuah negara demokrasi konstitusional, keputusan mayoritas dalam pemilihan umum maupun rapat parlemen harus tetap menghormati hak-hak kelompok minoritas dan tidak boleh melanggar konstitusi. Prinsip ini bertujuan untuk mencegah terjadinya...", "a": ["Tirani mayoritas yang menindas hak asasi warga negara lain", "Mekanisme checks and balances antar-lembaga tinggi negara", "Rekrutmen politik terbuka dalam pengisian jabatan publik", "Penyaluran aspirasi rakyat melalui lembaga perwakilan", "Keseimbangan antara hak dan kewajiban warga negara"], "k": "A", "e": "Demokrasi sejati bukan sekadar kekuasaan mayoritas mutlak tanpa batas, melainkan kekuasaan rakyat yang dibatasi oleh hukum dan konstitusi untuk melindungi hak asasi seluruh warga negara serta mencegah tirani mayoritas."}, {"q": "Pemilihan Umum tahun 1999 dan 2004 menjadi tonggak penting konsolidasi demokrasi di Indonesia pasca-Reformasi karena untuk pertama kalinya dalam sejarah ketatanegaraan Indonesia pada Pemilu 2004...", "a": ["Rakyat memilih secara langsung anggota DPR, DPD, DPRD, serta pasangan Presiden dan Wakil Presiden", "MPR kembali memilih Presiden dan Wakil Presiden melalui pemungutan suara tertutup", "Hanya tiga partai politik yang diizinkan mengikuti kontestasi pemilihan umum", "Kepala daerah ditunjuk langsung oleh Menteri Dalam Negeri atas persetujuan Presiden", "Sistem pemilu menggunakan mekanisme referendum tanpa lembaga perwakilan rakyat"], "k": "A", "e": "Pemilu 1999 menjadi pemilu multipartai demokratis pertama pasca-Orde Baru, dan pada Pemilu 2004 rakyat untuk pertama kalinya memilih secara langsung anggota DPR, DPD, DPRD, serta pasangan Presiden dan Wakil Presiden."}, {"q": "Salah satu jaminan hak dasar warga negara pada era Reformasi adalah kebebasan menyatakan pendapat di muka umum maupun di ruang digital. Namun, seorang warga negara menggunakan media sosial untuk menyebarkan ujaran kebencian berbasis SARA dan fitnah terhadap kelompok masyarakat lain dengan dalih kebebasan demokrasi. Sikap yang paling tepat untuk menilai tindakan tersebut dalam kerangka Demokrasi Pancasila adalah...", "a": ["Tindakan tersebut dibenarkan sepenuhnya karena demokrasi menjamin kebebasan berpendapat tanpa batas apa pun", "Tindakan tersebut menyalahgunakan kebebasan demokrasi karena dalam Demokrasi Pancasila kebebasan berpendapat harus disertai tanggung jawab moral, menghormati hak orang lain, serta menjaga persatuan bangsa", "Tindakan tersebut merupakan bentuk pelaksanaan demokrasi langsung seperti di Yunani Kuno", "Tindakan tersebut hanya dapat dilarang apabila negara menerapkan sistem demokrasi komunis", "Tindakan tersebut merupakan bagian dari politik aliran yang sah dalam negara hukum"], "k": "B", "e": "Dalam Demokrasi Pancasila era Reformasi, kebebasan menyatakan pendapat dijamin oleh konstitusi (Pasal 28E UUD 1945), namun pelaksanaannya wajib menghormati hak asasi orang lain, ketertiban umum, serta persatuan dan kesatuan bangsa (Pasal 28J UUD 1945)."}, {"q": "Belajar dari kegagalan Demokrasi Parlementer (1950–1959) yang terlalu menonjolkan politik aliran dan instabilitas kabinet, serta kegagalan Demokrasi Terpimpin dan Orde Baru yang terlalu memusatkan kekuasaan pada Presiden, maka desain Demokrasi Pancasila pasca-amandemen UUD 1945 berupaya menciptakan titik keseimbangan baru dengan cara...", "a": ["Memperkuat sistem presidensial dengan masa jabatan Presiden yang dibatasi maksimal dua periode, sekaligus memperkuat fungsi pengawasan DPR dan mekanisme pengujian konstitusi oleh Mahkamah Konstitusi", "Mengembalikan kedudukan MPR sebagai lembaga tertinggi negara yang berwenang memberhentikan Presiden sewaktu-waktu tanpa alasan hukum", "Menghapuskan sistem multipartai dan menyederhanakan peserta pemilu menjadi dua partai politik saja", "Menyerahkan seluruh kewenangan pembentukan undang-undang kepada Presiden melalui penetapan presiden", "Menerapkan sistem demokrasi referendum untuk menggantikan seluruh fungsi DPR dan DPD"], "k": "A", "e": "Amandemen UUD 1945 merancang keseimbangan demokratis dengan mempertahankan stabilitas sistem presidensial (Presiden dipilih langsung rakyat dan dibatasi maksimal 2 periode, tidak dapat dijatuhkan hanya karena perbedaan politik seperti sistem parlementer), namun diimbangi penguatan fungsi legislasi/pengawasan DPR serta peradilan konstitusi oleh MK."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 30 * 60; // 30 menit untuk 30 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 105;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI TARGET SKOR (≥ 105 POIN)' : '✕ BELUM MEMENUHI TARGET SKOR (< 105 POIN)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>

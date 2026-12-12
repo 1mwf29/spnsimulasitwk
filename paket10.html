@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes Tata Negara & Hukum (50 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Tata Negara, Otonomi Daerah &amp; Hukum — Penalaran &amp; Pengetahuan (50 Soal)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>50 soal pilihan ganda campuran (penalaran/studi kasus HOTS &amp; pengetahuan ketatanegaraan)</b> dari materi <i>Subtes Tata Negara</i> yang mencakup Trias Politica &amp; lembaga negara sebelum-sesudah amandemen, otonomi daerah &amp; asas pemerintahan, hingga teori, sumber, hierarki, dan penggolongan hukum di Indonesia.</p>
+        <div class="badge-info">
+          <span class="pill">50 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 50 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Passing Grade TWK: 175</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 250 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/50</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">50:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 50 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 50</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 250 Poin • Ambang Batas: 175)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (50)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Sistem ketatanegaraan Republik Indonesia menurut UUD 1945 tidak menganut ajaran pemisahan kekuasaan (separation of powers) secara murni sebagaimana dikemukakan oleh Montesquieu, melainkan menerapkan pembagian kekuasaan (distribution of powers) yang disertai mekanisme saling mengawasi dan mengimbangi (checks and balances). Bukti nyata adanya mekanisme checks and balances antar-cabang kekuasaan di Indonesia setelah amandemen UUD 1945 adalah...", "a": ["MPR berwenang memberhentikan Presiden sewaktu-waktu tanpa melalui proses peradilan", "Hakim Konstitusi berjumlah 9 orang yang diajukan masing-masing 3 orang oleh Mahkamah Agung, DPR, dan Presiden", "Presiden berwenang membubarkan DPR apabila RUU yang diajukan pemerintah ditolak", "Mahkamah Agung berwenang memutus sengketa hasil pemilihan umum presiden dan wakil presiden", "Dewan Pertimbangan Agung memberikan jawaban wajib atas pertanyaan hukum Mahkamah Konstitusi"], "k": "B", "e": "Komposisi 9 Hakim Konstitusi yang diusulkan secara berimbang oleh tiga cabang kekuasaan negara (3 oleh MA/yudikatif, 3 oleh DPR/legislatif, dan 3 oleh Presiden/eksekutif) mencerminkan prinsip pembagian kekuasaan dan saling mengimbangi (checks and balances)."}, {"q": "Perubahan UUD 1945 membawa reformasi mendasar terhadap struktur kelembagaan negara di Indonesia, termasuk penghapusan lembaga tinggi negara yang dinilai kurang efektif serta pembentukan lembaga baru untuk memperkuat demokrasi dan konstitusi. Lembaga negara yang dihapuskan serta lembaga-lembaga baru yang dibentuk setelah amandemen UUD 1945 secara berturut-turut adalah...", "a": ["DPA dihapuskan; DPD, MK, dan KY dibentuk", "BPK dihapuskan; DPD dan MK dibentuk", "MPR dihapuskan; DPR dan DPD dibentuk", "DPA dihapuskan; BPKP dan KPK dibentuk", "MA dihapuskan; MK dan PTUN dibentuk"], "k": "A", "e": "Setelah amandemen UUD 1945, Dewan Pertimbangan Agung (DPA) dihapuskan, MPR tidak lagi menjadi lembaga tertinggi negara melainkan sejajar dengan lembaga negara lainnya, serta dibentuk lembaga baru yaitu Dewan Perwakilan Daerah (DPD), Mahkamah Konstitusi (MK), dan Komisi Yudisial (KY)."}, {"q": "Sebelum amandemen UUD 1945, Majelis Permusyawaratan Rakyat (MPR) berkedudukan sebagai lembaga tertinggi negara pemegang kedaulatan rakyat sepenuhnya. Setelah amandemen UUD 1945, kedudukan MPR menjadi sejajar dengan lembaga negara lainnya dan mengalami pengurangan kewenangan, yaitu tidak lagi berwenang...", "a": ["Mengubah dan menetapkan Undang-Undang Dasar", "Melantik Presiden dan Wakil Presiden berdasarkan hasil pemilu", "Menetapkan Garis-Garis Besar Haluan Negara (GBHN) serta memilih Presiden dan Wakil Presiden", "Memberhentikan Presiden dan/atau Wakil Presiden dalam masa jabatannya menurut UUD", "Memutuskan usul DPR berdasarkan putusan Mahkamah Konstitusi"], "k": "C", "e": "Setelah amandemen UUD 1945, Presiden dan Wakil Presiden dipilih secara langsung oleh rakyat melalui pemilu sehingga MPR tidak lagi berwenang memilih Presiden/Wakil Presiden maupun menetapkan GBHN, namun tetap berwenang mengubah dan menetapkan UUD."}, {"q": "Dalam proses pembentukan suatu Undang-Undang, Pemerintah mengajukan sebuah Rancangan Undang-Undang (RUU) strategis kepada DPR. Setelah melalui pembahasan tingkat I dan tingkat II, mayoritas fraksi di DPR menolak RUU tersebut sehingga tidak mendapat persetujuan bersama. Berdasarkan kewenangan lembaga negara setelah amandemen UUD 1945, implikasi konstitusional dari penolakan tersebut adalah...", "a": ["Presiden tetap dapat mengesahkan RUU tersebut menjadi Undang-Undang setelah 30 hari", "RUU tersebut tidak boleh diajukan kembali dalam persidangan masa itu karena kekuasaan membentuk UU berada di tangan DPR dan memerlukan persetujuan bersama", "Presiden dapat menerbitkan Peraturan Pemerintah sebagai pengganti Undang-Undang yang ditolak", "Mahkamah Konstitusi akan mengambil alih pembahasan RUU tersebut", "MPR menggelar sidang istimewa untuk mengesahkan RUU tersebut"], "k": "B", "e": "Setelah amandemen UUD 1945, kekuasaan membentuk UU berada di tangan DPR (Pasal 20 ayat 1), dan setiap RUU dibahas oleh DPR dan Presiden untuk mendapat persetujuan bersama. Jika tidak mendapat persetujuan bersama, RUU tersebut tidak boleh diajukan lagi dalam persidangan DPR masa itu."}, {"q": "Dewan Perwakilan Daerah (DPD) dibentuk untuk mengakomodasi aspirasi dan kepentingan daerah dalam perumusan kebijakan nasional. Apabila Pemerintah dan DPR sedang membahas Rancangan Undang-Undang yang berkaitan dengan perimbangan keuangan antara pusat dan daerah serta pemekaran wilayah provinsi, maka peran konstitusional DPD adalah...", "a": ["Mengesahkan RUU tersebut menjadi Undang-Undang apabila DPR tidak mencapai kuorum", "Mengajukan RUU tersebut, ikut membahas bersama DPR dan Pemerintah, serta memberikan pertimbangan atas pelaksanaannya", "Membatalkan RUU tersebut melalui hak veto apabila merugikan pemerintah daerah", "Menguji kesesuaian RUU tersebut terhadap UUD 1945 sebelum disahkan Presiden", "Menetapkan anggaran APBD seluruh provinsi tanpa melalui persetujuan DPRD"], "k": "B", "e": "DPD berwenang mengajukan RUU yang berkaitan dengan otonomi daerah, hubungan pusat dan daerah, pembentukan/pemekaran/penggabungan daerah, pengelolaan SDA/ekonomi daerah, serta perimbangan keuangan pusat-daerah, dan ikut membahasnya bersama DPR dan Pemerintah."}, {"q": "Dalam menjalankan tugas pemeriksaan atas pengelolaan dan tanggung jawab keuangan negara (APBN maupun APBD), Badan Pemeriksa Keuangan (BPK) menemukan adanya indikasi kuat kerugian negara akibat penggelembungan anggaran pada sebuah proyek infrastruktur daerah. Berdasarkan ketentuan ketatanegaraan setelah amandemen UUD 1945, langkah tindak lanjut atas hasil pemeriksaan BPK tersebut adalah...", "a": ["BPK menjatuhkan pidana penjara langsung kepada kepala daerah yang bersangkutan", "Hasil pemeriksaan BPK diserahkan kepada DPR, DPD, dan DPRD sesuai kewenangannya, serta ditindaklanjuti oleh aparat penegak hukum apabila ditemukan unsur pidana", "BPK membekukan seluruh anggaran APBD daerah tersebut untuk tahun berikutnya", "Hasil pemeriksaan BPK hanya dilaporkan secara tertutup kepada Presiden sebagai kepala pemerintahan", "BPK meminta Mahkamah Konstitusi membatalkan seluruh kontrak proyek daerah tersebut"], "k": "B", "e": "BPK menyerahkan hasil pemeriksaan keuangan negara kepada DPR, DPD, dan DPRD sesuai kewenangannya. Apabila dalam pemeriksaan ditemukan unsur pidana, BPK melaporkannya kepada instansi/aparat penegak hukum yang berwenang untuk ditindaklanjuti."}, {"q": "Seorang warga negara dijatuhi pidana penjara oleh pengadilan yang telah berkekuatan hukum tetap, namun karena alasan kemanusiaan dan usia lanjut, keluarganya mengajukan permohonan pengampunan berupa pengurangan masa hukuman kepada Presiden. Sementara itu, di wilayah lain terjadi konflik politik bersenjata yang telah berdamai sehingga Presiden berencana memberikan pengampunan massal kepada kelompok mantan kombatan. Dalam menggunakan kedua kewenangan yustisial tersebut, Presiden wajib memperhatikan pertimbangan...", "a": ["Mahkamah Agung untuk pemberian grasi, dan DPR untuk pemberian amnesti", "DPR untuk pemberian grasi, dan Mahkamah Agung untuk pemberian amnesti", "Mahkamah Konstitusi untuk grasi maupun amnesti", "MPR untuk grasi, dan BPK untuk amnesti", "Komisi Yudisial untuk grasi, dan Mahkamah Agung untuk amnesti"], "k": "A", "e": "Berdasarkan Pasal 14 UUD 1945 hasil amandemen, Presiden memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan Mahkamah Agung, serta memberi amnesti dan abolisi dengan memperhatikan pertimbangan DPR."}, {"q": "Sebuah asosiasi pelaku UMKM menilai bahwa ketentuan dalam suatu Peraturan Pemerintah (PP) bertentangan dengan Undang-Undang tentang Cipta Kerja yang berada di atasnya. Di sisi lain, sebuah koalisi masyarakat sipil menilai bahwa pasal tertentu dalam Undang-Undang tersebut bertentangan dengan UUD 1945. Lembaga peradilan yang berwenang menguji kedua permohonan tersebut secara berturut-turut adalah...", "a": ["Mahkamah Konstitusi menguji PP terhadap UU, sedangkan Mahkamah Agung menguji UU terhadap UUD 1945", "Mahkamah Agung menguji PP terhadap UU, sedangkan Mahkamah Konstitusi menguji UU terhadap UUD 1945", "Keduanya diajukan dan diputus oleh Mahkamah Agung melalui tingkat kasasi", "Keduanya diajukan dan diputus oleh Mahkamah Konstitusi sebagai penjaga konstitusi", "Pengadilan Tata Usaha Negara menguji PP, sedangkan MPR menguji UU"], "k": "B", "e": "Pembagian kewenangan pengujian peraturan (judicial review): Mahkamah Agung berwenang menguji peraturan perundang-undangan di bawah Undang-Undang terhadap Undang-Undang, sedangkan Mahkamah Konstitusi berwenang menguji Undang-Undang terhadap UUD 1945."}, {"q": "Sebagai penjaga kemurnian konstitusi (the guardian of the constitution), Mahkamah Konstitusi memiliki empat kewenangan konstitusional dan satu kewajiban konstitusional menurut UUD 1945. Berikut ini yang merupakan satu-satunya kewajiban konstitusional Mahkamah Konstitusi adalah...", "a": ["Memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan oleh UUD", "Memutus pembubaran partai politik yang ideologinya bertentangan dengan Pancasila", "Memutus perselisihan tentang hasil pemilihan umum", "Memberikan putusan atas pendapat DPR mengenai dugaan pelanggaran hukum oleh Presiden dan/atau Wakil Presiden menurut UUD", "Mengadili perkara pidana korupsi pada tingkat kasasi"], "k": "D", "e": "Empat kewenangan MK adalah: (1) menguji UU terhadap UUD, (2) memutus sengketa kewenangan lembaga negara, (3) memutus pembubaran parpol, dan (4) memutus perselisihan hasil pemilu. Adapun kewajiban MK adalah memberikan putusan atas pendapat DPR mengenai dugaan pelanggaran oleh Presiden dan/atau Wakil Presiden (proses pemakzulan/impeachment)."}, {"q": "Seorang Pegawai Negeri Sipil (PNS) diberhentikan secara tidak hormat melalui Surat Keputusan (SK) Pejabat Pembina Kepegawaian yang dinilainya cacat prosedur dan melanggar asas-asas umum pemerintahan yang baik. Apabila PNS tersebut hendak menggugat pembatalan SK pemberhentian tersebut melalui jalur peradilan di bawah Mahkamah Agung, maka badan peradilan yang berwenang memeriksa dan memutus sengketa tersebut adalah...", "a": ["Peradilan Umum", "Peradilan Agama", "Peradilan Militer", "Peradilan Tata Usaha Negara (PTUN)", "Mahkamah Konstitusi"], "k": "D", "e": "Sengketa yang timbul dalam bidang Tata Usaha Negara antara orang atau badan hukum perdata dengan Badan atau Pejabat Tata Usaha Negara akibat dikeluarkannya Keputusan Tata Usaha Negara (seperti SK kepegawaian) merupakan kompetensi absolut Peradilan Tata Usaha Negara (PTUN)."}, {"q": "Secara etimologis, istilah otonomi berasal dari bahasa Yunani yakni 'autos' yang berarti sendiri dan 'nomos' yang berarti hukum atau peraturan. Sejak awal kemerdekaan Indonesia, semangat penyelenggaraan pemerintahan daerah untuk mengatur rumah tangganya sendiri telah diwujudkan melalui pembentukan lembaga daerah yang bernama...", "a": ["Dewan Perwakilan Daerah (DPD)", "Komite Nasional Indonesia Daerah (KNID)", "Badan Pengawas Keuangan Daerah (BPKD)", "Dewan Pertimbangan Otonomi Daerah (DPOD)", "Majelis Permusyawaratan Rakyat Daerah (MPRD)"], "k": "B", "e": "Sejak awal kemerdekaan RI, pelaksanaan pemerintahan daerah dan pengaturan rumah tangga daerah sudah dikenal melalui pembentukan Komite Nasional Indonesia Daerah (KNID)."}, {"q": "Dalam sistem otonomi daerah seluas-luasnya, pemerintah daerah diberikan kewenangan mengurus berbagai bidang pemerintahan untuk meningkatkan kesejahteraan masyarakat setempat. Namun, apabila sebuah pemerintah provinsi menerbitkan Peraturan Daerah yang mengatur pencetakan mata uang lokal khusus untuk transaksi wisata dan menjalin perjanjian pertahanan militer langsung dengan negara asing, maka kebijakan tersebut melanggar konstitusi karena bidang tersebut merupakan...", "a": ["Urusan pemerintahan konkuren yang harus dibagi dengan kabupaten/kota", "Urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan Pemerintah Pusat", "Urusan tugas pembantuan yang hanya boleh dilaksanakan oleh pemerintah desa", "Urusan dekonsentrasi yang dilaksanakan oleh DPRD provinsi", "Urusan pilihan daerah yang memerlukan izin Mahkamah Agung"], "k": "B", "e": "Dalam prinsip otonomi seluas-luasnya, terdapat enam urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan Pemerintah Pusat dan tidak didesentralisasikan ke daerah, yaitu: politik luar negeri, pertahanan, keamanan, yustisi (peradilan), moneter dan fiskal nasional, serta agama."}, {"q": "Pemerintah Kabupaten X memiliki potensi unggulan di sektor perkebunan kopi dan pariwisata alam. Pemerintah daerah tersebut kemudian menyusun program pelatihan petani kopi lokal serta penataan ekowisata berbasis masyarakat yang selaras dengan tujuan peningkatan kesejahteraan rakyat dan kelestarian lingkungan. Kebijakan ini mencerminkan penerapan prinsip otonomi daerah, yaitu...", "a": ["Otonomi terpusat dan otoriter", "Otonomi nyata dan bertanggung jawab", "Otonomi mutlak tanpa pengawasan pusat", "Otonomi seragam untuk seluruh wilayah", "Otonomi sektoral terbatas"], "k": "B", "e": "Prinsip otonomi nyata berarti daerah menangani urusan pemerintahan berdasarkan potensi dan kekhasan yang senyatanya hidup dan berkembang di daerah tersebut, sedangkan otonomi bertanggung jawab berarti penyelenggaraannya selaras dengan tujuan pemberdayaan dan peningkatan kesejahteraan rakyat."}, {"q": "Sebuah dinas di pemerintah kabupaten menyediakan portal publik daring yang memuat rincian anggaran belanja, dokumen tender pengadaan barang/jasa, serta prosedur layanan yang dapat diakses secara mudah oleh seluruh warga tanpa diskriminasi, dengan tetap menjaga kerahasiaan data pribadi warga dan rahasia negara. Penerapan tata kelola ini secara spesifik mencerminkan asas penyelenggaraan pemerintahan...", "a": ["Asas kepastian hukum", "Asas keterbukaan", "Asas proporsionalitas", "Asas dekonsentrasi", "Asas tugas pembantuan"], "k": "B", "e": "Asas keterbukaan adalah asas yang membuka diri terhadap hak masyarakat untuk memperoleh informasi yang benar, jujur, dan tidak diskriminatif tentang penyelenggaraan negara dengan tetap memperhatikan perlindungan atas hak asasi pribadi, golongan, dan rahasia negara."}, {"q": "Untuk memangkas biaya operasional pencetakan dokumen dan mempercepat waktu penerbitan izin usaha dari yang semula 14 hari kerja menjadi 1 hari kerja dengan jumlah sumber daya pegawai yang optimal, pemerintah daerah meluncurkan sistem perizinan terintegrasi secara elektronik. Inovasi birokrasi tersebut merupakan perwujudan nyata dari asas...", "a": ["Asas efisiensi dan efektivitas", "Asas kepastian hukum", "Asas tertib penyelenggara negara", "Asas dekonsentrasi", "Asas kepentingan umum"], "k": "A", "e": "Asas efisiensi dan efektivitas menjamin terselenggaranya pelayanan kepada masyarakat dengan menggunakan sumber daya tersedia secara optimal dan bertanggung jawab (efisiensi = ketepatgunaan/hemat sumber daya, efektivitas = berhasil guna mencapai target)."}, {"q": "Perhatikan tiga skema penyelenggaraan pemerintahan di daerah berikut:\n1) Pemerintah Pusat menyerahkan kewenangan pengelolaan pendidikan menengah dan kesehatan dasar menjadi urusan rumah tangga daerah otonom.\n2) Kementerian Kesehatan melimpahkan sebagian wewenang pengawasan obat dan makanan kepada Gubernur selaku wakil pemerintah pusat di daerah.\n3) Pemerintah Provinsi menugaskan Pemerintah Desa melaksanakan program ketahanan pangan lokal dengan disertai pembiayaan, sarana, dan kewajiban melaporkan hasilnya kepada Gubernur.\nSecara berturut-turut, ketiga skema tersebut merupakan penerapan asas...", "a": ["Dekonsentrasi, desentralisasi, dan tugas pembantuan", "Desentralisasi, dekonsentrasi, dan tugas pembantuan", "Tugas pembantuan, desentralisasi, dan dekonsentrasi", "Desentralisasi, tugas pembantuan, dan dekonsentrasi", "Dekonsentrasi, tugas pembantuan, dan desentralisasi"], "k": "B", "e": "Desentralisasi adalah penyerahan wewenang pemerintahan oleh pemerintah pusat kepada daerah otonom; Dekonsentrasi adalah pelimpahan wewenang dari pemerintah pusat kepada gubernur sebagai wakil pemerintah pusat dan/atau instansi vertikal; Tugas pembantuan adalah penugasan dari pemerintah kepada daerah/desa disertai pembiayaan dan sarana dengan kewajiban melapor dan mempertanggungjawabkannya."}, {"q": "Pada setiap akhir tahun anggaran, kepala daerah wajib menyampaikan Laporan Keterangan Pertanggungjawaban (LKPJ) pelaksanaan APBD dan capaian kinerja pembangunan kepada DPRD serta memublikasikan ringkasan kinerjanya kepada masyarakat luas sebagai pemegang kedaulatan tertinggi. Kewajiban ini merupakan wujud dari...", "a": ["Asas akuntabilitas", "Asas proporsionalitas", "Asas profesionalitas", "Asas dekonsentrasi", "Asas kepastian hukum"], "k": "A", "e": "Asas akuntabilitas menentukan bahwa setiap kegiatan dan hasil akhir dari kegiatan penyelenggara negara harus dapat dipertanggungjawabkan kepada masyarakat atau rakyat sebagai pemegang kedaulatan tertinggi negara sesuai ketentuan peraturan perundang-undangan."}, {"q": "Dalam ilmu hukum tata negara, dikenal pandangan bahwa norma hukum tersusun secara berjenjang dan bertingkat seperti piramida (Stufenbau Theory), sehingga suatu peraturan hukum yang lebih rendah derajatnya tidak boleh bertentangan dengan ketentuan hukum yang lebih tinggi di atasnya. Pandangan mengenai sifat hierarkis hukum tersebut dikemukakan oleh...", "a": ["Jeremy Bentham", "Hans Kelsen", "Immanuel Kant", "L.J. Van Apeldoorn", "Aristoteles"], "k": "B", "e": "Hans Kelsen mengemukakan teori hierarki norma hukum (Stufenbau Theory), yang menyatakan bahwa hukum bersifat hierarkis sehingga ketentuan hukum di bawah tidak boleh bertentangan dengan ketentuan yang lebih atas derajatnya."}, {"q": "Pakar hukum Indonesia yang mendefinisikan hukum sebagai keseluruhan kaidah-kaidah serta asas-asas yang mengatur pergaulan hidup manusia dalam masyarakat yang bertujuan memelihara ketertiban dan keadilan, serta meliputi lembaga-lembaga dan proses-proses guna mewujudkan berlakunya kaidah itu sebagai kenyataan adalah...", "a": ["Prof. Subekti, S.H.", "Prof. Dr. Mochtar Kusumaatmadja", "J.C.T. Simorangkir", "E. Utrecht", "Woerjono Sastropranoto"], "k": "B", "e": "Prof. Dr. Mochtar Kusumaatmadja merumuskan definisi hukum sebagai keseluruhan kaidah dan asas yang mengatur pergaulan hidup manusia untuk memelihara ketertiban dan keadilan, meliputi pula lembaga-lembaga dan proses-proses guna mewujudkan kaidah tersebut dalam kenyataan."}, {"q": "Dalam merancang suatu kebijakan lalu lintas di kawasan perkotaan yang padat, pemerintah memilih menerapkan sistem jalan satu arah karena terbukti memberikan manfaat dan kemaslahatan terbesar bagi kelancaran mobilitas mayoritas warga kota dibandingkan mempertahankan sistem dua arah yang sering macet. Pendekatan tujuan hukum yang menitikberatkan pada kemanfaatan atau faedah terbesar bagi masyarakat ini sejalan dengan teori utilitas dari...", "a": ["Jeremy Bentham", "Hans Kelsen", "Immanuel Kant", "L.J. Van Apeldoorn", "J. Van Kan"], "k": "A", "e": "Jeremy Bentham (pencetus teori utilitas/utilitarianisme) menyatakan bahwa hukum bertujuan untuk mewujudkan semata-mata apa yang berfaedah atau memberikan manfaat terbesar bagi kebahagiaan sebanyak mungkin orang."}, {"q": "Ketika seorang warga tertangkap tangan melakukan pencurian kendaraan bermotor di sebuah permukiman, ketua RT segera mengamankan pelaku dan melarang warga melakukan pemukulan atau pembakaran kendaraan pelaku, sembari menghubungi pihak kepolisian untuk diproses secara hukum. Tindakan ketua RT tersebut mencerminkan salah satu tugas utama hukum dalam masyarakat, yaitu...", "a": ["Mencegah terjadinya perbuatan main hakim sendiri (eigenrichting) dalam pergaulan masyarakat", "Menghapuskan seluruh sanksi pidana bagi pelaku kejahatan", "Menggantikan peran lembaga peradilan dengan musyawarah adat", "Memberikan kekuasaan mutlak kepada pengurus lingkungan", "Mengutamakan kemanfaatan ekonomi di atas kepastian hukum"], "k": "A", "e": "Salah satu tugas pokok hukum adalah menjamin kepastian hukum, keadilan, ketenteraman, serta menjaga agar jangan sampai terjadi perbuatan main hakim sendiri (eigenrichting) dalam pergaulan masyarakat."}, {"q": "Maraknya kasus kejahatan siber berupa penipuan digital dan pencurian data pribadi mendorong pembentuk undang-undang mengkaji fenomena sosial, perkembangan teknologi, serta kondisi ekonomi masyarakat sebelum akhirnya merumuskannya ke dalam Undang-Undang Perlindungan Data Pribadi. Kondisi sosial dan perkembangan teknologi yang menjadi bahan pembentuk isi aturan tersebut termasuk dalam kategori...", "a": ["Sumber hukum formal", "Sumber hukum material", "Yurisprudensi tetap", "Hukum traktat internasional", "Hukum privat fakultatif"], "k": "B", "e": "Sumber hukum material adalah faktor-faktor yang menentukan isi hukum yang dapat ditinjau dari berbagai sudut pandang kemasyarakatan seperti sosiologi, ekonomi, sejarah, dan filsafat (peristiwa-peristiwa yang terjadi dalam masyarakat)."}, {"q": "Dalam memeriksa suatu perkara sengketa perdata yang belum diatur secara eksplisit dalam undang-undang, seorang hakim pengadilan negeri merujuk dan mengikuti pertimbangan putusan hakim terdahulu pada perkara serupa yang telah berkekuatan hukum tetap. Sumber hukum formal yang digunakan oleh hakim tersebut adalah...", "a": ["Undang-undang (statute)", "Kebiasaan (custom)", "Yurisprudensi", "Traktat (treaty)", "Doktrin"], "k": "C", "e": "Yurisprudensi adalah keputusan hakim terdahulu yang dijadikan dasar atau rujukan oleh hakim-hakim lain dalam memutus perkara yang sama di kemudian hari."}, {"q": "Perhatikan dua ilustrasi sumber hukum berikut:\n1) Indonesia dan negara sahabat menandatangani perjanjian ekstradisi pelaku tindak pidana lintas negara yang kemudian diratifikasi ke dalam hukum nasional.\n2) Majelis hakim mengutip pendapat pakar hukum tata negara terkemuka dalam buku teks hukum sebagai dasar argumentasi ilmiah pada pertimbangan putusannya.\nSecara berturut-turut, kedua sumber hukum formal tersebut adalah...", "a": ["Doktrin dan Yurisprudensi", "Traktat dan Doktrin", "Kebiasaan dan Traktat", "Undang-undang dan Kebiasaan", "Yurisprudensi dan Undang-undang"], "k": "B", "e": "Perjanjian formal antarnegara yang mengikat warga negara dari negara bersangkutan disebut Traktat (treaty), sedangkan pendapat para ilmuwan atau sarjana hukum terkemuka yang berpengaruh dalam pengambilan keputusan hukum disebut Doktrin."}, {"q": "Dalam sejarah tata urutan peraturan perundang-undangan Republik Indonesia, Ketetapan MPR Nomor III/MPR/2000 pernah mengatur hierarki perundang-undangan yang menempatkan Undang-Undang (UU) satu tingkat lebih tinggi daripada Peraturan Pemerintah Pengganti Undang-Undang (Perpu). Susunan hierarki yang benar menurut TAP MPR No. III/MPR/2000 adalah...", "a": ["UUD 1945 - TAP MPR - UU - Perpu - PP - Keppres - Perda", "UUD 1945 - UU/Perpu - TAP MPR - PP - Perpres - Perda", "UUD 1945 - TAP MPR - Perpu - UU - PP - Keppres - Perda", "UUD 1945 - UU - TAP MPR - PP - Keppres - Perda", "TAP MPR - UUD 1945 - UU - Perpu - PP - Perda"], "k": "A", "e": "Menurut TAP MPR No. III/MPR/2000, tata urutan peraturan perundang-undangan RI adalah: (1) UUD 1945, (2) TAP MPR RI, (3) Undang-Undang, (4) Peraturan Pemerintah Pengganti Undang-Undang (Perpu), (5) Peraturan Pemerintah (PP), (6) Keputusan Presiden (Keppres), dan (7) Peraturan Daerah (Perda)."}, {"q": "Kitab Undang-Undang Hukum Pidana (KUHP) baru yang telah disahkan namun baru mulai berlaku efektif tiga tahun setelah tanggal pengundangan, pada masa transisi sebelum tanggal pemberlakuannya tersebut dikategorikan sebagai hukum yang dicita-citakan atau diharapkan berlaku pada waktu yang akan datang. Dalam ilmu hukum, hukum yang dicita-citakan berlaku pada masa mendatang disebut...", "a": ["Ius Constitutum", "Ius Constituendum", "Ius Sanguinis", "Ius Soli", "Ius Naturale"], "k": "B", "e": "Ius Constitutum adalah hukum positif yang berlaku sekarang bagi masyarakat tertentu dalam suatu daerah tertentu, sedangkan Ius Constituendum adalah hukum yang dicita-citakan atau diharapkan berlaku pada waktu yang akan datang."}, {"q": "Dalam menyusun perjanjian kerja sama sewa-menyewa gedung, kedua belah pihak sepakat menentukan sendiri mekanisme pembagian biaya perbaikan gedung yang berbeda dari ketentuan standar dalam KUH Perdata, karena aturan tersebut hanya berlaku apabila para pihak tidak membuat kesepakatan sendiri. Namun, kedua pihak dilarang keras memperjanjikan transaksi barang terlarang yang diancam pidana dalam KUHP. Secara berturut-turut, sifat aturan KUH Perdata tentang sewa-menyewa dan aturan pidana KUHP tersebut adalah...", "a": ["Hukum memaksa (imperatif) dan hukum mengatur (fakultatif)", "Hukum mengatur (fakultatif/pelengkap) dan hukum memaksa (imperatif)", "Hukum formal dan hukum material", "Hukum subjektif dan hukum objektif", "Hukum tidak tertulis dan hukum traktat"], "k": "B", "e": "Hukum mengatur (fakultatif/pelengkap) adalah hukum yang dapat dikesampingkan apabila pihak-pihak yang bersangkutan telah membuat peraturan sendiri dalam suatu perjanjian. Sebaliknya, hukum memaksa (imperatif) adalah hukum yang dalam keadaan bagaimanapun juga harus ditaati dan mempunyai paksaan mutlak."}, {"q": "Ketika terjadi tindak pidana penipuan, ketentuan mengenai unsur-unsur perbuatan penipuan beserta ancaman hukumannya diatur dalam KUHP, sedangkan tata cara penyelidikan, penyidikan, penuntutan, hingga pemeriksaan di sidang pengadilan diatur dalam KUHAP. Berdasarkan cara mempertahankannya (tugas dan fungsinya), KUHP dan KUHAP secara berturut-turut tergolong sebagai...", "a": ["Hukum formal dan hukum material", "Hukum material dan hukum formal", "Hukum privat dan hukum publik", "Hukum subjektif dan hukum objektif", "Hukum traktat dan hukum kebiasaan"], "k": "B", "e": "Hukum material (seperti KUHP, KUH Perdata, KUH Dagang) mengatur isi hubungan hukum, perbuatan yang dilarang/diperintahkan, serta sanksinya. Hukum formal/hukum acara (seperti KUHAP/Pidana Formal dan Perdata Formal) mengatur tata cara melaksanakan dan mempertahankan hukum material di muka pengadilan."}, {"q": "Perhatikan empat peristiwa hukum berikut:\n1) Sengketa pembagian harta warisan antar-ahli waris di pengadilan.\n2) Penuntutan kasus tindak pidana korupsi oleh Jaksa Penuntut Umum.\n3) Gugatan pembatalan Surat Keputusan pejabat administrasi negara.\n4) Perjanjian jual beli tanah antar-warga negara.\nPeristiwa hukum yang termasuk dalam ranah hukum publik ditunjukkan oleh nomor...", "a": ["(1) dan (2)", "(1) dan (4)", "(2) dan (3)", "(3) dan (4)", "(1) dan (3)"], "k": "C", "e": "Hukum publik mengatur hubungan antara negara dengan warga negara atau menyangkut kepentingan umum (meliputi hukum tata negara, hukum administrasi negara, hukum pidana, hukum acara, dan hukum internasional) -> nomor (2) dan (3). Sedangkan warisan dan jual beli antarindividu termasuk hukum privat/perdata -> nomor (1) dan (4)."}, {"q": "Undang-Undang Lalu Lintas mengatur secara umum aturan berkendara bagi seluruh masyarakat tanpa menyebut nama individu tertentu. Dari aturan umum tersebut, lahirlah hak bagi setiap pengendara yang memiliki SIM untuk melintas di jalan raya secara sah. Aturan undang-undang yang berlaku umum dan hak yang timbul bagi individu tertentu tersebut secara berturut-turut disebut...", "a": ["Hukum subjektif dan hukum objektif", "Hukum objektif dan hukum subjektif", "Hukum material dan hukum formal", "Hukum tertulis dan hukum tidak tertulis", "Hukum positif dan hukum alam"], "k": "B", "e": "Hukum objektif adalah hukum dalam suatu negara yang berlaku umum dan tidak mengenai orang atau golongan tertentu. Hukum subjektif adalah hukum yang timbul dari hukum objektif dan berlaku terhadap seorang tertentu atau lebih (hukum subjektif disebut juga hak)."}, {"q": "Dalam sistem kekuasaan kehakiman di Indonesia, selain Mahkamah Agung dan Mahkamah Konstitusi sebagai pelaku kekuasaan kehakiman, terdapat badan-badan lain yang fungsinya berkaitan dengan kekuasaan kehakiman yang diatur dalam undang-undang. Apabila terjadi perkara tindak pidana korupsi, lembaga yang menjalankan kekuasaan negara di bidang penuntutan di sidang pengadilan adalah...", "a": ["Kepolisian Negara Republik Indonesia", "Kejaksaan Republik Indonesia", "Advokat / Penasihat Hukum", "Komisi Yudisial", "Badan Pemeriksa Keuangan"], "k": "B", "e": "Kepolisian berperan dalam penyelidikan dan penyidikan, Kejaksaan menjalankan kekuasaan negara khususnya di bidang penuntutan serta pelaksanaan putusan pengadilan yang telah inkrah, dan Advokat memberikan jasa pendampingan/pembelaan hukum."}, {"q": "Setelah amandemen UUD 1945, kedudukan Badan Pemeriksa Keuangan (BPK) diperkuat untuk mewujudkan pengelolaan keuangan negara yang transparan dan akuntabel. Anggota BPK dipilih oleh DPR dengan memperhatikan pertimbangan dari...", "a": ["Presiden", "Mahkamah Agung", "Dewan Perwakilan Daerah (DPD)", "Mahkamah Konstitusi", "Majelis Permusyawaratan Rakyat (MPR)"], "k": "C", "e": "Berdasarkan Pasal 23F ayat (1) UUD 1945, anggota Badan Pemeriksa Keuangan dipilih oleh Dewan Perwakilan Rakyat (DPR) dengan memperhatikan pertimbangan Dewan Perwakilan Daerah (DPD) dan diresmikan oleh Presiden."}, {"q": "Seorang ASN menolak pemberian parsel mewah dari rekanan proyek dengan berpegang teguh pada kode etik jabatan dan peraturan perundang-undangan, serta senantiasa menyeimbangkan antara hak gaji/tunjangan yang diterimanya dengan kewajiban memberikan pelayanan publik yang berkualitas. Sikap ASN tersebut mencerminkan penerapan asas...", "a": ["Asas profesionalitas dan asas proporsionalitas", "Asas dekonsentrasi dan asas tugas pembantuan", "Asas keterbukaan dan asas tertib penyelenggara", "Asas kepastian hukum dan asas efisiensi", "Asas desentralisasi dan asas kepentingan umum"], "k": "A", "e": "Asas profesionalitas mengutamakan keahlian/keadilan yang berlandaskan kode etik dan ketentuan peraturan perundang-undangan yang berlaku, sedangkan asas proporsionalitas mengutamakan keseimbangan antara hak dan kewajiban penyelenggara negara."}, {"q": "Di sebuah masyarakat adat, aturan mengenai larangan menebang pohon di hutan larangan tidak dibukukan dalam lembaran daerah, namun tetap dipatuhi secara turun-temurun oleh seluruh warga karena diyakini sebagai aturan mengikat yang memiliki sanksi adat. Sementara itu, larangan perambahan hutan lindung negara diatur secara resmi dalam Undang-Undang Kehutanan. Berdasarkan bentuknya, kedua aturan tersebut secara berturut-turut tergolong sebagai...", "a": ["Hukum tidak tertulis (kebiasaan/adat) dan hukum tertulis", "Hukum tertulis dan hukum tidak tertulis", "Hukum formal dan hukum material", "Hukum publik dan hukum privat", "Hukum traktat dan hukum yurisprudensi"], "k": "A", "e": "Hukum tidak tertulis adalah hukum yang masih hidup dalam keyakinan dan kebiasaan masyarakat, tidak dicantumkan dalam peraturan tertulis namun ditaati layaknya peraturan perundang-undangan. Hukum tertulis adalah hukum yang dicantumkan secara resmi dalam berbagai peraturan perundang-undangan."}, {"q": "Pemberian otonomi daerah kepada provinsi dan kabupaten/kota di Indonesia pada hakikatnya bukan bertujuan untuk membentuk negara-negara bagian yang terpisah dari pemerintah pusat, melainkan bertujuan untuk...", "a": ["Mencegah pemusatan kekuasaan di tingkat pusat agar pelayanan publik dan pembangunan berjalan lebih cepat sesuai kekhususan potensi tiap daerah", "Menyerahkan kedaulatan hubungan luar negeri dan pertahanan keamanan kepada setiap gubernur", "Menghapuskan peran pemerintah pusat dalam pengawasan anggaran belanja daerah", "Membebaskan kepala daerah dari kepatuhan terhadap peraturan perundang-undangan nasional", "Menciptakan persaingan antar-daerah untuk membatasi perpindahan penduduk antarprovinsi"], "k": "A", "e": "Tujuan otonomi daerah adalah mencegah sentralisasi/pemusatan kekuasaan berlebihan di pusat sehingga penyelenggaraan pemerintahan, pelayanan publik, dan pembangunan daerah berjalan lancar sesuai sifat dan kekhususan daerah masing-masing dalam kerangka NKRI."}, {"q": "Peraturan perundang-undangan di Indonesia berbeda dengan norma kesopanan maupun norma kesusilaan karena hukum memiliki sifat mengatur dan memaksa. Makna sifat memaksa pada kaidah hukum adalah...", "a": ["Hukum hanya berlaku apabila warga negara menyetujui isinya secara sukarela", "Setiap orang wajib menaati tata tertib hukum dan bagi yang melanggar akan dikenai sanksi tegas yang nyata oleh alat perlengkapan negara yang berwenang", "Hukum dibuat berdasarkan kesepakatan tidak tertulis dalam pergaulan sehari-hari", "Sanksi hukum hanya berupa rasa penyesalan batin dan pengucilan sosial", "Hukum dapat dikesampingkan oleh pejabat negara demi kepentingan golongan"], "k": "B", "e": "Sifat memaksa pada hukum berarti aturan hukum wajib dipatuhi oleh setiap orang dan penegakannya didukung oleh kekuasaan negara melalui sanksi yang tegas dan nyata bagi pelanggarnya."}, {"q": "Sebelum amandemen UUD 1945, Presiden memiliki kekuasaan sangat luas dalam mengangkat duta dan konsul serta menerima penempatan duta negara lain tanpa mekanisme pertimbangan lembaga perwakilan. Setelah amandemen UUD 1945, dalam hal mengangkat duta dan menerima penempatan duta negara lain, Presiden wajib memperhatikan pertimbangan dari...", "a": ["Majelis Permusyawaratan Rakyat (MPR)", "Dewan Perwakilan Rakyat (DPR)", "Mahkamah Agung (MA)", "Mahkamah Konstitusi (MK)", "Dewan Perwakilan Daerah (DPD)"], "k": "B", "e": "Berdasarkan Pasal 13 ayat (2) dan (3) UUD 1945 hasil amandemen, dalam hal mengangkat duta serta menerima penempatan duta negara lain, Presiden memperhatikan pertimbangan Dewan Perwakilan Rakyat (DPR)."}, {"q": "Salah satu reformasi krusial dalam amandemen UUD 1945 untuk mencegah terjadinya penyalahgunaan kekuasaan yang berkepanjangan (otoritarianisme) pada cabang eksekutif adalah pembatasan masa jabatan Presiden dan Wakil Presiden, yaitu memegang jabatan selama lima tahun dan sesudahnya dapat dipilih kembali dalam jabatan yang sama hanya untuk...", "a": ["Satu kali masa jabatan (maksimal total 2 periode)", "Dua kali masa jabatan berikutnya (maksimal total 3 periode)", "Tidak dibatasi sepanjang dipilih langsung oleh rakyat", "Satu kali masa jabatan apabila disetujui oleh MPR", "Dua kali masa jabatan secara tidak berturut-turut"], "k": "A", "e": "Berdasarkan Pasal 7 UUD 1945 hasil amandemen pertama, Presiden dan Wakil Presiden memegang jabatan selama lima tahun, dan sesudahnya dapat dipilih kembali dalam jabatan yang sama, hanya untuk satu kali masa jabatan (maksimum dua periode)."}, {"q": "Dewan Perwakilan Rakyat (DPR) memanggil jajaran direksi sebuah BUMN dan menteri terkait dalam rapat dengar pendapat untuk meminta penjelasan atas dugaan ketidakefisienan penggunaan penyertaan modal negara serta mengevaluasi pelaksanaan undang-undang di sektor energi. Kegiatan DPR tersebut merupakan pelaksanaan fungsi...", "a": ["Fungsi legislasi", "Fungsi anggaran", "Fungsi pengawasan", "Fungsi yudikatif", "Fungsi eksekutif"], "k": "C", "e": "Tiga fungsi utama DPR menurut Pasal 20A ayat (1) UUD 1945 adalah: (1) fungsi legislasi (membentuk UU), (2) fungsi anggaran (membahas dan memberikan persetujuan RUU APBN), dan (3) fungsi pengawasan (mengawasi pelaksanaan UU, APBN, dan kebijakan pemerintah)."}, {"q": "Berdasarkan waktu berlakunya, selain dikenal Ius Constitutum dan Ius Constituendum, dikenal pula hukum yang berlaku di mana-mana dalam segala waktu dan untuk segala bangsa di dunia tanpa mengenal batas ruang maupun waktu (bersifat abadi), seperti prinsip hak asasi untuk hidup dan keadilan universal. Jenis hukum ini disebut...", "a": ["Hukum antar waktu (hukum asasi / hukum alam)", "Hukum positif nasional", "Hukum traktat bilateral", "Hukum acara perdata", "Hukum kebiasaan lokal"], "k": "A", "e": "Hukum antar waktu (hukum asasi atau hukum alam) adalah hukum yang berlaku di mana-mana dalam segala waktu dan untuk segala bangsa di dunia, tidak mengenal batas waktu melainkan berlaku abadi terhadap siapa pun di seluruh tempat."}, {"q": "Seorang warga negara Indonesia melakukan tindak pidana pencurian saat sedang berwisata di negara Jepang. Berdasarkan prinsip teritorial dan penggolongan hukum menurut tempat berlakunya (ruang), hukum pidana Jepang yang diberlakukan oleh aparat penegak hukum Jepang terhadap peristiwa tersebut bagi Indonesia dikategorikan sebagai...", "a": ["Hukum nasional", "Hukum asing", "Hukum gereja", "Hukum traktat", "Hukum adat"], "k": "B", "e": "Menurut tempat berlakunya, hukum dibagi menjadi: Hukum Nasional (berlaku dalam suatu negara), Hukum Internasional (mengatur hubungan antarnegara), Hukum Gereja, dan Hukum Asing (hukum yang berlaku di dalam negara lain)."}, {"q": "Dalam menyusun kebijakan penataan kawasan kumuh di bantaran sungai, pemerintah kota mengadakan dialog terbuka dengan warga terdampak, menampung aspirasi mereka, serta menyediakan rumah susun sewa yang layak dan terjangkau sebelum melakukan penertiban demi keselamatan warga dari ancaman banjir dan kelestarian sungai kota. Kebijakan ini mencerminkan penerapan asas...", "a": ["Asas kepentingan umum", "Asas dekonsentrasi", "Asas hukum fakultatif", "Asas yurisprudensi", "Asas pemisahan kekuasaan"], "k": "A", "e": "Asas kepentingan umum adalah asas yang mendahulukan kesejahteraan umum dengan cara yang aspiratif, akomodatif, dan selektif."}, {"q": "Suatu aturan baru dapat dikategorikan sebagai kaidah hukum apabila memenuhi unsur-unsur hukum secara lengkap. Berikut ini yang BUKAN merupakan unsur hukum adalah...", "a": ["Adanya peraturan mengenai tingkah laku manusia dalam pergaulan masyarakat", "Peraturan itu diadakan oleh badan-badan resmi yang berwajib", "Peraturan itu bersifat memaksa", "Sanksi terhadap pelanggaran peraturan bersifat tegas", "Peraturan tersebut hanya berlaku apabila disetujui secara bulat oleh seluruh pelanggarnya"], "k": "E", "e": "Unsur-unsur hukum meliputi: (1) peraturan mengenai tingkah laku manusia dalam pergaulan masyarakat, (2) diadakan oleh badan-badan resmi yang berwajib, (3) bersifat memaksa, (4) sanksi terhadap pelanggaran tegas, dan (5) mengandung perlindungan efektif bagi yang terkena hukum."}, {"q": "Dalam sejarah ketatanegaraan Indonesia, terdapat empat tonggak dokumen/peristiwa historis yang menjadi sumber hukum perundangan Republik Indonesia, yaitu Proklamasi Kemerdekaan 17 Agustus 1945, Dekrit Presiden 5 Juli 1959, UUD 1945, dan...", "a": ["Piagam Jakarta 22 Juni 1945", "Surat Perintah Sebelas Maret (Supersemar)", "Konstitusi RIS 1949", "Maklumat Wakil Presiden Nomor X", "Undang-Undang Dasar Sementara 1950"], "k": "B", "e": "Sumber hukum perundangan RI secara historis meliputi empat dokumen utama: (1) Proklamasi 17 Agustus 1945, (2) Dekrit Presiden Tanggal 5 Juli 1959, (3) UUD 1945, dan (4) Supersemar."}, {"q": "Perhatikan pernyataan tujuan hukum berikut:\n1) Hukum itu mengabdi pada tujuan negara yang pada pokoknya ialah mendatangkan kemakmuran dan kebahagiaan pada rakyatnya.\n2) Tujuan hukum adalah mengatur pergaulan hidup manusia secara damai.\nKedua pendapat tersebut secara berturut-turut dikemukakan oleh...", "a": ["Prof. Subekti, S.H. dan Prof. Mr. Dr. L.J. Van Apeldoorn", "Jeremy Bentham dan Hans Kelsen", "Geny dan J. Van Kan", "Immanuel Kant dan Grotius", "Aristoteles dan Utrecht"], "k": "A", "e": "Prof. Subekti, S.H. menyatakan hukum mengabdi pada tujuan negara yaitu mendatangkan kemakmuran dan kebahagiaan rakyat, sedangkan Prof. Mr. Dr. L.J. Van Apeldoorn menyatakan tujuan hukum adalah mengatur pergaulan hidup manusia secara damai."}, {"q": "Terjadi perbedaan penafsiran antara Komisi Pemilihan Umum (KPU) dan Dewan Perwakilan Daerah (DPD) mengenai batas kewenangan konstitusional yang diberikan oleh UUD 1945 dalam penyelenggaraan tahapan pemilu. Lembaga negara yang berwenang memutus sengketa kewenangan konstitusional antar-lembaga negara tersebut adalah...", "a": ["Mahkamah Agung", "Mahkamah Konstitusi", "Majelis Permusyawaratan Rakyat", "Presiden", "Komisi Yudisial"], "k": "B", "e": "Salah satu kewenangan konstitusional Mahkamah Konstitusi berdasarkan Pasal 24C ayat (1) UUD 1945 adalah memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan oleh Undang-Undang Dasar."}, {"q": "Apabila terdapat suatu partai politik yang terbukti secara sah menyebarkan ajaran yang bertentangan dengan Pancasila dan UUD 1945 serta mengancam keutuhan NKRI, maka Pemerintah dapat mengajukan permohonan pembubaran partai politik tersebut kepada...", "a": ["Mahkamah Agung", "Mahkamah Konstitusi", "Dewan Perwakilan Rakyat", "Majelis Permusyawaratan Rakyat", "Kementerian Hukum dan HAM secara sepihak"], "k": "B", "e": "Berdasarkan Pasal 24C ayat (1) UUD 1945, kewenangan memutus pembubaran partai politik berada pada Mahkamah Konstitusi (atas permohonan Pemerintah)."}, {"q": "Dalam praktik perdagangan komoditas pertanian di suatu daerah, terdapat mekanisme bagi hasil panen yang dilakukan secara berulang-ulang sejak puluhan tahun silam, diterima serta diakui sebagai aturan yang adil oleh seluruh petani dan pedagang setempat. Apabila salah satu pihak melanggarnya, masyarakat menganggap hal itu sebagai pelanggaran hukum adat. Dalam sumber hukum formal, kaidah tersebut dinamakan...", "a": ["Kebiasaan (custom/adat)", "Traktat (treaty)", "Yurisprudensi", "Doktrin", "Undang-undang (statute)"], "k": "A", "e": "Kebiasaan (custom/adat) adalah perbuatan manusia yang tetap dilakukan berulang-ulang dalam hal yang sama kemudian diterima dan diakui oleh masyarakat sebagai aturan yang mengikat sehingga pelanggaran terhadapnya dirasakan sebagai pelanggaran hukum."}, {"q": "Kekuasaan kehakiman di Indonesia dilakukan oleh sebuah Mahkamah Agung dan badan peradilan yang berada di bawahnya serta oleh sebuah Mahkamah Konstitusi. Empat lingkungan badan peradilan yang berada di bawah Mahkamah Agung menurut UUD 1945 adalah...", "a": ["Peradilan Umum, Peradilan Agama, Peradilan Militer, dan Peradilan Tata Usaha Negara", "Peradilan Umum, Peradilan Konstitusi, Peradilan Pidana, dan Peradilan Perdata", "Peradilan Agama, Peradilan Adat, Peradilan Militer, dan Peradilan Niaga", "Peradilan Tata Usaha Negara, Peradilan Tipikor, Peradilan Anak, dan Peradilan HAM", "Peradilan Kasasi, Peradilan Banding, Peradilan Tingkat Pertama, dan Peradilan Konstitusi"], "k": "A", "e": "Berdasarkan Pasal 24 ayat (2) UUD 1945, badan peradilan yang berada di bawah Mahkamah Agung meliputi empat lingkungan peradilan, yaitu: Peradilan Umum, Peradilan Agama, Peradilan Militer, dan Peradilan Tata Usaha Negara (PTUN)."}, {"q": "Seorang Kepala Daerah menerbitkan Peraturan Kepala Daerah (Perkada) yang membatasi hak warga dari provinsi lain untuk bekerja dan membuka usaha di wilayahnya dengan dalih melindungi tenaga kerja lokal. Kebijakan tersebut kemudian digugat oleh warga ke Mahkamah Agung. Analisis ketatanegaraan yang paling tepat terhadap kasus tersebut adalah...", "a": ["Kebijakan tersebut sah karena merupakan wujud prinsip otonomi seluas-luasnya tanpa batas", "Kebijakan tersebut bertentangan dengan hierarki norma hukum (Stufenbau Theory) dan prinsip NKRI karena peraturan di bawah UU tidak boleh bertentangan dengan UUD 1945 yang menjamin hak setiap warga negara atas pekerjaan, dan MA berwenang membatalkannya", "Kebijakan tersebut harus diuji terlebih dahulu oleh Mahkamah Konstitusi sebelum berlaku", "Kebijakan tersebut merupakan pelaksanaan asas dekonsentrasi yang dilimpahkan oleh Presiden", "Kebijakan tersebut hanya dapat dibatalkan melalui sidang istimewa MPR"], "k": "B", "e": "Sesuai teori hierarki hukum Hans Kelsen dan UUD 1945, peraturan daerah/kepala daerah tidak boleh bertentangan dengan peraturan yang lebih tinggi maupun UUD 1945 (Pasal 27 ayat 2 tentang hak warga negara atas pekerjaan dan penghidupan yang layak) serta prinsip kesatuan NKRI. Mahkamah Agung berwenang menguji dan membatalkan peraturan perundang-undangan di bawah UU."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 50 * 60; // 50 menit untuk 50 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 175;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI AMBANG BATAS (PASSING GRADE ≥ 175)' : '✕ BELUM MEMENUHI AMBANG BATAS (PASSING GRADE < 175)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>
