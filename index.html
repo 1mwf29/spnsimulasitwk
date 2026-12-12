@@ -3,93 +3,687 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruang Belajar Seputar PPKn — TWK CPNS</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Ruang Belajar Seputar PPKn — Dashboard CPNS</title>
+  <!-- Google Fonts & Lucide Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --primary: #1d63b8;
+      --primary-hover: #154d91;
+      --primary-light: #e8f1fb;
+      --bg-main: #f4f7fb;
+      --bg-card: #ffffff;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR KIRI */
+    .sidebar {
+      width: 250px;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+      transition: transform 0.3s ease;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding: 0 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 12px 12px 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* WRAPPER KONTEN KANAN */
+    .main-wrapper {
+      margin-left: 250px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--bg-card);
+      height: 70px;
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    .page-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    /* GRID DASHBOARD (TENGAH + PANEL KANAN) */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      padding: 24px 28px;
+    }
+
+    /* HERO BANNER BIRU */
+    .hero-banner {
+      background: linear-gradient(135deg, #1d63b8 0%, #2b7de0 100%);
+      border-radius: 16px;
+      padding: 28px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-text {
+      max-width: 65%;
+    }
+
+    .hero-text h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero-text p {
+      font-size: 0.88rem;
+      opacity: 0.9;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--primary);
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-icon-circle {
+      width: 110px;
+      height: 110px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* SECTION KARTU PAKET */
+    .section-box {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .section-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .exam-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.2s;
+    }
+
+    .exam-card:hover {
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    .exam-top {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .exam-badge-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .exam-info h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .exam-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .btn-pill-blue {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--primary);
+      color: white;
+      padding: 9px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-pill-blue:hover {
+      background: var(--primary-hover);
+    }
+
+    /* PANEL KANAN */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .search-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 0.88rem;
+    }
+
+    .side-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .side-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quick-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .quick-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .quick-item-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .quick-item-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .btn-group-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      text-align: center;
+      border: 1px solid var(--border);
+      color: var(--text-dark);
+      padding: 6px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn-solid-sm {
+      text-align: center;
+      background: var(--primary);
+      color: white;
+      padding: 6px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* RESPONSIF HP & TABLET */
+    @media (max-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-text {
+        max-width: 100%;
+      }
+      .hero-icon-circle {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <header>
-    <h1>Ruang Belajar Seputar PPKn</h1>
-    <p>Portal Persiapan Tes Wawasan Kebangsaan (TWK) CPNS</p>
-  </header>
-
-  <main class="container">
-    <!-- Navigasi Menu -->
-    <nav class="nav-pills">
-      <button class="nav-btn active" onclick="filterMenu('all', this)">Semua</button>
-      <button class="nav-btn" onclick="filterMenu('ebook', this)">E-Book TWK</button>
-      <button class="nav-btn" onclick="filterMenu('pancasila', this)">Butir Pancasila</button>
-      <button class="nav-btn" onclick="filterMenu('uud', this)">UUD 1945</button>
-      <button class="nav-btn" onclick="filterMenu('simulasi', this)">Simulasi CAT</button>
-      <button class="nav-btn" onclick="filterMenu('info', this)">Dukungan & Kontak</button>
-    </nav>
-
-    <!-- 1. E-Book TWK CPNS -->
-    <section class="card menu-section" data-category="ebook">
-      <div class="card-header">
-        <h2>1. E-Book TWK CPNS</h2>
-        <span class="badge">Modul PDF</span>
-      </div>
-      <p>Kumpulan ringkasan materi padat dan analisis soal HOTS TWK (Nasionalisme, Integritas, Bela Negara, Pilar Negara, dan Bahasa Negara).</p>
-      <a href="LINK_EBOOK_KAMU" target="_blank" class="btn-primary">Buka E-Book TWK CPNS</a>
-    </section>
-
-    <!-- 2. Butir-Butir Pancasila -->
-    <section class="card menu-section" data-category="pancasila">
-      <div class="card-header">
-        <h2>2. Butir-Butir Pancasila</h2>
-        <span class="badge">45 Butir</span>
-      </div>
-      <p>Panduan lengkap 45 butir pengamalan Pancasila (TAP MPR No. I/MPR/2003) beserta contoh penerapan studi kasus ujian.</p>
-      <a href="LINK_BUTIR_PANCASILA" target="_blank" class="btn-primary">Baca Butir-Butir Pancasila</a>
-    </section>
-
-    <!-- 3. UUD NRI Tahun 1945 -->
-    <section class="card menu-section" data-category="uud">
-      <div class="card-header">
-        <h2>3. UUD NRI Tahun 1945</h2>
-        <span class="badge">Naskah Lengkap</span>
-      </div>
-      <p>Naskah resmi UUD NRI Tahun 1945 setelah Amandemen I–IV beserta rangkuman pasal langganan tes CPNS.</p>
-      <a href="LINK_UUD_1945" target="_blank" class="btn-primary">Baca UUD NRI Tahun 1945</a>
-    </section>
-
-    <!-- 4. Simulasi CAT TWK (12 Paket) -->
-    <section class="card menu-section" data-category="simulasi">
-      <div class="card-header">
-        <h2>4. Simulasi CAT TWK</h2>
-        <span class="badge">12 Paket</span>
-      </div>
-      <p>Latihan soal sistem CAT berbasis penalaran HOTS. Pilih paket latihan di bawah ini:</p>
-      <ul class="cat-list" id="cat-list-container"></ul>
-    </section>
-
-    <!-- 5. Beri Dukungan & 6. Kontak Person -->
-    <div class="grid-2 menu-section" data-category="info">
-      <section class="card">
-        <div class="card-header">
-          <h2>5. Beri Dukungan</h2>
-          <span class="badge">SociaBuzz</span>
-        </div>
-        <p>Dukung pengembangan materi gratis Ruang Belajar Seputar PPKn melalui SociaBuzz.</p>
-        <a href="https://sociabuzz.com/USERNAME_KAMU" target="_blank" class="btn-primary">Dukung via SociaBuzz</a>
-      </section>
-
-      <section class="card">
-        <div class="card-header">
-          <h2>6. Kontak Person</h2>
-          <span class="badge">WhatsApp</span>
-        </div>
-        <p>Punya pertanyaan seputar materi atau masukan soal? Hubungi admin secara langsung.</p>
-        <a href="https://wa.me/6281234567890" target="_blank" class="btn-primary">Hubungi Kontak Person</a>
-      </section>
+  <!-- SIDEBAR KIRI -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <i data-lucide="graduation-cap"></i>
+      <span>Seputar PPKn</span>
     </div>
-  </main>
 
-  <footer>
-    &copy; 2026 Ruang Belajar Seputar PPKn (@seputarppkn)
-  </footer>
+    <div class="menu-label">Menu Utama</div>
+    <button class="nav-item active" onclick="filterSection('all', this)">
+      <i data-lucide="layout-dashboard" size="18"></i> Dashboard
+    </button>
+    <button class="nav-item" onclick="filterSection('ebook', this)">
+      <i data-lucide="book-open" size="18"></i> E-Book TWK CPNS
+    </button>
+    <button class="nav-item" onclick="filterSection('pancasila', this)">
+      <i data-lucide="shield-check" size="18"></i> Butir-Butir Pancasila
+    </button>
+    <button class="nav-item" onclick="filterSection('uud', this)">
+      <i data-lucide="scale" size="18"></i> UUD NRI Tahun 1945
+    </button>
+    <button class="nav-item" onclick="filterSection('simulasi', this)">
+      <i data-lucide="file-check-2" size="18"></i> Simulasi CAT TWK
+    </button>
 
-  <script src="script.js"></script>
+    <div class="menu-label" style="margin-top: 16px;">Lainnya</div>
+    <a href="https://sociabuzz.com/" target="_blank" class="nav-item">
+      <i data-lucide="heart-handshake" size="18"></i> Beri Dukungan
+    </a>
+    <a href="https://wa.me/6281234567890" target="_blank" class="nav-item">
+      <i data-lucide="message-circle" size="18"></i> Kontak Person
+    </a>
+  </aside>
+
+  <!-- KONTEN UTAMA -->
+  <div class="main-wrapper">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="page-title">Ruang Belajar CPNS</div>
+      </div>
+      <div class="profile-badge">
+        <div style="text-align: right;">
+          <div style="font-weight: 700;">@seputarppkn</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Pejuang NIP 2026</div>
+        </div>
+        <div class="avatar">SP</div>
+      </div>
+    </header>
+
+    <!-- GRID 2 KOLOM (TENGAH & KANAN) -->
+    <div class="dashboard-grid">
+      
+      <!-- KOLOM TENGAH -->
+      <div class="center-content">
+        <!-- BANNER BIRU -->
+        <div class="hero-banner">
+          <div class="hero-text">
+            <h2>Siap Lolos Passing Grade TWK!</h2>
+            <p>Akses modul E-Book TWK, 45 Butir Pancasila, UUD 1945, dan 12 Paket Simulasi CAT HOTS gratis untuk persiapan CPNS.</p>
+            <a href="#simulasi-section" class="btn-white">
+              Mulai Simulasi CAT <i data-lucide="chevron-right" size="16"></i>
+            </a>
+          </div>
+          <div class="hero-icon-circle">
+            <i data-lucide="award" size="54" color="white"></i>
+          </div>
+        </div>
+
+        <!-- SECTION MATERI UTAMA (E-BOOK, PANCASILA, UUD) -->
+        <div class="section-box filter-target" data-group="materi">
+          <div class="section-header">
+            <h3>Modul & Referensi Wajib TWK</h3>
+            <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">3 Modul Utama</span>
+          </div>
+          <div class="cards-grid">
+            <!-- E-Book -->
+            <div class="exam-card filter-card" data-cat="ebook">
+              <div class="exam-top">
+                <div class="exam-badge-circle">PDF</div>
+                <div class="exam-info">
+                  <h4>E-Book TWK CPNS</h4>
+                  <div class="exam-meta">• Ringkasan Materi & Trik HOTS</div>
+                </div>
+              </div>
+              <a href="LINK_EBOOK" target="_blank" class="btn-pill-blue">Buka E-Book</a>
+            </div>
+
+            <!-- Butir Pancasila -->
+            <div class="exam-card filter-card" data-cat="pancasila">
+              <div class="exam-top">
+                <div class="exam-badge-circle">45</div>
+                <div class="exam-info">
+                  <h4>Butir-Butir Pancasila</h4>
+                  <div class="exam-meta">• TAP MPR No. I/MPR/2003</div>
+                </div>
+              </div>
+              <a href="LINK_PANCASILA" target="_blank" class="btn-pill-blue">Pelajari Butir</a>
+            </div>
+
+            <!-- UUD 1945 -->
+            <div class="exam-card filter-card" data-cat="uud">
+              <div class="exam-top">
+                <div class="exam-badge-circle">UUD</div>
+                <div class="exam-info">
+                  <h4>UUD NRI Tahun 1945</h4>
+                  <div class="exam-meta">• Naskah Amandemen I–IV</div>
+                </div>
+              </div>
+              <a href="LINK_UUD" target="_blank" class="btn-pill-blue">Baca UUD 1945</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION SIMULASI CAT TWK (12 PAKET) -->
+        <div class="section-box filter-target" id="simulasi-section" data-group="simulasi">
+          <div class="section-header">
+            <h3>Simulasi CAT TWK (12 Paket Tryout)</h3>
+            <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">30 Soal / Paket</span>
+          </div>
+          <div class="cards-grid" id="simulasi-grid"></div>
+        </div>
+      </div>
+
+      <!-- PANEL KANAN -->
+      <aside class="right-panel">
+        <!-- Search -->
+        <div class="search-box">
+          <i data-lucide="search" size="18" color="#64748b"></i>
+          <input type="text" id="searchInput" placeholder="Cari paket simulasi..." onkeyup="searchPaket()" />
+        </div>
+
+        <!-- Akses Cepat -->
+        <div class="side-card">
+          <h4>Akses Cepat <span style="font-size:0.75rem; color:var(--primary);">Gratis</span></h4>
+          
+          <div class="quick-item">
+            <div class="quick-item-title">E-Book TWK Lengkap</div>
+            <div class="quick-item-desc">Materi Pilar Negara, Nasionalisme & Bela Negara.</div>
+            <div class="btn-group-2">
+              <a href="LINK_EBOOK" target="_blank" class="btn-outline">Preview</a>
+              <a href="LINK_EBOOK" target="_blank" class="btn-solid-sm">Download</a>
+            </div>
+          </div>
+
+          <div class="quick-item">
+            <div class="quick-item-title">Hafalan Butir Pancasila</div>
+            <div class="quick-item-desc">45 butir pengamalan sila ke-1 sampai sila ke-5.</div>
+            <div class="btn-group-2">
+              <a href="LINK_PANCASILA" target="_blank" class="btn-outline">Ringkasan</a>
+              <a href="LINK_PANCASILA" target="_blank" class="btn-solid-sm">Buka</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dukungan & Kontak -->
+        <div class="side-card">
+          <h4>Dukungan & Info</h4>
+          <div class="quick-item">
+            <div class="quick-item-title">Traktir Kopi (SociaBuzz)</div>
+            <div class="quick-item-desc">Dukung kreator Seputar PPKn agar terus update soal gratis.</div>
+            <a href="https://sociabuzz.com/" target="_blank" class="btn-pill-blue">Beri Dukungan</a>
+          </div>
+          <div class="quick-item">
+            <div class="quick-item-title">Kontak Person Admin</div>
+            <div class="quick-item-desc">Tanya materi, lapor kendala link, atau kerja sama.</div>
+            <a href="https://wa.me/6281234567890" target="_blank" class="btn-outline" style="display:block;">Chat WhatsApp</a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    // Inisialisasi Ikon
+    lucide.createIcons();
+
+    // Data 12 Paket Simulasi CAT TWK (Tinggal ganti link-nya)
+    const paketCAT = [
+      { no: "01", judul: "Simulasi CAT TWK — Paket 01", tema: "Nasionalisme & Sejarah", link: "LINK_PAKET_1" },
+      { no: "02", judul: "Simulasi CAT TWK — Paket 02", tema: "Integritas & Anti Korupsi", link: "LINK_PAKET_2" },
+      { no: "03", judul: "Simulasi CAT TWK — Paket 03", tema: "Bela Negara & Wawasan", link: "LINK_PAKET_3" },
+      { no: "04", judul: "Simulasi CAT TWK — Paket 04", tema: "Pilar Negara: Pancasila", link: "LINK_PAKET_4" },
+      { no: "05", judul: "Simulasi CAT TWK — Paket 05", tema: "Pilar Negara: UUD 1945", link: "LINK_PAKET_5" },
+      { no: "06", judul: "Simulasi CAT TWK — Paket 06", tema: "NKRI & Bhinneka Tunggal Ika", link: "LINK_PAKET_6" },
+      { no: "07", judul: "Simulasi CAT TWK — Paket 07", tema: "Bahasa Negara & Penalaran", link: "LINK_PAKET_7" },
+      { no: "08", judul: "Simulasi CAT TWK — Paket 08", tema: "Tryout HOTS Campuran A", link: "LINK_PAKET_8" },
+      { no: "09", judul: "Simulasi CAT TWK — Paket 09", tema: "Tryout HOTS Campuran B", link: "LINK_PAKET_9" },
+      { no: "10", judul: "Simulasi CAT TWK — Paket 10", tema: "Tryout HOTS Campuran C", link: "LINK_PAKET_10" },
+      { no: "11", judul: "Simulasi CAT TWK — Paket 11", tema: "Tryout Pemantapan Nasional", link: "LINK_PAKET_11" },
+      { no: "12", judul: "Simulasi CAT TWK — Paket 12", tema: "Grand Final TWK CPNS", link: "LINK_PAKET_12" }
+    ];
+
+    const grid = document.getElementById("simulasi-grid");
+    paketCAT.forEach(p => {
+      grid.innerHTML += `
+        <div class="exam-card paket-item">
+          <div class="exam-top">
+            <div class="exam-badge-circle">#${p.no}</div>
+            <div class="exam-info">
+              <h4>${p.judul}</h4>
+              <div class="exam-meta">• ${p.tema} (30 Soal)</div>
+            </div>
+          </div>
+          <a href="${p.link}" target="_blank" class="btn-pill-blue">Mulai Tes</a>
+        </div>
+      `;
+    });
+
+    // Toggle Sidebar di HP
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    // Filter Menu dari Sidebar
+    function filterSection(kategori, btn) {
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const boxMateri = document.querySelector('[data-group="materi"]');
+      const boxSimulasi = document.querySelector('[data-group="simulasi"]');
+      const cardsMateri = document.querySelectorAll('.filter-card');
+
+      if (kategori === 'all') {
+        boxMateri.style.display = 'block';
+        boxSimulasi.style.display = 'block';
+        cardsMateri.forEach(c => c.style.display = 'flex');
+      } else if (kategori === 'simulasi') {
+        boxMateri.style.display = 'none';
+        boxSimulasi.style.display = 'block';
+      } else {
+        boxMateri.style.display = 'block';
+        boxSimulasi.style.display = 'none';
+        cardsMateri.forEach(c => {
+          c.style.display = (c.getAttribute('data-cat') === kategori) ? 'flex' : 'none';
+        });
+      }
+
+      if (window.innerWidth <= 768) {
+        document.getElementById("sidebar").classList.remove("open");
+      }
+    }
+
+    // Fitur Pencarian Paket
+    function searchPaket() {
+      const keyword = document.getElementById("searchInput").value.toLowerCase();
+      document.querySelectorAll(".paket-item").forEach(item => {
+        const text = item.innerText.toLowerCase();
+        item.style.display = text.includes(keyword) ? "flex" : "none";
+      });
+    }
+  </script>
 </body>
 </html>
