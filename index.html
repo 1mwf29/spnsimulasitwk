@@ -1,361 +1,95 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruang Belajar Seputar PPKn - Portal CPNS TWK</title>
-    <style>
-        :root {
-            --primary: #1d4ed8;
-            --primary-hover: #1e40af;
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --border: #e2e8f0;
-            --accent-gold: #f59e0b;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
-
-        /* Header & Navbar */
-        header {
-            background-color: var(--bg-card);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 1rem 1.25rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .brand {
-            font-weight: 800;
-            font-size: 1.2rem;
-            color: var(--text-main);
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .brand span {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--primary);
-            letter-spacing: 0.5px;
-        }
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: 1px solid var(--border);
-            padding: 0.4rem 0.7rem;
-            border-radius: 6px;
-            font-size: 1.2rem;
-            cursor: pointer;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        nav button {
-            background: transparent;
-            border: none;
-            padding: 0.5rem 0.85rem;
-            border-radius: 6px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        nav button:hover, nav button.active {
-            background-color: var(--primary);
-            color: #ffffff;
-        }
-
-        /* Hero Section */
-        .hero {
-            background-color: var(--bg-card);
-            border-bottom: 1px solid var(--border);
-            padding: 2.5rem 1.25rem;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 1.85rem;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 0.5rem;
-        }
-
-        .hero p {
-            color: var(--text-muted);
-            max-width: 650px;
-            margin: 0 auto;
-            font-size: 0.95rem;
-        }
-
-        /* Main Container */
-        main {
-            max-width: 1100px;
-            margin: 2rem auto;
-            padding: 0 1.25rem;
-            min-height: 60vh;
-        }
-
-        .section-panel {
-            display: none;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .section-panel.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .section-title {
-            font-size: 1.35rem;
-            font-weight: 800;
-            margin-bottom: 0.35rem;
-            color: var(--text-main);
-        }
-
-        .section-desc {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-        }
-
-        /* Grid & Cards */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 1.1rem;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: box-shadow 0.2s;
-        }
-
-        .card:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        .badge {
-            display: inline-block;
-            background: #eff6ff;
-            color: var(--primary);
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 0.2rem 0.6rem;
-            border-radius: 4px;
-            margin-bottom: 0.6rem;
-            width: fit-content;
-        }
-
-        .card h3 {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-bottom: 0.45rem;
-        }
-
-        .card p {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            margin-bottom: 1.1rem;
-        }
-
-        .btn {
-            display: inline-block;
-            text-align: center;
-            background-color: var(--primary);
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.88rem;
-            padding: 0.65rem 1rem;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            transition: background 0.2s;
-            width: 100%;
-        }
-
-        .btn:hover {
-            background-color: var(--primary-hover);
-        }
-
-        .btn-support {
-            background-color: var(--accent-gold);
-            color: #0f172a;
-            font-weight: 700;
-        }
-
-        .btn-support:hover {
-            background-color: #d97706;
-            color: #ffffff;
-        }
-
-        /* Accordion / Materi List */
-        .accordion-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            margin-bottom: 0.75rem;
-            overflow: hidden;
-        }
-
-        .accordion-header {
-            width: 100%;
-            text-align: left;
-            background: var(--bg-card);
-            border: none;
-            padding: 1rem 1.25rem;
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--text-main);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .accordion-header:hover {
-            background: #f1f5f9;
-        }
-
-        .accordion-body {
-            display: none;
-            padding: 1rem 1.25rem;
-            border-top: 1px solid var(--border);
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .accordion-body ul {
-            padding-left: 1.25rem;
-        }
-
-        .accordion-body li {
-            margin-bottom: 0.45rem;
-        }
-
-        /* Search Bar CAT */
-        .search-box {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            margin-bottom: 1.25rem;
-            background: var(--bg-card);
-        }
-
-        /* Support & Contact Box */
-        .info-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.75rem;
-            max-width: 600px;
-        }
-
-        .contact-list {
-            list-style: none;
-            margin-top: 1rem;
-        }
-
-        .contact-list li {
-            padding: 0.75rem 0;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.92rem;
-        }
-
-        .contact-list li:last-child {
-            border-bottom: none;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem 1rem;
-            border-top: 1px solid var(--border);
-            margin-top: 3rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            background: var(--bg-card);
-        }
-
-        /* Responsive Mobile */
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block;
-            }
-            nav {
-                display: none;
-                width: 100%;
-                margin-top: 0.75rem;
-            }
-            nav.open {
-                display: block;
-            }
-            .nav-container {
-                flex-wrap: wrap;
-            }
-            nav ul {
-                flex-direction: column;
-            }
-            nav button {
-                width: 100%;
-                text-align: left;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Belajar Seputar PPKn — TWK CPNS</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-    <header>
-        <div class="nav-container">
-            <a href="#" class="brand">
-                RUANG BELAJAR SEPUTAR PPKn
-                <span>PORTAL PERSIAPAN TWK CPNS</span>
-            </a>
-            <button class="menu-toggle" onclick="toggleMenu()">☰ Menu</button>
-            <nav id="main-
+  <header>
+    <h1>Ruang Belajar Seputar PPKn</h1>
+    <p>Portal Persiapan Tes Wawasan Kebangsaan (TWK) CPNS</p>
+  </header>
+
+  <main class="container">
+    <!-- Navigasi Menu -->
+    <nav class="nav-pills">
+      <button class="nav-btn active" onclick="filterMenu('all', this)">Semua</button>
+      <button class="nav-btn" onclick="filterMenu('ebook', this)">E-Book TWK</button>
+      <button class="nav-btn" onclick="filterMenu('pancasila', this)">Butir Pancasila</button>
+      <button class="nav-btn" onclick="filterMenu('uud', this)">UUD 1945</button>
+      <button class="nav-btn" onclick="filterMenu('simulasi', this)">Simulasi CAT</button>
+      <button class="nav-btn" onclick="filterMenu('info', this)">Dukungan & Kontak</button>
+    </nav>
+
+    <!-- 1. E-Book TWK CPNS -->
+    <section class="card menu-section" data-category="ebook">
+      <div class="card-header">
+        <h2>1. E-Book TWK CPNS</h2>
+        <span class="badge">Modul PDF</span>
+      </div>
+      <p>Kumpulan ringkasan materi padat dan analisis soal HOTS TWK (Nasionalisme, Integritas, Bela Negara, Pilar Negara, dan Bahasa Negara).</p>
+      <a href="LINK_EBOOK_KAMU" target="_blank" class="btn-primary">Buka E-Book TWK CPNS</a>
+    </section>
+
+    <!-- 2. Butir-Butir Pancasila -->
+    <section class="card menu-section" data-category="pancasila">
+      <div class="card-header">
+        <h2>2. Butir-Butir Pancasila</h2>
+        <span class="badge">45 Butir</span>
+      </div>
+      <p>Panduan lengkap 45 butir pengamalan Pancasila (TAP MPR No. I/MPR/2003) beserta contoh penerapan studi kasus ujian.</p>
+      <a href="LINK_BUTIR_PANCASILA" target="_blank" class="btn-primary">Baca Butir-Butir Pancasila</a>
+    </section>
+
+    <!-- 3. UUD NRI Tahun 1945 -->
+    <section class="card menu-section" data-category="uud">
+      <div class="card-header">
+        <h2>3. UUD NRI Tahun 1945</h2>
+        <span class="badge">Naskah Lengkap</span>
+      </div>
+      <p>Naskah resmi UUD NRI Tahun 1945 setelah Amandemen I–IV beserta rangkuman pasal langganan tes CPNS.</p>
+      <a href="LINK_UUD_1945" target="_blank" class="btn-primary">Baca UUD NRI Tahun 1945</a>
+    </section>
+
+    <!-- 4. Simulasi CAT TWK (12 Paket) -->
+    <section class="card menu-section" data-category="simulasi">
+      <div class="card-header">
+        <h2>4. Simulasi CAT TWK</h2>
+        <span class="badge">12 Paket</span>
+      </div>
+      <p>Latihan soal sistem CAT berbasis penalaran HOTS. Pilih paket latihan di bawah ini:</p>
+      <ul class="cat-list" id="cat-list-container"></ul>
+    </section>
+
+    <!-- 5. Beri Dukungan & 6. Kontak Person -->
+    <div class="grid-2 menu-section" data-category="info">
+      <section class="card">
+        <div class="card-header">
+          <h2>5. Beri Dukungan</h2>
+          <span class="badge">SociaBuzz</span>
+        </div>
+        <p>Dukung pengembangan materi gratis Ruang Belajar Seputar PPKn melalui SociaBuzz.</p>
+        <a href="https://sociabuzz.com/USERNAME_KAMU" target="_blank" class="btn-primary">Dukung via SociaBuzz</a>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>6. Kontak Person</h2>
+          <span class="badge">WhatsApp</span>
+        </div>
+        <p>Punya pertanyaan seputar materi atau masukan soal? Hubungi admin secara langsung.</p>
+        <a href="https://wa.me/6281234567890" target="_blank" class="btn-primary">Hubungi Kontak Person</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Ruang Belajar Seputar PPKn (@seputarppkn)
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
