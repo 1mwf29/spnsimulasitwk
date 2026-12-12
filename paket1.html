@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes Bhinneka Tunggal Ika (50 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Bhinneka Tunggal Ika (50 Soal &amp; Pembahasan Lengkap)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>50 soal pilihan ganda</b> lengkap dari modul <i>Subtes Bhinneka Tunggal Ika</i> yang mencakup konsep nasionalisme, Wawasan Nusantara, demokrasi ekonomi, otonomi daerah, RPJPN, hingga sistem pemerintahan.</p>
+        <div class="badge-info">
+          <span class="pill">50 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 50 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Passing Grade TWK: 175</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 250 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/50</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">50:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 50 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 50</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 250 Poin • Ambang Batas: 175)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (50)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Prinsip-prinsip nasionalisme Indonesia yang berdasarkan Pancasila adalah bersifat \"majemuk tunggal\". Berikut ini yang bukan merupakan unsur yang membentuk bangsa Indonesia adalah ...", "a": ["Kesatuan sejarah", "Kesatuan nasib", "Kesatuan budaya", "Kesatuan tempat", "Kesatuan kepercayaan"], "k": "E", "e": "Prinsip-prinsip nasionalisme Indonesia yang berdasarkan Pancasila bersifat \"majemuk tunggal\" dengan unsur-unsur pembentuk bangsa meliputi: (a) Kesatuan sejarah, (b) Kesatuan nasib, (c) Kesatuan kebudayaan, (d) Kesatuan wilayah, dan (e) Kesatuan asas kerohanian. Jadi, yang bukan termasuk unsur terbentuknya Indonesia adalah kesatuan kepercayaan."}, {"q": "Pembangunan manusia Indonesia seutuhnya dan pembangunan masyarakat Indonesia seluruhnya dengan Pancasila sebagai dasar, tujuan, dan pedoman merupakan pengertian dari ...", "a": ["Sasaran pembangunan nasional", "Tujuan pembangunan nasional", "Paradigma pembangunan nasional", "Asas pembangunan nasional", "Pengertian pembangunan nasional"], "k": "C", "e": "Pembangunan manusia Indonesia seutuhnya dan pembangunan masyarakat Indonesia seluruhnya dengan Pancasila sebagai dasar, tujuan, dan pedoman merupakan pengertian dari paradigma pembangunan nasional."}, {"q": "Wawasan nusantara yang dibuat untuk mencapai tujuan pembangunan nasional meliputi perwujudan kepulauan nusantara sebagai satu kesatuan politik. Berikut ini yang bukan merupakan arti perwujudan kepulauan nusantara sebagai satu kesatuan politik adalah ...", "a": ["Kebulatan wilayah nasional dengan segala isi dan kekayaannya merupakan satu kesatuan wilayah, wadah, ruang hidup, dan kesatuan seluruh bangsa, serta menjadi modal dan milik bersama bangsa.", "Bangsa Indonesia yang terdiri atas berbagai suku dan berbicara dalam berbagai bahasa daerah, memeluk dan meyakini berbagai agama, dan kepercayaan terhadap Tuhan Yang Maha Esa harus merupakan satu kesatuan bangsa yang bulat dalam arti yang seluas-luasnya.", "Bangsa Indonesia harus merasa satu, senasib sepenanggungan, sebangsa dan setanah air, serta mempunyai satu tekad dalam mencapai cita-cita bangsa.", "Pancasila adalah satu-satunya falsafah serta ideologi bangsa dan negara, yang melandasi, membimbing, dan mengarahkan bangsa menuju tujuannya.", "Budaya Indonesia pada hakikatnya adalah satu, sedangkan corak ragam budaya yang ada menggambarkan kekayaan budaya bangsa yang menjadi modal dan landasan pengembangan budaya bangsa seluruhnya, yang hasil-hasilnya dapat dinikmati oleh bangsa."], "k": "E", "e": "Opsi E merupakan perwujudan kepulauan nusantara sebagai satu kesatuan sosial dan budaya, bukan kesatuan politik. Kesatuan politik meliputi kesatuan wilayah, kesatuan bangsa, perasaan senasib sepenanggungan, Pancasila sebagai satu-satunya ideologi, serta satu hukum nasional."}, {"q": "Bhinneka Tunggal Ika terwujud apabila dilandasi oleh sikap toleran, non-sektarian, inklusif, akomodatif, dan rukun. Hal ini menunjukkan sifat Bhinneka Tunggal Ika yang ...", "a": ["Divergen", "Konvergen", "Formalitas", "Informal", "Sektarian"], "k": "B", "e": "Bhinneka Tunggal Ika bersifat konvergen, yang bermakna perbedaan yang terjadi dalam keanekaragaman tidak untuk dibesar-besarkan, tetapi dicari titik temunya dalam bentuk kesepakatan bersama yang dilandasi sikap toleran, non-sektarian, inklusif, akomodatif, dan rukun."}, {"q": "Perhatikan pernyataan berikut ini!\n\"Masyarakat Indonesia adalah satu, peri kehidupan bangsa harus merupakan kehidupan yang serasi dengan terdapatnya tingkat kemajuan masyarakat yang sama, merata, dan seimbang serta adanya keselarasan kehidupan yang serasi dengan kemajuan bangsa.\"\nPernyataan tersebut merupakan salah satu wujud wawasan nusantara sebagai satu kesatuan ...", "a": ["Politik", "Hukum", "Sosial-budaya", "Bangsa", "Ekonomi"], "k": "C", "e": "Perwujudan kepulauan nusantara sebagai satu kesatuan sosial dan budaya mencakup keserasian peri kehidupan masyarakat yang sama, merata, seimbang, serta kesatuan budaya Indonesia yang corak ragamnya menjadi kekayaan bangsa."}, {"q": "Demokrasi ekonomi yang menjadi dasar pelaksanaan pembangunan memiliki ciri-ciri positif sebagai berikut, kecuali ...", "a": ["Perekonomian disusun sebagai usaha bersama atas dasar asas kekeluargaan.", "Hak milik perorangan diakui dan pemanfaatannya tidak boleh bertentangan dengan kepentingan masyarakat.", "Potensi, inisiatif, dan daya kreasi setiap warga negara dikembangkan sepenuhnya dalam batas-batas yang tidak merugikan kepentingan umum.", "Mencanangkan sistem etatisme dalam hal potensi dan daya kreasi unit-unit ekonomi di luar sektor negara.", "Fakir miskin dan anak-anak terlantar berhak memperoleh jaminan sosial."], "k": "D", "e": "Sistem etatisme (negara beserta aparatur ekonomi negara bersifat dominan serta mendesak dan mematikan potensi dan daya kreasi unit-unit ekonomi di luar sektor negara) merupakan ciri negatif yang harus dihindari dalam demokrasi ekonomi."}, {"q": "Fokus tugas dan tanggung jawab dari Repelita IV adalah ...", "a": ["Meningkatkan industri sektor pertanian untuk meningkatkan nilai jual valuta asing.", "Sektor pertanian dan industri yang mendukung sektor pertanian.", "Sektor pertanian dengan meningkatkan industri yang mengolah bahan mentah menjadi bahan baku.", "Sektor pertanian dengan meningkatkan industri yang mengolah bahan baku menjadi barang jadi.", "Sektor pertanian dengan meningkatkan industri yang dapat menghasilkan mesin-mesin industri sendiri, baik industri berat maupun industri ringan."], "k": "E", "e": "Repelita IV dititikberatkan pada sektor pertanian menuju swasembada pangan serta meningkatkan industri yang dapat menghasilkan mesin-mesin industri sendiri, baik industri berat maupun industri ringan."}, {"q": "Hasil-hasil material dan spiritual yang dicapai dalam pembangunan harus dapat dinikmati secara merata oleh seluruh bangsa dan bahwa tiap-tiap warga negara berhak menikmati hasil-hasil pembangunan itu sesuai dengan nilai darma-bakti yang diberikannya kepada bangsa dan negara merupakan pengertian salah satu asas pembangunan nasional, yaitu ...", "a": ["Asas manfaat", "Asas usaha bersama", "Asas adil dan merata", "Asas perikehidupan dalam keseimbangan", "Asas kekeluargaan"], "k": "C", "e": "Asas adil dan merata berarti pembangunan yang dilakukan dengan seadil-adilnya tanpa memihak dan hasilnya dinikmati secara merata di seluruh wilayah Indonesia sesuai darma bakti warga negara."}, {"q": "Lambang negara yang berupa Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika diatur dalam UUD 1945 pasal ...", "a": ["33 ayat 1", "33 ayat 2", "34", "36 A", "36 B"], "k": "D", "e": "Lambang negara berupa Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika diatur secara konstitusional dalam UUD NRI Tahun 1945 Pasal 36A."}, {"q": "Berikut ini yang bukan merupakan asas pluralistik dan multikultural Bhinneka Tunggal Ika adalah ...", "a": ["Sektarian", "Toleransi", "Kesetaraan", "Terbuka", "Koeksistensi"], "k": "A", "e": "Asas pluralistik dan multikultural Bhinneka Tunggal Ika mendukung nilai inklusif (non-sektarian), terbuka, koeksistensi damai dan kebersamaan, kesetaraan, tidak merasa paling benar, toleransi, serta musyawarah."}, {"q": "Repelita atau Rencana Pembangunan Lima Tahun adalah satuan perencanaan yang dibuat oleh pemerintah Orde Baru di Indonesia. Repelita II dilaksanakan pada ...", "a": ["1 April 1973 – 31 Maret 1978", "1 April 1974 – 31 Maret 1979", "1 April 1975 – 31 Maret 1980", "1 April 1980 – 31 Maret 1985", "1 April 1985 – 31 Maret 1990"], "k": "B", "e": "Repelita II dilaksanakan pada periode 1 April 1974 – 31 Maret 1979 (melanjutkan Repelita I yang berlangsung pada 1 April 1969 – 31 Maret 1974)."}, {"q": "Semboyan Bhinneka Tunggal Ika secara resmi digunakan pada tanggal ...", "a": ["9 Februari 1950", "10 Februari 1950", "11 Februari 1950", "12 Februari 1950", "21 Februari 1950"], "k": "C", "e": "Lambang Negara Republik Indonesia berbentuk Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika secara resmi dipakai dalam Sidang Kabinet Republik Indonesia Serikat yang dipimpin Drs. Moh. Hatta pada 11 Februari 1950 berdasarkan rancangan Sultan Hamid II."}, {"q": "Berikut ini yang bukan merupakan fungsi bahasa Indonesia sebagai bahasa nasional adalah ...", "a": ["Lambang identitas nasional", "Lambang kebanggaan nasional", "Bahasa resmi negara", "Alat pemersatu berbagai masyarakat", "Alat penghubung antarbudaya daerah"], "k": "C", "e": "Bahasa resmi negara merupakan kedudukan/fungsi bahasa Indonesia sebagai bahasa negara (sesuai UUD 1945 Pasal 36), bukan fungsi sebagai bahasa nasional (yang bersumber dari Sumpah Pemuda)."}, {"q": "Sumpah Pemuda merupakan hasil Kongres Pemuda yang diselenggarakan oleh organisasi-organisasi kedaerahan yang memiliki semangat nasionalisme untuk mencapai kemerdekaan Indonesia. Di antara isi Sumpah Pemuda tersebut, yang merupakan isi butir kedua adalah ...", "a": ["Kami Putra Putri Indonesia, mengaku berbangsa satu bangsa Indonesia", "Kami Putra Putri Indonesia, menjunjung tinggi bahasa persatuan bahasa Indonesia", "Kami Putra Putri Indonesia, mengaku bertumpah darah satu tanah air Indonesia", "Kami Putra Putri Indonesia, mengaku berbahasa satu bahasa Indonesia", "Kami Putra Putri Indonesia, menjunjung tinggi tanah air Indonesia"], "k": "A", "e": "Rumusan Sumpah Pemuda hasil Kongres Pemuda II tanggal 28 Oktober 1928 secara berurutan adalah: (1) Kami Putra Putri Indonesia, mengaku bertumpah darah satu, tanah air Indonesia; (2) Kami Putra Putri Indonesia, mengaku berbangsa satu, bangsa Indonesia; dan (3) Kami Putra Putri Indonesia, menjunjung bahasa persatuan, bahasa Indonesia."}, {"q": "Adanya peraturan yang melarang seseorang mendirikan bangunan tanpa izin merupakan salah satu perwujudan pelaksanaan kebijakan publik, yaitu ...", "a": ["Kebijakan alokatif", "Kebijakan substantif", "Kebijakan moneter", "Kebijakan regulatif", "Kebijakan redistributif"], "k": "D", "e": "Kebijakan regulatif/mandat adalah kebijakan yang membatasi sekelompok individu dan lembaga atau mewajibkan jenis perilaku tertentu, seperti larangan mendirikan bangunan tanpa izin (IMB/PBG)."}, {"q": "Pemerintahan daerah dalam menjalankan pemerintahannya juga tetap harus berdasarkan hukum yang berlaku. Hal ini dikarenakan pemerintah daerah juga harus melaksanakan asas pemerintahan, yaitu ...", "a": ["Asas proporsionalitas", "Asas kepastian hukum", "Asas kepentingan umum", "Asas profesionalitas", "Asas akuntabilitas"], "k": "B", "e": "Asas kepastian hukum adalah asas dalam negara hukum yang mengutamakan landasan ketentuan peraturan perundang-undangan, kepatutan, dan keadilan dalam setiap kebijakan penyelenggara negara."}, {"q": "Moto Bhinneka Tunggal Ika secara lebih jelas dan konstitusional dituangkan melalui sidang Majelis Permusyawaratan Rakyat yang ditetapkan dengan ...", "a": ["Tap MPR No. V/MPR/1964", "Tap MPR No. VIII/MPR/1976", "Tap MPR No. X/MPR/1969", "Tap MPR No. IX/MPR/1998", "Tap MPR No. IV/MPR/1973"], "k": "E", "e": "Moto Bhinneka Tunggal Ika secara lebih jelas dan konstitusional dituangkan dalam konsep Wawasan Nusantara melalui ketetapan Majelis Permusyawaratan Rakyat, yaitu Tap MPR No. IV/MPR/1973 tentang GBHN."}, {"q": "Berikut ini yang bukan merupakan latar belakang munculnya wawasan nusantara dilihat dari falsafah Pancasila adalah ...", "a": ["Kemerdekaan sebagai hasil perjuangan seluruh rakyat Indonesia", "Mengutamakan kepentingan umum daripada individu atau golongan", "Penerapan hak asasi manusia", "Pengambilan keputusan dengan musyawarah", "Memberi kesempatan setiap pemeluk agama untuk beribadah"], "k": "A", "e": "Latar belakang Wawasan Nusantara dilihat dari falsafah Pancasila meliputi penerapan HAM, toleransi beragama (memberi kesempatan beribadah), mengutamakan kepentingan umum, dan pengambilan keputusan dengan musyawarah. Kemerdekaan sebagai hasil perjuangan seluruh rakyat merupakan aspek historis."}, {"q": "Dalam hierarki paradigma sosial yang berkedudukan sebagai landasan idiil adalah ...", "a": ["GBHN", "UUD 1945", "Pancasila", "Pembukaan UUD 1945 alinea ke-4", "Ketahanan nasional"], "k": "C", "e": "Pancasila sebagai falsafah dan dasar negara berkedudukan sebagai landasan idiil dalam hierarki paradigma nasional maupun wawasan nusantara."}, {"q": "Asas keterbukaan dalam pelaksanaan pemerintahan daerah berarti ...", "a": ["Penyelenggaraan pemerintahan yang sama rata", "Penyelenggaraan pemerintah yang efektif tanpa menghabiskan banyak waktu dan tenaga", "Penyelenggaraan pemerintahan sesuai dengan kepentingan umum yang ada", "Penyelenggaraan pemerintahan harus tertib administrasi negara", "Penyelenggaraan pemerintahan harus transparan"], "k": "E", "e": "Asas keterbukaan dalam pelaksanaan pemerintahan daerah adalah asas yang membuka diri terhadap hak masyarakat untuk memperoleh informasi yang benar, jujur, dan tidak diskriminatif sehingga penyelenggaraan pemerintahan berjalan transparan."}, {"q": "Tari Dana-dana merupakan tari tradisional Indonesia yang berasal dari daerah ...", "a": ["Ternate", "Aceh", "Flores", "Gorontalo", "Nias"], "k": "D", "e": "Tari Dana-dana merupakan tarian pergaulan tradisional yang berasal dari daerah Gorontalo (dan berkembang pula di wilayah Melayu/Sulawesi)."}, {"q": "Kemajemukan masyarakat Indonesia secara sosio-historis terdiri atas berbagai suku bangsa yang dilatarbelakangi oleh ...", "a": ["Kontak sosial dan jumlah penduduk", "Keterbukaan budaya luar dan migrasi penduduk", "Isolasi geografis dan kepulauan", "Keragaman budaya dan potensi alam", "Perdagangan dan kekayaan alam"], "k": "B", "e": "Kemajemukan masyarakat Indonesia secara sosio-historis dilatarbelakangi oleh keterbukaan terhadap budaya luar (aspek sosiologis/perdagangan) dan migrasi penduduk nenek moyang (aspek historis)."}, {"q": "Berikut ini yang bukan merupakan wujud cinta pada tanah air dan bangsa adalah ...", "a": ["Menggunakan bahasa Indonesia yang baik dan benar", "Mengurangi impor produk agar devisa negara stabil", "Menggunakan produksi dalam negeri karena kualitasnya lebih baik", "Tidak melakukan hubungan dengan negara mana pun dan melakukan proteksi", "Mengenalkan kebudayaan Indonesia kepada wisatawan yang berkunjung di Indonesia"], "k": "D", "e": "Menutup diri dan tidak melakukan hubungan dengan negara mana pun bertentangan dengan prinsip politik luar negeri bebas aktif dan tata pergaulan internasional."}, {"q": "Tujuan wawasan nusantara adalah menghendaki adanya persatuan dan kesatuan dalam segenap aspek kehidupan, baik sosial maupun alamiah. Dari pernyataan tersebut, yang termasuk aspek alamiah adalah keadaan ...", "a": ["Ekonomi nasional", "Politik demokrasi", "Flora dan fauna", "Sosial dan budaya", "Keterampilan penduduk"], "k": "C", "e": "Aspek alamiah (Trigatra) meliputi letak geografis, keadaan dan kekayaan alam (termasuk flora dan fauna), serta keadaan dan kemampuan penduduk."}, {"q": "Dengan latar belakang budaya, sejarah, serta kondisi dan konstelasi geografi serta memperhatikan perkembangan lingkungan strategis maka arah pandang wawasan nusantara meliputi wawasan ke dalam dan ke luar. Pada pernyataan tersebut, yang dimaksud dengan wawasan ke dalam adalah ...", "a": ["Bangsa Indonesia dalam semua aspek kehidupan internasional harus berusaha untuk mengamankan kepentingan nasional dalam semua aspek kehidupan baik politik, ekonomi, dan sosial demi tercapainya tujuan nasional", "Bangsa Indonesia harus peka dan berusaha mencegah dan mengatasi sedini mungkin faktor-faktor penyebab timbulnya disintegrasi bangsa dan mengupayakan tetap terbinanya dan terpeliharanya persatuan dan kesatuan", "Bangsa Indonesia dalam semua aspek kehidupan internasional harus berusaha untuk mengamankan kepentingan nasional dalam semua aspek kehidupan baik politik, ekonomi, sosial-budaya, serta pertahanan dan keamanan demi tercapainya tujuan nasional", "Bangsa Indonesia harus peka dan berusaha mencegah dan mengatasi sedini mungkin faktor-faktor penyebab timbulnya persatuan bangsa dan mengupayakan tetap terbina dan terpeliharanya keanekaragaman bangsa Indonesia", "Ajaran yang diyakini kebenarannya oleh seluruh rakyat dengan tujuan agar tidak terjadi penyesatan dan penyimpangan dalam rangka mencapai dan mewujudkan tujuan nasional"], "k": "B", "e": "Wawasan ke dalam bertujuan menjamin perwujudan persatuan dan kesatuan segenap aspek kehidupan nasional serta mencegah dan mengatasi sedini mungkin faktor penyebab disintegrasi bangsa."}, {"q": "Rencana Pembangunan Jangka Panjang Nasional 2005–2025 ditetapkan dalam ...", "a": ["UU Nomor 17 tahun 2006", "UU Nomor 18 tahun 2006", "UU Nomor 17 tahun 2007", "UU Nomor 18 tahun 2007", "UU Nomor 17 tahun 2008"], "k": "C", "e": "Rencana Pembangunan Jangka Panjang Nasional (RPJPN) Tahun 2005–2025 ditetapkan melalui Undang-Undang Nomor 17 Tahun 2007."}, {"q": "Pengertian wawasan nusantara berdasarkan TAP MPR tahun 1993 dan tahun 1998 tentang Garis Besar Haluan Negara (GBHN) adalah ...", "a": ["Cara pandang bangsa Indonesia mengenai diri dan Indonesia sebagai negara maritim dengan keragaman budaya dan agama", "Cara pandang dan sikap bangsa Indonesia mengenai diri dan Indonesia yang bervariasi dan memiliki nilai bermasyarakat, berbangsa, dan bernegara untuk memperoleh tujuan nasional", "Cara pandang dan sikap bangsa Indonesia terhadap diri dan lingkungannya dengan mengutamakan persatuan dan kesatuan bangsa serta kesatuan wilayah dalam penyelenggaraan kehidupan bermasyarakat, berbangsa, dan bernegara untuk menggapai tujuan nasional", "Wawasan nusantara sebagai wawasan nasional bangsa Indonesia adalah ajaran yang diyakini kebenarannya oleh seluruh rakyat Indonesia agar tidak terjadi penyimpangan dalam perjuangan menggapai tujuan nasional", "Wawasan nusantara merupakan ketentuan-ketentuan atau kaidah dasar yang harus diciptakan, dipatuhi, dipelihara, dan ditaati agar setiap komponen pembentuk bangsa Indonesia terhadap kesepakatan bersama"], "k": "C", "e": "Berdasarkan TAP MPR Tahun 1993 dan 1998 tentang GBHN, Wawasan Nusantara adalah cara pandang dan sikap bangsa Indonesia mengenai diri dan lingkungannya dengan mengutamakan persatuan dan kesatuan bangsa serta kesatuan wilayah dalam penyelenggaraan kehidupan bermasyarakat, berbangsa, dan bernegara untuk mencapai tujuan nasional."}, {"q": "Berikut ini yang bukan merupakan paket Kebijakan Ekonomi jilid II yang disusun oleh Jokowi–Jusuf Kalla adalah ...", "a": ["Perampingan izin sektor kehutanan", "Insentif pengurangan pajak bunga deposito", "Insentif fasilitas di kawasan Pusat Logistik Berikat", "Pungutan PPN untuk alat transportasi", "Pengurusan Tax Allowance dan Tax Holiday lebih cepat"], "k": "D", "e": "Dalam Paket Kebijakan Ekonomi Jilid II justru diberikan insentif berupa pembebasan (tidak ada pungutan) PPN untuk alat transportasi tertentu, bukan pungutan PPN."}, {"q": "Fokus Kebijakan Ekonomi jilid 4 dari paket Kebijakan Ekonomi Nasional Jokowi–JK adalah ...", "a": ["Deregulasi dan debirokratisasi ketatanegaraan Indonesia", "Peningkatan investasi", "Perbaikan iklim usaha dan perizinan dan syarat berusaha di Indonesia", "Penegakan hukum dan kepastian usaha", "Upah buruh, kredit usaha rakyat, hingga pembiayaan ekspor"], "k": "E", "e": "Paket Kebijakan Ekonomi Jilid 4 berfokus pada formula penetapan upah minimum (upah buruh), perluasan Kredit Usaha Rakyat (KUR), serta pembiayaan ekspor (LPEI)."}, {"q": "Semua hak daerah yang diakui sebagai penambah nilai kekayaan bersih dalam periode tahun anggaran yang bersangkutan merupakan pengertian dari ...", "a": ["Pembiayaan daerah", "Pajak daerah", "Pendapatan daerah", "Dana alokasi umum daerah", "Pinjaman daerah"], "k": "C", "e": "Pendapatan daerah adalah semua hak daerah yang diakui sebagai penambah nilai kekayaan bersih dalam periode tahun anggaran yang bersangkutan."}, {"q": "Penetapan daya tarik wisata, kawasan strategis pariwisata, dan destinasi pariwisata merupakan pembagian urusan pemerintahan bidang pariwisata yang diserahkan pada ...", "a": ["Pemerintah pusat", "Pemerintah daerah provinsi", "Pemerintah daerah kabupaten", "Dinas pariwisata daerah", "Kementerian kebudayaan"], "k": "A", "e": "Penetapan daya tarik wisata nasional, kawasan strategis pariwisata nasional, dan destinasi pariwisata nasional merupakan kewenangan Pemerintah Pusat."}, {"q": "Berikut ini yang merupakan salah satu contoh dari penerapan kebijakan redistributif adalah ...", "a": ["Kebijakan larangan memiliki dan menggunakan senjata api", "Kebijakan pembuatan rumah sederhana", "Kebijakan tentang perlindungan keamanan, penyediaan jalan umum", "Kebijakan tentang pembebasan tanah untuk kepentingan umum", "Kebijakan pengadaan barang-barang/pelayanan untuk keperluan perorangan"], "k": "D", "e": "Kebijakan redistributif mengatur realokasi kekayaan, pendapatan, pemilikan, atau hak di antara kelompok masyarakat, seperti pembebasan tanah untuk kepentingan umum maupun subsidi bagi kelompok kurang mampu."}, {"q": "Fungsi anggaran daerah sebagai dasar untuk merealisasi pendapatan dan belanja pada tahun bersangkutan disebut dengan fungsi ...", "a": ["Otoritas", "Perencanaan", "Pengawasan", "Alokasi", "Distribusi"], "k": "A", "e": "Fungsi otoritas bermakna bahwa anggaran daerah menjadi dasar hukum dan pedoman untuk melaksanakan/merealisasikan pendapatan dan belanja pada tahun anggaran bersangkutan."}, {"q": "Berikut ini yang bukan termasuk pajak-pajak pusat yang dikelola oleh Direktorat Jenderal Pajak adalah ...", "a": ["PPN", "PPh", "Pajak Penjualan atas Barang Mewah", "Pajak Bumi dan Bangunan", "Bea Perolehan Hak Atas Tanah dan Bangunan"], "k": "E", "e": "Bea Perolehan Hak atas Tanah dan Bangunan (BPHTB) merupakan jenis pajak daerah yang dikelola oleh Pemerintah Kabupaten/Kota (sejak UU PDRD), bukan pajak pusat."}, {"q": "Perhatikan pernyataan-pernyataan berikut ini!\n1. Asas kepentingan bersama\n2. Asas kesejahteraan dan keamanan\n3. Asas kekeluargaan\n4. Asas keadilan\n5. Komprehensif integral\nDari pernyataan-pernyataan di atas, asas ketahanan nasional ditunjukkan oleh nomor ...", "a": ["1 dan 2", "1 dan 4", "2 dan 3", "2 dan 4", "4 dan 5"], "k": "C", "e": "Asas-asas Ketahanan Nasional Indonesia meliputi: (1) Asas kesejahteraan dan keamanan, (2) Asas komprehensif integral (menyeluruh terpadu), (3) Asas mawas ke dalam dan mawas ke luar, serta (4) Asas kekeluargaan. Jadi jawaban yang tepat adalah 2 dan 3."}, {"q": "Cara pandang dan sikap bangsa Indonesia mengenai diri serta lingkungannya selalu mengutamakan persatuan dan kesatuan bangsa dalam kehidupan bermasyarakat, berbangsa, dan bernegara merupakan bentuk wawasan nusantara sebagai ...", "a": ["Landasan konsepsi nasional", "Wawasan pembangunan", "Wawasan pertahanan dan keamanan", "Wawasan kewilayahan", "Wawasan nasional"], "k": "B", "e": "Wawasan nusantara sebagai wawasan pembangunan mempunyai arti cara pandang dan sikap bangsa Indonesia mengenai diri serta lingkungannya selalu mengutamakan persatuan dan kesatuan bangsa dalam kehidupan bermasyarakat, berbangsa, dan bernegara."}, {"q": "Pelimpahan wewenang dari pemerintah kepada gubernur yang dijadikan sebagai wakil pemerintah atau perangkat pusat daerah merupakan pengertian dari ...", "a": ["Desentralisasi", "Dekosentrasi", "Tugas pembantuan", "Otonomi daerah", "Sentralisasi"], "k": "B", "e": "Dekonsentrasi adalah pelimpahan sebagian urusan pemerintahan yang menjadi kewenangan Pemerintah Pusat kepada gubernur sebagai wakil Pemerintah Pusat, kepada instansi vertikal di wilayah tertentu, dan/atau kepada gubernur dan bupati/wali kota sebagai penanggung jawab urusan pemerintahan umum."}, {"q": "Berikut ini yang bukan merupakan fungsi Anggaran Pendapatan dan Belanja Daerah adalah ...", "a": ["Fungsi stabilitasi", "Fungsi otorisasi", "Fungsi alokasi", "Fungsi distribusi", "Fungsi regulatori"], "k": "E", "e": "Berdasarkan regulasi pengelolaan keuangan daerah, fungsi APBD meliputi: fungsi otorisasi, perencanaan, pengawasan, alokasi, distribusi, dan stabilisasi. Fungsi regulatori bukan merupakan fungsi APBD."}, {"q": "Berikut ini yang tidak termasuk ke dalam perangkat daerah provinsi adalah ...", "a": ["Sekretariat DPRD", "Inspektorat", "Dinas", "Badan", "Kecamatan"], "k": "E", "e": "Perangkat daerah provinsi terdiri atas Sekretariat Daerah, Sekretariat DPRD, Inspektorat, Dinas, dan Badan. Kecamatan merupakan perangkat daerah kabupaten/kota."}, {"q": "Mekanisme pergantian Presiden yang berlangsung secara periodik setiap lima tahun sekali diatur dalam UUD 1945 bab ...", "a": ["BAB I pasal 1 ayat 2", "BAB II pasal 2 ayat 2", "BAB III pasal 4 ayat 1", "BAB III pasal 7", "BAB IV pasal 18"], "k": "D", "e": "UUD 1945 BAB III Pasal 7 berbunyi: \"Presiden dan Wakil Presiden memegang jabatan selama lima tahun, dan sesudahnya dapat dipilih kembali dalam jabatan yang sama, hanya untuk satu kali masa jabatan.\""}, {"q": "Kewenangan daerah provinsi untuk mengelola sumber daya alam di laut berikut ini yang benar adalah ...", "a": ["Pengaturan administratif", "Pengaturan tata ruang", "Pemeliharaan keamanan di laut", "Mempertahankan kedaulatan negara", "Penetapan kawasan konservasi"], "k": "E", "e": "Berdasarkan UU No. 23 Tahun 2014 tentang Pemerintahan Daerah, kewenangan daerah provinsi untuk mengelola sumber daya alam di laut meliputi eksplorasi, eksploitasi, konservasi (penetapan kawasan konservasi), dan pengelolaan kekayaan laut di luar minyak dan gas bumi."}, {"q": "Pemberian diskon pemakaian listrik tengah malam yang diterapkan oleh PLN merupakan salah satu contoh kebijakan fiskal yang dilakukan oleh Jokowi–JK dalam bidang ...", "a": ["Ekonomi", "Sosial", "Politik", "Kesejahteraan umum", "Sosial-ekonomi"], "k": "A", "e": "Penurunan/diskon tarif listrik merupakan bagian dari Paket Kebijakan Ekonomi Tahap III pemerintahan Jokowi–JK untuk mendorong daya saing industri dan efisiensi biaya produksi."}, {"q": "Perhatikan pernyataan berikut ini!\n1. Pemberdayaan perempuan dan pelindungan anak\n2. Lingkungan hidup\n3. Administrasi kependudukan dan pencatatan sipil\n4. Pekerjaan umum dan penataan ruang\n5. Perumahan rakyat dan kawasan permukiman\nDari pernyataan-pernyataan di atas yang bukan termasuk Urusan Pemerintahan Wajib yang tidak berkaitan dengan Pelayanan Dasar ditunjukkan oleh nomor ...", "a": ["1 dan 2", "2 dan 3", "3 dan 4", "4 dan 5", "2 dan 5"], "k": "D", "e": "Berdasarkan UU No. 23 Tahun 2014 Pasal 12, Pekerjaan umum dan penataan ruang (4) serta Perumahan rakyat dan kawasan permukiman (5) termasuk Urusan Pemerintahan Wajib yang BERKAITAN dengan Pelayanan Dasar."}, {"q": "Visi pembangunan nasional 2005–2025 adalah ...", "a": ["Indonesia yang mandiri, maju, dan visioner", "Indonesia yang mandiri, maju, adil, dan makmur", "Indonesia yang mandiri, adil, dan makmur", "Indonesia yang mandiri, maju, adil, dan sejahtera", "Indonesia yang kuat, adil, makmur, dan sejahtera"], "k": "B", "e": "Visi pembangunan nasional tahun 2005–2025 sesuai UU No. 17 Tahun 2007 tentang RPJPN adalah: \"Indonesia yang Mandiri, Maju, Adil, dan Makmur\"."}, {"q": "Manakah dari pernyataan berikut ini yang bukan merupakan faktor dominan yang menggerakkan dan memanfaatkan modal dasar pembangunan untuk mencapai tujuan pembangunan nasional ...", "a": ["Faktor sumber daya manusia", "Faktor geografis", "Faktor klimatologis", "Faktor flora dan fauna", "Faktor kemungkinan pengembangan"], "k": "A", "e": "Faktor-faktor dominan yang menggerakkan dan memanfaatkan modal dasar pembangunan meliputi: (a) faktor demografis dan sosial budaya, (b) faktor geografis, hidrografis, geologis, dan topografis, (c) faktor klimatologis, (d) faktor flora dan fauna, serta (e) faktor kemungkinan pengembangan."}, {"q": "Peraturan Presiden RI No. 5 tahun 2010 mengatur tentang ...", "a": ["Rencana Pembangunan Jangka Menengah Nasional 2010–2014", "Rencana Pembangunan Jangka Pendek Nasional 2010–2014", "Rencana Pembangunan Jangka Panjang Nasional 2010–2014", "Rencana Pembangunan Daerah 2010–2014", "Rencana Pembangunan Nasional 2010–2014"], "k": "A", "e": "Peraturan Presiden RI Nomor 5 Tahun 2010 mengatur tentang Rencana Pembangunan Jangka Menengah Nasional (RPJMN) Tahun 2010–2014."}, {"q": "Strategi dan arah kebijakan pembangunan kewilayahan sesuai RPJPN tahun 2005–2025 adalah sebagai berikut, kecuali ...", "a": ["Mendorong percepatan pembangunan daerah tertinggal, kawasan strategis dan cepat tumbuh, kawasan perbatasan, kawasan terdepan, kawasan terluar, dan daerah rawan bencana", "Meningkatkan keterkaitan antarwilayah melalui peningkatan perdagangan antarpulau untuk mendukung perekonomian domestik", "Mendorong pengembangan wilayah laut dan sektor-sektor kelautan", "Mendorong pertumbuhan wilayah-wilayah potensial di Jawa-Bali dan Sumatera", "Meningkatnya daya saing daerah melalui pengembangan sektor-sektor unggulan di tiap wilayah"], "k": "D", "e": "Arah kebijakan pembangunan kewilayahan sesuai RPJPN 2005–2025 adalah mendorong pertumbuhan wilayah-wilayah potensial di LUAR Jawa-Bali dan Sumatera untuk mengurangi kesenjangan antarwilayah."}, {"q": "Pelaksanaan Demand Side Management melalui peningkatan efisiensi pemanfaatan listrik, penerapan standar, dan pengendalian pemakaian energi pada dasarnya bertujuan untuk ...", "a": ["Peningkatan teknologi energi", "Peningkatan upaya penunjang energi nasional", "Peningkatan kualitas jasa penunjang energi nasional", "Peningkatan efisiensi energi", "Peningkatan penggunaan energi"], "k": "D", "e": "Program Demand Side Management (DSM) bertujuan meningkatkan efisiensi energi di sisi pengguna akhir guna menekan pemborosan dan menunda kebutuhan pembangunan pembangkit listrik baru."}, {"q": "Pengaruh kemajemukan masyarakat terhadap kehidupan sosial menghasilkan dua proses, yaitu ...", "a": ["Persatuan dan kesatuan", "Konflik dan integrasi", "Interseksi dan konsolidasi", "Asimilasi dan akomodasi", "Konflik dan persatuan"], "k": "B", "e": "Pengaruh kemajemukan masyarakat terhadap kehidupan sosial menghasilkan dua proses sosial yang saling berlawanan tetapi senantiasa terjadi, yaitu konflik dan integrasi."}, {"q": "Pandangan geopolitik Indonesia dalam lingkup tanah air Indonesia sebagai satu kesatuan yang meliputi seluruh wilayah dan segenap kekuatan negara merupakan pengertian fungsi wawasan nusantara dalam bidang ...", "a": ["Politik", "Ekonomi", "Sosial-budaya", "Pertahanan-keamanan", "Kewilayahan"], "k": "D", "e": "Wawasan nusantara sebagai wawasan pertahanan dan keamanan negara merupakan pandangan geopolitik Indonesia dalam lingkup tanah air Indonesia sebagai satu kesatuan yang meliputi seluruh wilayah dan segenap kekuatan negara."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 50 * 60; // 50 menit untuk 50 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 175;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI AMBANG BATAS (PASSING GRADE ≥ 175)' : '✕ BELUM MEMENUHI AMBANG BATAS (PASSING GRADE < 175)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>
