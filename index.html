@@ -189,7 +189,6 @@
       box-shadow: 0 12px 28px rgba(29, 99, 184, 0.18);
     }
 
-    /* Efek dekorasi lingkaran halus di background banner */
     .hero-banner::before {
       content: "";
       position: absolute;
@@ -237,24 +236,6 @@
       margin-bottom: 18px;
     }
 
-    .hero-highlights {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .highlight-chip {
-      background: rgba(0, 0, 0, 0.18);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Bingkai Logo di Kanan Banner */
     .hero-logo-box {
       width: 118px;
       height: 118px;
@@ -434,6 +415,17 @@
     .detail-header p {
       font-size: 0.9rem;
       color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .tier-note {
+      margin-top: 12px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
     .item-grid {
@@ -450,17 +442,52 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      background: #fff;
+    }
+
+    .sub-card.is-exclusive {
+      border-color: #fde68a;
+      background: #fffdf7;
+    }
+
+    .sub-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
     }
 
     .sub-card h4 {
       font-size: 0.92rem;
       font-weight: 700;
-      margin-bottom: 3px;
+      margin: 0;
     }
 
-    .sub-card span {
+    .sub-card span.sub-tema {
       font-size: 0.8rem;
       color: var(--text-muted);
+    }
+
+    .tier-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .tier-free {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .tier-pro {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
     }
 
     .btn-blue {
@@ -477,6 +504,15 @@
 
     .btn-blue:hover {
       background: var(--primary-hover);
+    }
+
+    .btn-pro {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .btn-pro:hover {
+      background: #b45309;
     }
 
     /* RESPONSIF */
@@ -530,7 +566,6 @@
   <!-- SIDEBAR KIRI -->
   <aside class="sidebar" id="sidebar">
     <div class="brand" onclick="openPage('dashboard')">
-      <!-- Ganti logo.png dengan nama file logomu -->
       <img src="logo.png" alt="Logo Seputar PPKn" onerror="this.style.display='none'">
       <span>Seputar PPKn</span>
     </div>
@@ -587,9 +622,8 @@
            TAMPILAN 1: DASHBOARD UTAMA
            ========================================== -->
       <section id="page-dashboard" class="detail-view active">
-        <!-- HERO BANNER YANG SUDAH DIPOLES -->
         <div class="hero-banner">
-         <div class="hero-content">
+          <div class="hero-content">
             <div class="hero-pill">
               <i data-lucide="sparkles" size="14"></i> Portal Belajar Mandiri CPNS
             </div>
@@ -597,7 +631,6 @@
             <p>Platform belajar mandiri untuk persiapan seleksi CPNS. Silakan pilih menu di bawah ini untuk mengakses bahan bacaan esensial, dokumen referensi, dan latihan simulasi CAT.</p>
           </div>
 
-          <!-- SLOT LOGO KAMU -->
           <div class="hero-logo-box">
             <img src="logo.jpeg" alt="Logo Seputar PPKn" onerror="this.style.display='none'; document.getElementById('fallback-text').style.display='block';">
             <span id="fallback-text" class="logo-fallback">SP</span>
@@ -651,7 +684,7 @@
                 <div class="card-icon"><i data-lucide="file-check-2" size="24"></i></div>
               </div>
               <h3>Simulasi CAT TWK</h3>
-              <p>paket latihan tryout berbasis CAT.</p>
+              <p>15 paket latihan tryout berbasis CAT (Paket 01–05 Gratis, Paket 06–15 Eksklusif).</p>
             </div>
             <div class="card-action">Lihat Paket <i data-lucide="arrow-right" size="16"></i></div>
           </div>
@@ -693,6 +726,12 @@
           <div class="detail-header">
             <h2>Simulasi CAT TWK</h2>
             <p>Pilih salah satu paket simulasi di bawah ini untuk langsung memulai ujian CAT.</p>
+            <div class="tier-note">
+              <span class="tier-badge tier-free">Gratis</span>
+              <span>Paket 01–05 bisa langsung dikerjakan tanpa kode.</span>
+              <span class="tier-badge tier-pro" style="margin-left: 6px;">Eksklusif</span>
+              <span>Paket 06–15 menggunakan kode akses eksklusif.</span>
+            </div>
           </div>
           <div class="item-grid" id="simulasi-list"></div>
         </div>
@@ -705,29 +744,41 @@
     lucide.createIcons();
 
     const paketCAT = [
-      { no: "01", judul: "Simulasi CAT TWK — Paket 01", tema: "Bhinneka Tunggal Ika 1 (50 Soal)", link: "paket1.html" },
-      { no: "02", judul: "Simulasi CAT TWK — Paket 02", tema: "Demokrasi Indonesia (30 Soal)", link: "paket2.html" },
-      { no: "03", judul: "Simulasi CAT TWK — Paket 03", tema: "Sejarah Indonesia dan Dunia (30 Soal)", link: "paket3.html" },
-      { no: "04", judul: "Simulasi CAT TWK — Paket 04", tema: "UUD NRI Tahun 1945 (50 Soal)", link: "paket4.html" },
-      { no: "05", judul: "Simulasi CAT TWK — Paket 05", tema: "NKRI 1 (50 Soal)", link: "paket5.html" },
-      { no: "06", judul: "Simulasi CAT TWK — Paket 06", tema: "Butir Pengamalan Pancasila (50 Soal)", link: "paket6.html" },
-      { no: "07", judul: "Simulasi CAT TWK — Paket 07", tema: "NKRI 2 (50 Soal)", link: "paket7.html" },
-      { no: "08", judul: "Simulasi CAT TWK — Paket 08", tema: "Bhinneka Tunggal Ika 2 (50 Soal)", link: "paket8.html" },
-      { no: "09", judul: "Simulasi CAT TWK — Paket 09", tema: "Konstitusi dan UUD NRI Tahun 1945 (50 Soal)", link: "paket9.html" },
-      { no: "10", judul: "Simulasi CAT TWK — Paket 10", tema: "Tata Negara (50 Soal)", link: "paket10.html" },
-      { no: "11", judul: "Simulasi CAT TWK — Paket 11", tema: "Pancasila (50 Soal)", link: "paket11.html" },
-      { no: "12", judul: "Simulasi CAT TWK — Paket 12", tema: "Wawasan Kebangsaan (50 Soal)", link: "paket12.html" }
+      { no: "01", judul: "Simulasi CAT TWK — Paket 01", tema: "Bhinneka Tunggal Ika 1 (50 Soal)", link: "paket1.html", eksklusif: false },
+      { no: "02", judul: "Simulasi CAT TWK — Paket 02", tema: "Demokrasi Indonesia (30 Soal)", link: "paket2.html", eksklusif: false },
+      { no: "03", judul: "Simulasi CAT TWK — Paket 03", tema: "Sejarah Indonesia dan Dunia (30 Soal)", link: "paket3.html", eksklusif: false },
+      { no: "04", judul: "Simulasi CAT TWK — Paket 04", tema: "UUD NRI Tahun 1945 (50 Soal)", link: "paket4.html", eksklusif: false },
+      { no: "05", judul: "Simulasi CAT TWK — Paket 05", tema: "NKRI 1 (50 Soal)", link: "paket5.html", eksklusif: false },
+      { no: "06", judul: "Simulasi CAT TWK — Paket 06", tema: "Butir Pengamalan Pancasila (50 Soal)", link: "paket6.html", eksklusif: true },
+      { no: "07", judul: "Simulasi CAT TWK — Paket 07", tema: "NKRI 2 (50 Soal)", link: "paket7.html", eksklusif: true },
+      { no: "08", judul: "Simulasi CAT TWK — Paket 08", tema: "Bhinneka Tunggal Ika 2 (50 Soal)", link: "paket8.html", eksklusif: true },
+      { no: "09", judul: "Simulasi CAT TWK — Paket 09", tema: "Konstitusi dan UUD NRI Tahun 1945 (50 Soal)", link: "paket9.html", eksklusif: true },
+      { no: "10", judul: "Simulasi CAT TWK — Paket 10", tema: "Tata Negara (50 Soal)", link: "paket10.html", eksklusif: true },
+      { no: "11", judul: "Simulasi CAT TWK — Paket 11", tema: "Pancasila (50 Soal)", link: "paket11.html", eksklusif: true },
+      { no: "12", judul: "Simulasi CAT TWK — Paket 12", tema: "Empat Konsensus Kebangsaan / Pilar Negara (50 Soal)", link: "paket12.html", eksklusif: true },
+      { no: "13", judul: "Simulasi CAT TWK — Paket 13", tema: "Bela Negara (50 Soal)", link: "paket13.html", eksklusif: true },
+      { no: "14", judul: "Simulasi CAT TWK — Paket 14", tema: "Integritas (50 Soal)", link: "paket14.html", eksklusif: true },
+      { no: "15", judul: "Simulasi CAT TWK — Paket 15", tema: "Nasionalisme (50 Soal)", link: "paket15.html", eksklusif: true }
     ];
 
     const simulasiList = document.getElementById("simulasi-list");
     paketCAT.forEach(p => {
+      const badgeHtml = p.eksklusif
+        ? `<span class="tier-badge tier-pro">Eksklusif</span>`
+        : `<span class="tier-badge tier-free">Gratis</span>`;
+      const btnClass = p.eksklusif ? "btn-blue btn-pro" : "btn-blue";
+      const btnText = p.eksklusif ? "Buka Paket" : "Mulai Tes";
+
       simulasiList.innerHTML += `
-        <div class="sub-card">
+        <div class="sub-card ${p.eksklusif ? 'is-exclusive' : ''}">
           <div>
-            <h4>${p.judul}</h4>
-            <span>${p.tema}</span>
+            <div class="sub-title-row">
+              <h4>${p.judul}</h4>
+              ${badgeHtml}
+            </div>
+            <span class="sub-tema">${p.tema}</span>
           </div>
-          <a href="${p.link}" target="_blank" class="btn-blue">Mulai Tes</a>
+          <a href="${p.link}" target="_blank" class="${btnClass}">${btnText}</a>
         </div>
       `;
     });
