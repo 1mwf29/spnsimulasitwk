@@ -494,6 +494,50 @@
 </head>
 <body>
 
+<!-- MULAI KODE LAYAR KUNCI -->
+<div id="gate-overlay" style="position:fixed; inset:0; background:rgba(15,23,42,0.92); backdrop-filter:blur(6px); z-index:99999; display:flex; align-items:center; justify-content:center; padding:16px; font-family:sans-serif;">
+  <div style="background:#ffffff; max-width:400px; width:100%; border-radius:16px; padding:28px 24px; text-align:center; box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+    <div style="width:54px; height:54px; background:#e8f1fb; color:#1d63b8; border-radius:14px; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:24px;">🔒</div>
+    <h3 style="font-size:1.2rem; font-weight:800; color:#1e293b; margin-bottom:6px;">Akses Paket Eksklusif</h3>
+    <p style="font-size:0.86rem; color:#64748b; line-height:1.5; margin-bottom:18px;">Masukkan kode akses untuk membuka seluruh paket tryout eksklusif Seputar PPKn.</p>
+    
+    <input type="text" id="input-kode-akses" placeholder="Ketik kode akses..." style="width:100%; padding:12px 14px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:0.95rem; text-align:center; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; outline:none;" onkeyup="if(event.key==='Enter') cekKodeAkses()">
+    
+    <div id="pesan-error" style="color:#dc2626; font-size:0.8rem; font-weight:600; margin-bottom:12px; display:none;">Kode akses salah! Silakan cek kembali.</div>
+    
+    <button onclick="cekKodeAkses()" style="width:100%; background:#1d63b8; color:#ffffff; border:none; padding:12px; border-radius:10px; font-size:0.92rem; font-weight:700; cursor:pointer; margin-bottom:14px;">Buka Paket Soal</button>
+    
+    <div style="border-top:1px solid #e2e8f0; padding-top:14px; font-size:0.82rem; color:#64748b;">
+      Belum punya kode akses? <br>
+      <a href="https://sociabuzz.com/wibyfernanda/tribe" target="_blank" style="color:#1d63b8; font-weight:700; text-decoration:none; display:inline-block; margin-top:4px;">Dapatkan Akses Eksklusif di Sini →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KODE_RAHASIA = "TWKPRO26"; 
+  const KUNCI_STORAGE = "akses_eksklusif_twk_v1";
+
+  (function() {
+    if (localStorage.getItem(KUNCI_STORAGE) === KODE_RAHASIA) {
+      document.getElementById("gate-overlay").style.display = "none";
+    }
+  })();
+
+  function cekKodeAkses() {
+    const input = document.getElementById("input-kode-akses").value.trim().toUpperCase();
+    const errorMsg = document.getElementById("pesan-error");
+
+    if (input === KODE_RAHASIA) {
+      localStorage.setItem(KUNCI_STORAGE, KODE_RAHASIA);
+      document.getElementById("gate-overlay").style.display = "none";
+    } else {
+      errorMsg.style.display = "block";
+    }
+  }
+</script>
+<!-- SELESAI KODE LAYAR KUNCI -->
+
 <header class="hero">
   <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
   <h1>Simulasi CAT TWK CPNS</h1>
