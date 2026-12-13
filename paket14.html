@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes Integritas (50 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Integritas — Penalaran, Studi Kasus &amp; Konseptual (50 Soal)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>50 soal pilihan ganda berbasis penalaran, studi kasus HOTS, dan pemahaman konseptual</b> dari materi <i>Subtes Integritas</i>—mencakup keselarasan antara pikiran, perkataan, sikap, dan tindakan berdasarkan prinsip kejujuran, tanggung jawab &amp; akuntabilitas, konsistensi &amp; kedisiplinan aturan, keteguhan moral menolak gratifikasi serta benturan kepentingan, dan komitmen mengutamakan kepentingan bangsa dan negara.</p>
+        <div class="badge-info">
+          <span class="pill">50 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 50 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Target Skor: ≥ 175 (70%)</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 250 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/50</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">50:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 50 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 50</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 250 Poin • Target Ambang Batas: 175)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (50)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Dalam penyusunan laporan evaluasi kinerja triwulanan di unit kerja, seorang staf menemukan adanya ketidaksesuaian antara data capaian lapangan dengan target indikator kinerja utama yang telah dijanjikan pimpinan. Rekan kerjanya menyarankan agar angka capaian disesuaikan sedikit supaya unit kerja tetap memperoleh predikat terbaik dan tidak mendapat teguran dari inspektorat. Sikap yang paling mencerminkan nilai integritas adalah...", "a": ["Menyajikan data capaian apa adanya disertai analisis kendala objektif dan rekomendasi perbaikan terukur agar evaluasi kebijakan berjalan jujur dan akuntabel", "Menunda pengiriman laporan evaluasi hingga seluruh kegiatan lapangan selesai dilaksanakan supaya data yang disajikan terlihat lebih optimal", "Menyesuaikan angka capaian dalam batas toleransi wajar sambil menyusun rencana percepatan kerja di triwulan berikutnya agar target tahunan tetap tercapai", "Menyerahkan sepenuhnya penyusunan angka akhir kepada ketua tim sebagai bentuk loyalitas dan penghormatan terhadap hierarki pengambilan keputusan", "Mencantumkan angka sesuai target pada ringkasan eksekutif namun melampirkan catatan kendala lapangan pada bagian lampiran teknis"], "k": "A", "e": "Integritas menuntut keselarasan antara fakta lapangan, pikiran, perkataan, dan laporan tertulis berdasarkan prinsip kejujuran, bukan memanipulasi data demi citra kinerja."}, {"q": "Seorang aparatur pengelola anggaran perjalanan dinas mendapati bahwa tiket transportasi dan akomodasi yang dipesan melalui agen resmi memberikan selisih pengembalian dana tunai (*cashback*) ke rekening pribadinya karena transaksi dilakukan menggunakan kartu pribadinya terlebih dahulu sebelum diganti kantor. Tindakan yang paling mencerminkan kejujuran dan integritas ASN adalah...", "a": ["Membagikan selisih dana tersebut kepada rekan tim yang ikut dalam perjalanan dinas sebagai bentuk kebersamaan dan transparansi internal", "Mengembalikan seluruh selisih dana pengembalian tersebut ke kas negara atau bendahara pengeluaran sesuai bukti transaksi riil yang dibayarkan", "Melaporkan nilai kuitansi awal sesuai pagu anggaran karena selisih pengembalian berasal dari program promosi penyedia jasa komersial", "Menyimpan selisih dana tersebut sebagai kompensasi atas biaya administrasi dan penggunaan limit kartu pribadi selama menunggu pencairan kantor", "Menggunakan selisih dana tersebut untuk membeli perlengkapan alat tulis kantor bersama agar tetap bermanfaat bagi operasional unit kerja"], "k": "B", "e": "Prinsip kejujuran dalam pengelolaan keuangan negara mengharuskan pertanggungjawaban sesuai biaya riil (*at cost*); setiap selisih atau pengembalian dana merupakan hak negara."}, {"q": "Dalam sebuah diskusi publik, seorang pejabat instansi menyampaikan komitmen kuat terhadap gerakan penghematan energi dan kertas di lingkungan pemerintahan. Namun, di ruang kerjanya sendiri ia masih sering mencetak ulang dokumen draf puluhan halaman berkali-kali dan membiarkan pendingin ruangan menyala sepanjang malam. Fenomena ini menunjukkan lemahnya aspek integritas berupa...", "a": ["Belum tersedianya sanksi administratif yang mengatur pembatasan penggunaan alat tulis kantor bagi pejabat struktural", "Kurangnya pemahaman teknis mengenai tata cara pengoperasian perangkat teknologi perkantoran ramah lingkungan", "Ketidakselarasan antara perkataan di ruang publik dengan perilaku nyata sehari-hari yang merusak keteladanan moral", "Lemahnya pengawasan bagian rumah tangga kantor dalam mengatur jadwal pemeliharaan fasilitas gedung instansi", "Tingginya beban kerja administratif yang menuntut pejabat memeriksa setiap draf dokumen secara fisik"], "k": "C", "e": "Inti definisi integritas adalah kesatuan utuh antara pikiran, perkataan, sikap, dan tindakan (*walk the talk*) tanpa standar ganda."}, {"q": "Saat mengikuti seleksi promosi jabatan pimpinan tinggi, seorang peserta diminta mengisi formulir rekam jejak pengalaman manajerial. Ia sempat memimpin sebuah proyek strategis selama empat bulan sebelum dipindahtugaskan, sementara syarat administratif mencantumkan pengalaman memimpin proyek minimal enam bulan. Sikap berintegritas yang seharusnya ditunjukkan peserta tersebut adalah...", "a": ["Mengganti nama jabatan dalam formulir agar terlihat setara dengan persyaratan manajerial yang ditetapkan panitia seleksi", "Mencantumkan pengalaman tersebut tanpa menuliskan durasi bulan secara spesifik agar tetap lolos tahap verifikasi berkas administrasi", "Membulatkan masa penugasan menjadi enam bulan karena tahapan perencanaan proyek telah ia ikuti sejak dua bulan sebelum surat keputusan terbit", "Menuliskan masa penugasan secara jujur selama empat bulan sesuai surat keputusan resmi dan menyerahkan penilaian kelayakan sepenuhnya kepada panitia seleksi", "Meminta mantan atasannya menerbitkan surat keterangan tambahan yang menyatakan ia tetap membina proyek tersebut setelah pindah tugas"], "k": "D", "e": "Kejujuran administratif dalam proses seleksi jabatan merupakan ujian awal integritas; memanipulasi data demi lolos syarat melanggar prinsip keteguhan moral."}, {"q": "Seorang pegawai secara tidak sengaja melakukan kesalahan input formula pada dokumen perhitungan alokasi bantuan sosial sehingga terdapat selisih nominal pada beberapa penerima, meskipun berkas tersebut sudah ditandatangani oleh atasan. Tindakan yang paling mencerminkan kejujuran dan tanggung jawab adalah...", "a": ["Menunggu hingga proses penyaluran selesai lalu melakukan penyesuaian selisih nominal pada periode pencairan bantuan berikutnya", "Menyampaikan bahwa kesalahan terjadi akibat gangguan sistem aplikasi agar reputasi ketelitian kerja tetap terjaga", "Membiarkan dokumen tersebut berjalan karena telah melewati proses verifikasi dan penandatanganan berjenjang oleh pimpinan", "Memperbaiki angka di sistem secara diam-diam tanpa memberitahu atasan agar tidak menimbulkan kepanikan di bagian keuangan", "Segera melaporkan kekeliruan tersebut kepada atasan disertai draf revisi perhitungan yang benar sebelum dana disalurkan kepada masyarakat"], "k": "E", "e": "Integritas terlihat dari keberanian mengakui kekeliruan secara jujur dan segera memperbaikinya sebelum merugikan masyarakat maupun negara."}, {"q": "Dalam budaya kerja birokrasi, sering dijumpai fenomena 'asal bapak senang' (ABS), yaitu kecenderungan bawahan hanya melaporkan informasi keberhasilan dan menyembunyikan masalah serius di lapangan agar pimpinan tidak kecewa. Mengapa budaya ABS bertentangan dengan nilai integritas?", "a": ["Karena mengorbankan kejujuran faktual demi menyenangkan atasan, sehingga menghambat pengambilan keputusan yang tepat bagi kepentingan publik", "Karena membuat beban kerja staf administrasi menjadi lebih berat dalam menyusun ringkasan laporan berkala", "Karena mengurangi frekuensi rapat koordinasi formal antara pejabat struktural dengan pelaksana teknis di lapangan", "Karena menimbulkan persaingan tidak sehat antarunit kerja dalam menampilkan inovasi pelayanan publik", "Karena berpotensi memperlambat proses pencairan tunjangan kinerja apabila target serapan anggaran belum tercapai"], "k": "A", "e": "Integritas menuntut keberanian menyampaikan kebenaran secara objektif kepada pimpinan demi kebaikan organisasi dan pelayanan negara, bukan manipulasi informasi."}, {"q": "Seorang dosen sekaligus peneliti di perguruan tinggi negeri menemukan bahwa data uji coba lapangan pada penelitian yang didanai negara tidak sepenuhnya mendukung hipotesis awal yang ia publikasikan dalam seminar nasional sebelumnya. Sikap akademik yang paling berintegritas adalah...", "a": ["Menyimpan data mentah lapangan secara tertutup dan hanya menampilkan grafik ringkasan umum dalam laporan pertanggungjawaban", "Memublikasikan hasil temuan lapangan secara jujur apa adanya sekaligus merevisi kesimpulan ilmiah sebelumnya sebagai bagian dari pertanggungjawaban kebenaran", "Mengalihkan fokus kesimpulan penelitian pada aspek lain yang tidak berkaitan langsung dengan hipotesis yang diuji", "Menunda publikasi laporan akhir penelitian hingga ditemukan metode pengujian baru yang dapat membuktikan hipotesis semula", "Menyaring hanya sampel data lapangan yang sesuai dengan hipotesis awal agar konsistensi publikasi ilmiah tetap terjaga"], "k": "B", "e": "Integritas keilmuan menempatkan kejujuran terhadap data dan kebenaran di atas gengsi pribadi atau ekspektasi awal."}, {"q": "Ketika bertugas menjaga ruang ujian seleksi masuk perguruan tinggi atau aparatur negara, seorang pengawas melihat peserta yang merupakan anak dari sahabat dekatnya tampak kebingungan dan memberi isyarat meminta petunjuk jawaban. Tindakan yang paling selaras dengan nilai integritas adalah...", "a": ["Meminta pengawas lain bertukar posisi jaga di area tersebut agar terhindar dari potensi benturan kepentingan secara pribadi", "Memberikan petunjuk umum mengenai cara membaca soal secara perlahan agar peserta tersebut dapat kembali tenang mengerjakan ujian", "Tetap menjaga sikap profesional dengan tidak memberikan bantuan apa pun serta memastikan seluruh peserta mengikuti aturan ujian secara setara", "Membiarkan peserta tersebut melihat catatan kecilnya selama tidak mengganggu ketertiban peserta di kursi sebelahnya", "Menegur peserta tersebut dengan suara keras di depan peserta lain sebagai bukti bahwa pengawas bersikap sangat tegas"], "k": "C", "e": "Keselarasan antara tugas pengawasan dan kejujuran menuntut perlakuan adil bagi seluruh peserta tanpa memberi keistimewaan kepada kerabat atau kenalan."}, {"q": "Seorang pegawai diberi kepercayaan mengelola aset kendaraan dinas operasional untuk keperluan tugas lapangan. Pada akhir pekan, keluarganya mengajak berwisata ke luar kota menggunakan kendaraan dinas tersebut dengan alasan menghemat biaya transportasi keluarga dan bahan bakar akan diisi menggunakan uang pribadi. Sikap yang paling mencerminkan integritas adalah...", "a": ["Menggunakan kendaraan dinas tersebut sambil menyempatkan diri meninjau lokasi kerja di kota tujuan agar tetap memiliki unsur kedinasan", "Menggunakan kendaraan dinas tersebut dengan melepas pelat nomor dinas sementara waktu agar tidak menimbulkan sorotan masyarakat", "Meminjamkan kendaraan dinas tersebut kepada anggota keluarga lain yang lebih membutuhkan selama akhir pekan tidak digunakan kantor", "Menolak menggunakan kendaraan dinas untuk kepentingan wisata keluarga karena fasilitas negara hanya diperuntukannya bagi pelaksanaan tugas kedinasan", "Menggunakan kendaraan dinas tersebut setelah meminta izin secara lisan kepada petugas keamanan kantor dan mengisi penuh bahan bakarnya"], "k": "D", "e": "Integritas pengelolaan aset negara menuntut pemisahan tegas antara fasilitas kedinasan dan kepentingan pribadi/keluarga."}, {"q": "Dalam rapat evaluasi proyek pengadaan barang, seorang rekan kerja meminta Anda menandatangani berita acara serah terima pekerjaan meskipun sebagian perangkat lunak masih dalam tahap penyempurnaan teknis, dengan janji vendor akan menyelesaikannya minggu depan sebelum pemeriksaan audit. Sikap yang paling berintegritas adalah...", "a": ["Menandatangani berita acara dengan memberikan catatan kecil di halaman terakhir mengenai bagian pekerjaan yang belum selesai", "Menandatangani berita acara agar pencairan anggaran akhir tahun tidak hangus sambil memantau penyelesaian teknis setiap hari", "Meminta rekan kerja lain yang menandatangani berita acara tersebut sementara Anda bertugas menyusun dokumentasi pendukungnya", "Menandatangani berita acara tersebut dengan membuat surat perjanjian internal di bawah tangan bersama pihak vendor sebagai jaminan", "Menolak menandatangani berita acara sebelum seluruh spesifikasi pekerjaan benar-benar selesai dan teruji sesuai kontrak"], "k": "E", "e": "Tanda tangan pejabat/pegawai pada dokumen negara adalah bentuk pertanggungjawaban kebenaran fakta; menandatangani dokumen yang belum sesuai realitas melanggar prinsip kejujuran."}, {"q": "Sebuah sistem aplikasi layanan publik mengalami gangguan teknis tepat pada hari terakhir batas waktu pendaftaran bantuan modal usaha mikro, sehingga puluhan warga belum dapat mengunggah berkas. Sebagai penanggung jawab layanan tersebut, tindakan yang paling mencerminkan tanggung jawab berintegritas adalah...", "a": ["Segera membuka mekanisme penerimaan berkas manual sementara, berkoordinasi dengan tim teknis untuk pemulihan sistem, dan mengumumkan perpanjangan waktu secara transparan", "Menerima berkas secara selektif hanya bagi warga yang datang paling pagi sebelum gangguan sistem terjadi di kantor layanan", "Meminta warga mengirimkan berkas melalui pesan pribadi petugas tanpa tanda terima resmi agar dapat diinput saat sistem pulih", "Menjelaskan kepada warga bahwa gangguan server pusat berada di luar kewenangan unit layanan daerah sehingga petugas tidak dapat berbuat banyak", "Menutup loket pendaftaran sesuai jadwal otomatis sistem sambil menyarankan warga mendaftar kembali pada gelombang tahun berikutnya"], "k": "A", "e": "Tanggung jawab berintegritas berarti tidak bersembunyi di balik kendala teknis untuk melepaskan kewajiban melayani masyarakat, melainkan menghadirkan solusi akuntabel."}, {"q": "Dalam pengerjaan proyek tim lintas bidang, terjadi keterlambatan penyerahan dokumen kajian akibat kurang telitinya salah satu anggota tim yang sedang mengalami masalah keluarga. Saat pimpinan meminta pertanggungjawaban dalam rapat evaluasi, sikap ketua tim yang paling berintegritas adalah...", "a": ["Menyerahkan draf kajian yang belum lengkap kepada pimpinan agar tenggat waktu administratif tetap terpenuhi tepat hari", "Mengambil tanggung jawab penuh atas keterlambatan tim di hadapan pimpinan, memaparkan langkah percepatan penyelesaian, lalu melakukan pembinaan internal secara bijak", "Menyebutkan secara terbuka nama anggota tim yang menyebabkan keterlambatan agar pimpinan memahami bahwa ketua tim telah bekerja maksimal", "Meminta anggota tim yang bersangkutan menjelaskan sendiri alasan keterlambatannya di hadapan seluruh peserta rapat evaluasi", "Menyampaikan bahwa keterlambatan disebabkan oleh rumitnya koordinasi dengan unit eksternal sehingga target waktu perlu disesuaikan ulang"], "k": "B", "e": "Pemimpin yang berintegritas memikul tanggung jawab kolektif atas kinerja timnya tanpa melempar kesalahan ke bawahan di forum terbuka."}, {"q": "Seorang arsiparis menemukan bahwa sejumlah dokumen kontrak kerja sama strategis dari beberapa tahun sebelumnya belum terdokumentasi secara digital dan sebagian mulai mengalami kerusakan fisik, meskipun hal tersebut merupakan kelalaian petugas lama yang telah pensiun. Tindakan yang paling mencerminkan tanggung jawab profesional adalah...", "a": ["Memusnahkan sebagian dokumen yang sulit terbaca agar ruang penyimpanan arsip terlihat lebih rapi dan tertata", "Membuat laporan berita acara bahwa kerusakan arsip merupakan tanggung jawab petugas periode sebelumnya agar tidak menjadi temuan kinerja pribadi", "Segera melakukan inventarisasi, restorasi fisik, dan digitalisasi arsip tersebut sesuai prosedur kearsipan demi menjaga akuntabilitas dokumen negara", "Menyimpan dokumen yang rusak di ruang arsip tertutup sambil menunggu anggaran khusus program revitalisasi kearsipan tahun depan", "Hanya mendigitalkan dokumen kontrak yang masih berlaku saat ini karena dokumen tahun-tahun sebelumnya dianggap sudah tidak relevan"], "k": "C", "e": "Tanggung jawab ASN berorientasi pada penyelamatan aset dan akuntabilitas institusi negara, bukan sekadar mengamankan diri dari kesalahan masa lalu."}, {"q": "Pada jam istirahat siang yang telah berakhir lima belas menit lalu, antrean pemohon di ruang pelayanan sudah mulai memanjang, sementara dua rekan petugas loket lainnya masih berada di luar kantor untuk keperluan pribadi. Sebagai petugas yang sudah berada di meja layanan, tindakan yang paling mencerminkan tanggung jawab adalah...", "a": ["Menunggu hingga seluruh petugas loket hadir lengkap agar pembagian beban kerja antarpetugas berjalan adil sesuai jadwal piket", "Mencatat keterlambatan rekan kerja tersebut dalam buku catatan pribadi untuk dilaporkan kepada atasan pada akhir bulan", "Melayani pemohon secara perlahan sambil menjelaskan kepada masyarakat bahwa keterlambatan layanan disebabkan rekan kerja yang belum kembali", "Segera membuka layanan dan melayani antrean pemohon dengan ramah serta optimal sembari menghubungi rekan kerja agar segera kembali bertugas", "Mengatur ulang nomor antrean pemohon agar baru dipanggil setelah seluruh loket dibuka secara serentak"], "k": "D", "e": "Tanggung jawab terhadap kepentingan publik menuntut petugas mendahulukan kelancaran pelayanan masyarakat dibandingkan menunggu kelengkapan rekan sejawat."}, {"q": "Seorang pegawai mendapatkan penugasan mendadak menyusun bahan paparan pimpinan untuk rapat koordinasi nasional keesokan paginya, bertepatan dengan rencana acara makan malam keluarga yang telah dijadwalkan jauh hari. Sikap yang paling mencerminkan tanggung jawab dan komitmen kerja adalah...", "a": ["Menggunakan bahan paparan tahun sebelumnya tanpa pembaruan data agar pekerjaan selesai cepat sebelum jam pulang kantor", "Meminta rekan kerja lain menggantikan tugas penyusunan paparan dengan imbalan menggantikan jadwal piket di minggu berikutnya", "Menyampaikan kepada pimpinan bahwa bahan paparan baru dapat diselesaikan pada siang hari setelah jam rapat koordinasi dimulai", "Menyusun bahan paparan secara ringkas seadanya agar tetap dapat menghadiri seluruh rangkaian acara keluarga sesuai rencana awal", "Mengomunikasikan situasi kedinasan secara baik kepada keluarga dan menyelesaikan bahan paparan secara tuntas dengan kualitas terbaik sesuai tenggat waktu"], "k": "E", "e": "Tanggung jawab jabatan menuntut kesanggupan menuntaskan amanah strategis negara secara optimal ketika terjadi kepentingan mendesak."}, {"q": "Dalam pelaksanaan program pelatihan pemberdayaan masyarakat desa, fasilitator lapangan menyadari bahwa materi modul yang disiapkan dari pusat terlalu teoretis dan sulit dipahami oleh peserta yang mayoritas berprofesi sebagai nelayan tradisional. Tindakan fasilitator yang paling bertanggung jawab adalah...", "a": ["Menyesuaikan metode penyampaian menggunakan contoh praktis yang dekat dengan keseharian nelayan tanpa mengurangi substansi tujuan program", "Menyampaikan seluruh isi modul secara persis sesuai teks panduan pusat agar tidak dianggap menyimpang dari petunjuk teknis", "Mempersingkat sesi pemaparan materi dan memperbanyak waktu diskusi bebas agar peserta tidak merasa bosan di dalam ruangan", "Menyelesaikan pelatihan lebih cepat dari jadwal dengan membagikan modul cetak untuk dipelajari secara mandiri di rumah", "Menyarankan panitia mengganti peserta pelatihan dengan warga yang memiliki latar belakang pendidikan menengah ke atas"], "k": "A", "e": "Tanggung jawab substantif bukan sekadar menggugurkan prosedur formal, melainkan memastikan program negara benar-benar dipahami dan bermanfaat bagi warga."}, {"q": "Seorang pejabat perizinan mendapati bahwa berkas permohonan izin usaha yang diajukan sebuah perusahaan memenuhi seluruh persyaratan teknis dan hukum, namun jika izin tersebut segera diterbitkan, unit kerjanya akan kehilangan potensi kunjungan survei lapangan tambahan yang biasanya menghasilkan honorarium kegiatan. Sikap yang mencerminkan integritas dan tanggung jawab adalah...", "a": ["Menyerahkan keputusan penjadwalan survei kepada tim teknis agar tidak terlihat mengambil keputusan secara sepihak", "Segera menerbitkan izin usaha tersebut tepat waktu sesuai standar pelayanan tanpa menambah tahapan survei yang tidak diperlukan", "Menahan proses penerbitan izin hingga mendekati batas maksimal waktu layanan agar terlihat telah melalui kajian mendalam", "Tetap menjadwalkan survei lapangan tambahan sebagai bentuk kehati-hatian ekstra sekaligus mengoptimalkan penyerapan anggaran kegiatan", "Meminta perusahaan pemohon melengkapi dokumen pendukung tambahan yang sebenarnya tidak dipersyaratkan dalam regulasi"], "k": "B", "e": "Integritas dalam pelayanan publik berarti menunaikan tanggung jawab secara cepat, jujur, dan efisien tanpa memperpanjang birokrasi demi keuntungan pribadi/kelompok."}, {"q": "Akuntabilitas merupakan salah satu pilar utama integritas aparatur publik. Perwujudan paling nyata dari prinsip akuntabilitas dalam pengelolaan program pemerintah adalah...", "a": ["Kepatuhan menjaga kerahasiaan seluruh rincian anggaran proyek dari akses masyarakat umum guna menghindari salah tafsir", "Keterampilan menyusun laporan kegiatan dengan bahasa administratif yang rapi tanpa mencantumkan kendala pelaksanaan", "Kesediaan mempertanggungjawabkan setiap proses, penggunaan anggaran, dan hasil kegiatan secara terbuka, terukur, serta dapat diaudit oleh publik maupun pengawas", "Keberhasilan membangun hubungan komunikasi yang harmonis dengan seluruh mitra kerja dan lembaga pengawas eksternal", "Kemampuan menyelesaikan seluruh kegiatan sebelum akhir tahun anggaran meskipun sebagian indikator manfaat belum tercapai optimal"], "k": "C", "e": "Akuntabilitas adalah kewajiban memberikan pertanggungjawaban atas kinerja dan tindakan secara transparan serta berbasis bukti yang dapat diverifikasi."}, {"q": "Ketika terjadi mutasi jabatan di sebuah instansi, pejabat lama meninggalkan sejumlah pekerjaan tertunda tanpa catatan serah terima yang jelas. Sebagai pejabat baru yang menggantikannya, sikap yang paling mencerminkan tanggung jawab adalah...", "a": ["Menyampaikan keluhan secara terbuka kepada seluruh pegawai mengenai buruknya tata kelola administrasi pejabat sebelumnya", "Menunda penyelesaian pekerjaan lama dan fokus memulai program kerja baru agar capaian kinerja tercatat sebagai prestasi pribadi", "Mengembalikan berkas pekerjaan tertunda kepada bagian umum hingga pejabat lama bersedia datang menyelesaikan catatan serah terimanya", "Segera memetakan seluruh pekerjaan tertunda, menyusun prioritas penyelesaian bersama tim, dan menuntaskannya tanpa menyalahkan pejabat sebelumnya", "Hanya mengerjakan berkas yang ditanyakan langsung oleh pimpinan atau pihak eksternal yang berkepentingan"], "k": "D", "e": "Tanggung jawab kelembagaan menuntut kesinambungan pelayanan publik dan fokus pada penyelesaian masalah daripada mencari kambing hitam."}, {"q": "Seorang petugas pemeriksa kelayakan bangunan gedung menemukan retakan struktural minor pada fasilitas sekolah yang baru selesai direnovasi kontraktor. Kontraktor berjanji akan menutup retakan tersebut dengan lapisan cat tebal sebelum peresmian gedung minggu depan. Tindakan petugas pemeriksa yang paling bertanggung jawab adalah...", "a": ["Menyerahkan keputusan kelayakan gedung sepenuhnya kepada pihak kepala sekolah sebagai pengguna akhir fasilitas", "Melaporkan bahwa kondisi gedung secara umum layak digunakan karena retakan hanya terjadi pada satu bagian dinding sudut", "Mengurangi nilai pembayaran akhir kontraktor sebesar biaya pengecatan ulang tanpa menunda jadwal serah terima gedung", "Menyetujui penutupan retakan sementara agar acara peresmian berjalan lancar dengan syarat kontraktor membuat surat pernyataan perbaikan setelah acara", "Menolak menutup-nutupi kerusakan dengan cat dan mewajibkan kontraktor melakukan perbaikan teknis struktur sesuai standar keselamatan bangunan sebelum serah terima"], "k": "E", "e": "Tanggung jawab berintegritas menempatkan keselamatan warga negara dan standar mutu di atas kelancaran seremonial semata."}, {"q": "Sebuah instansi menerapkan kebijakan presensi elektronik berbasis lokasi dan larangan meninggalkan kantor pada jam kerja tanpa izin tertulis atasan. Pada suatu hari ketika pimpinan sedang bertugas ke luar kota, beberapa pegawai mengajak Anda pulang satu jam lebih awal karena pekerjaan harian dianggap sudah selesai. Sikap yang paling mencerminkan konsistensi dan integritas adalah...", "a": ["Tetap berada di tempat kerja hingga jam pulang resmi berakhir sambil memanfaatkan waktu untuk merapikan arsip atau menyiapkan pekerjaan esok hari", "Ikut pulang lebih awal setelah memastikan seluruh tugas harian selesai dan ponsel tetap aktif apabila sewaktu-waktu dihubungi pimpinan", "Mengusulkan kepada bagian kepegawaian agar aturan jam kerja dibuat lebih fleksibel ketika beban pekerjaan sedang ringan", "Tetap berada di kantor namun menegur rekan-rekan kerja dengan nada tinggi sebagai bentuk penegakan disiplin internal", "Meminta izin kepada petugas keamanan kantor untuk pulang lebih awal dengan catatan bersedia mengganti jam kerja pada hari berikutnya"], "k": "A", "e": "Konsistensi adalah bagian inti integritas: tetap menaati aturan dan disiplin kerja secara utuh baik saat diawasi pimpinan maupun ketika tidak ada pengawasan."}, {"q": "Sebagai petugas verifikasi berkas pengajuan bantuan pendidikan, Anda mendapati berkas milik adik kandung seorang pejabat senior di instansi Anda terlambat diajukan dua hari melewati batas penutupan sistem, meskipun seluruh syarat akademiknya sangat baik. Sikap yang paling mencerminkan konsistensi terhadap aturan adalah...", "a": ["Meneruskan berkas tersebut ke bagian lain tanpa memberikan tanda verifikasi agar tidak mengambil keputusan secara langsung", "Menolak pengajuan tersebut secara santun karena melewati batas waktu yang berlaku bagi seluruh pendaftar tanpa pengecualian", "Menerima berkas tersebut secara manual mengingat prestasi akademik pemohon sangat layak dan hanya terlambat dua hari", "Membuka kembali akses sistem pendaftaran selama satu hari bagi semua orang agar adik pejabat tersebut dapat mendaftar secara sah", "Meminta pertimbangan tertulis dari pejabat senior tersebut agar keputusan penerimaan berkas memiliki dasar persetujuan pimpinan"], "k": "B", "e": "Konsistensi berarti menerapkan aturan yang sama kepada siapa pun tanpa memandang status sosial, jabatan, atau hubungan kekerabatan."}, {"q": "Seorang pemimpin unit kerja dikenal sangat tegas menerapkan aturan larangan menerima bingkisan hari raya dari mitra kerja kepada seluruh stafnya. Namun, menjelang hari raya, ia menerima parsel bernilai tinggi dari salah satu rekanan dengan alasan bingkisan tersebut dikirimkan ke alamat rumah pribadinya, bukan ke kantor. Ketidakkonsistenan ini berdampak buruk bagi organisasi karena...", "a": ["Menimbulkan kecemburuan sosial di antara staf yang tidak menerima bingkisan serupa dari mitra kerja instansi", "Menyulitkan bagian rumah tangga kantor dalam mencatat daftar inventaris barang masuk selama periode hari raya", "Meruntuhkan wibawa kepemimpinan dan melemahkan budaya integritas karena aturan hanya ditegakkan kepada bawahan tetapi dilanggar oleh pimpinan", "Mengurangi minat rekanan swasta untuk menjalin kemitraan strategis dengan unit kerja di tahun anggaran berikutnya", "Menyebabkan pelanggaran tata tertib administrasi pengiriman surat dan paket di lingkungan tempat tinggal pejabat"], "k": "C", "e": "Konsistensi antara aturan yang dibuat dan perilaku pemimpinnya adalah syarat mutlak terbangunnya budaya integritas dalam institusi."}, {"q": "Dalam menjalankan prosedur pelayanan administrasi kependudukan, seorang pemohon yang terburu-buru mengejar jadwal penerbangan menawarkan sejumlah uang tambahan sebagai 'biaya percepatan' agar berkasnya didahulukan melewati antrean puluhan warga lain. Sikap petugas yang konsisten pada integritas adalah...", "a": ["Mengarahkan pemohon menemui petugas lain yang tidak sedang menjaga loket antrean utama agar proses berjalan lebih cepat", "Menerima uang tersebut dan memasukkannya ke dalam kotak amal kantor agar tidak digunakan untuk kepentingan pribadi petugas", "Menolak uang tersebut namun tetap mendahulukan berkas pemohon atas dasar empati kemanusiaan terhadap jadwal penerbangannya", "Menolak uang tersebut secara tegas namun sopan dan tetap memproses berkas sesuai urutan antrean standar operasional yang berlaku", "Meminta pemohon bernegosiasi langsung dengan warga di antrean terdepan untuk bertukar nomor antrean secara sukarela"], "k": "D", "e": "Konsistensi prosedural menjaga keadilan bagi seluruh warga negara; menolak imbalan sekaligus menolak memotong antrean merupakan bentuk keteguhan aturan."}, {"q": "Mengapa konsistensi dalam hal-hal kecil—seperti ketepatan waktu rapat, kejujuran penggunaan alat tulis kantor, dan kepatuhan pada antrean—menjadi indikator penting dalam menilai integritas seseorang?", "a": ["Karena pelanggaran terhadap aturan-aturan kecil memiliki ancaman sanksi pidana yang sama beratnya dengan tindak pidana korupsi", "Karena penilaian kinerja tahunan aparatur negara hanya dihitung berdasarkan tingkat kehadiran dan ketepatan waktu harian", "Karena masyarakat umum lebih mudah mengawasi kedisiplinan waktu pegawai daripada pengelolaan anggaran proyek negara", "Karena peraturan perundang-undangan mewajibkan setiap instansi memberikan penghargaan finansial bagi pegawai yang datang paling pagi", "Karena karakter integritas terbentuk dari kebiasaan sehari-hari; ketidakjujuran pada hal kecil membuka celah bagi pelanggaran yang lebih besar"], "k": "E", "e": "Integritas adalah keutuhan karakter; seseorang yang konsisten jujur dan disiplin dalam perkara kecil akan memiliki ketahanan moral dalam perkara besar."}, {"q": "Seorang bendahara pengeluaran secara konsisten menolak mencairkan uang muka kegiatan yang belum dilengkapi kerangka acuan kerja dan rincian anggaran yang sah, meskipun beberapa kepala seksi mengeluhkan sikapnya terlalu kaku dan menghambat kecepatan kegiatan. Sikap bendahara tersebut mencerminkan...", "a": ["Konsistensi menjaga tata kelola keuangan negara agar setiap rupiah pengeluaran memiliki dasar hukum dan pertanggungjawaban yang sah", "Keinginan untuk menunjukkan kewenangan jabatan pengelola keuangan di hadapan para kepala seksi", "Kurangnya fleksibilitas kerja sama antarsesama pegawai dalam mendukung percepatan realisasi anggaran instansi", "Upaya melindungi diri sendiri secara berlebihan dengan mengabaikan kebutuhan mendesak unit pelaksana teknis", "Sikap birokratis yang memperlambat pelayanan internal tanpa memberikan solusi administratif kepada rekan kerja"], "k": "A", "e": "Konsistensi pada prosedur keuangan negara mencegah penyimpangan anggaran dan merupakan wujud nyata integritas aparatur."}, {"q": "Dalam sebuah organisasi pelayanan publik, standar operasional prosedur (SOP) telah menetapkan syarat kelengkapan dokumen yang sama bagi seluruh pemohon. Namun, pada situasi sepi pengunjung, seorang petugas sering melonggarkan syarat dokumen tertentu, sedangkan saat ramai ia menerapkannya secara ketat. Praktik ini bertentangan dengan nilai integritas karena...", "a": ["Mengurangi jumlah berkas yang dapat diselesaikan petugas dalam laporan capaian kinerja bulanan", "Menciptakan ketidakpastian hukum dan perlakuan tidak adil antarwarga negara akibat tidak konsistennya penerapan standar aturan", "Membuat masyarakat enggan mengurus perizinan pada jam-jam sibuk di pagi hari", "Menuntut petugas menghafal terlalu banyak variasi persyaratan dokumen sesuai kondisi keramaian loket", "Menyebabkan waktu pelayanan per pemohon menjadi lebih lama ketika kondisi kantor sedang ramai pengunjung"], "k": "B", "e": "Konsistensi menuntut penerapan standar yang seragam dan adil dalam setiap kondisi, bukan berubah-ubah menurut suasana hati atau situasi."}, {"q": "Seorang pegawai yang bertugas sebagai admin sistem informasi kepegawaian memiliki akses penuh terhadap data pribadi dan riwayat penilaian seluruh pegawai. Rekan kerjanya meminta bantuan untuk melihat skor penilaian kinerja peserta lain dalam seleksi internal. Sikap konsisten menjaga kerahasiaan data adalah...", "a": ["Menunjukkan data tersebut sekilas di layar komputer tanpa mengizinkan rekan kerja mencatat atau memotretnya", "Membuka data tersebut secara lisan di luar jam kantor dengan pesan agar tidak disebarluaskan kepada pihak lain", "Menolak permintaan tersebut karena hak akses sistem hanya boleh digunakan sesuai kewenangan jabatan dan perlindungan kerahasiaan data", "Memberikan gambaran umum posisi peringkat rekan tersebut tanpa menyebutkan nama dan skor rinci peserta lainnya", "Mengarahkan rekan tersebut untuk mengajukan permohonan akses data secara informal kepada pimpinan bagian kepegawaian"], "k": "C", "e": "Konsistensi dalam menjaga amanah kewenangan digital berarti tidak menyalahgunakan hak akses sistem untuk kepentingan pribadi maupun rekan dekat."}, {"q": "Ketika kebijakan pemangkasan biaya perjalanan dinas dan rapat di luar kantor mulai diberlakukan secara nasional demi efisiensi anggaran negara, sikap aparatur yang menunjukkan konsistensi dukungan terhadap kebijakan tersebut adalah...", "a": ["Mengalihkan anggaran perjalanan dinas menjadi paket kegiatan bimbingan teknis di luar kota agar penyerapan anggaran unit tetap tinggi", "Menggunakan dana sponsor pihak ketiga untuk membiayai kegiatan rapat instansi di luar kota agar tidak membebani APBN", "Menunda seluruh kegiatan koordinasi lintas daerah hingga kebijakan pembatasan anggaran perjalanan dinas dicabut kembali", "Mengoptimalkan rapat koordinasi secara daring dan menggunakan ruang pertemuan kantor tanpa mencari celah anggaran untuk tetap mengadakan kegiatan di hotel", "Tetap melaksanakan rapat di luar kantor dengan mengurangi jumlah peserta undangan agar total biaya menyesuaikan pagu baru"], "k": "D", "e": "Konsistensi mendukung kebijakan efisiensi negara diwujudkan dengan menjalankan substansi penghematan secara jujur, bukan mengakali pos anggaran."}, {"q": "Seorang pegawai berkomitmen untuk selalu menuliskan jam datang dan pulang kerja secara jujur pada buku catatan lembur, meskipun ia mengetahui beberapa rekan lain sering melebih-lebihkan durasi lembur agar memperoleh tambahan uang lembur. Sikap pegawai tersebut menunjukkan...", "a": ["Upaya mencari perhatian pimpinan agar dinilai sebagai pegawai paling jujur dalam pengelolaan administrasi kepegawaian", "Kekhawatiran berlebihan terhadap pemeriksaan rutin yang dilakukan oleh tim audit internal setiap akhir semester", "Sikap individualistis yang kurang peduli terhadap kesejahteraan penghasilan tambahan rekan-rekan sejawat di unit kerja", "Ketidakmampuan menyesuaikan diri dengan kebiasaan tidak tertulis yang sudah lama berlangsung di lingkungan kantor", "Keteguhan menjaga konsistensi kejujuran pribadi dan menolak ikut arus perilaku koruptif meskipun lingkungan sekitar melakukannya"], "k": "E", "e": "Integritas sejati teruji ketika seseorang tetap konsisten memegang kejujuran meskipun berada di tengah lingkungan yang menormalisasi penyimpangan kecil."}, {"q": "Setelah proses lelang pengadaan alat kesehatan selesai secara sah dan transparan, pihak perusahaan pemenang datang menemui ketua panitia pengadaan untuk menyerahkan bingkisan logam mulia sebagai 'tanda terima kasih' karena proses lelang berjalan profesional tanpa pungutan. Tindakan yang paling mencerminkan keteguhan moral dan integritas adalah...", "a": ["Menolak pemberian tersebut secara tegas dan melaporkan upaya pemberian gratifikasi kepada Unit Pengendalian Gratifikasi (UPG) atau KPK sesuai ketentuan", "Menerima bingkisan tersebut karena lelang sudah selesai dilaksanakan secara bersih dan pemberian tidak memengaruhi keputusan pemenang", "Menerima bingkisan tersebut lalu menyerahkannya ke kas koperasi pegawai agar dapat dinikmati bersama oleh seluruh staf instansi", "Menyarankan perusahaan pemenang menyalurkan nilai bingkisan tersebut dalam bentuk bantuan barang ke panti asuhan atas nama pribadi panitia", "Menolak pemberian tersebut secara halus namun tidak melaporkannya agar hubungan kemitraan dengan penyedia tetap terjaga baik"], "k": "A", "e": "Setiap pemberian yang berhubungan dengan jabatan dan berlawanan dengan kewajiban/tugas merupakan gratifikasi yang wajib ditolak serta dilaporkan kepada UPG/KPK."}, {"q": "Seorang atasan langsung memerintahkan Anda untuk menyetujui pencairan dana bantuan hibah kepada sebuah yayasan yang belum melengkapi dokumen pertanggungjawaban tahun sebelumnya, dengan alasan yayasan tersebut memiliki kedekatan dengan tokoh berpengaruh di daerah. Sikap yang menunjukkan keteguhan moral ASN adalah...", "a": ["Menyetujui pencairan sebagian dana terlebih dahulu sebagai jalan tengah agar atasan tidak tersinggung dan yayasan tetap terbantu", "Menolak melaksanakan perintah yang melanggar aturan secara santun dan tegas serta menyampaikan dasar hukum administrasi keuangan yang melarang pencairan tersebut", "Mengajukan cuti mendadak selama beberapa hari agar proses penandatanganan dokumen pencairan dialihkan kepada pegawai lain", "Mencairkan dana tersebut setelah meminta pengurus yayasan menandatangani surat pernyataan kesanggupan melengkapi berkas di kemudian hari", "Melaksanakan perintah tersebut sambil membuat catatan pribadi bahwa pencairan dilakukan sepenuhnya atas instruksi lisan atasan langsung"], "k": "B", "e": "Keteguhan moral menuntut keberanian menolak perintah atasan yang bertentangan dengan peraturan perundang-undangan secara bermartabat."}, {"q": "Dalam sebuah tim audit internal, Anda menemukan indikasi penggelembungan harga (*mark-up*) pada proyek pengadaan yang melibatkan kerabat dekat salah satu pejabat tinggi instansi. Pihak tertentu mencoba menawarkan kemudahan promosi jabatan apabila temuan tersebut tidak dicantumkan dalam laporan hasil pemeriksaan. Tindakan yang paling berintegritas adalah...", "a": ["Menunda pelaporan temuan hingga pihak rekanan bersedia mengembalikan selisih harga pengadaan secara diam-diam", "Mengundurkan diri dari tim audit dengan alasan kesehatan agar tidak terjebak dalam konflik kepentingan maupun tekanan karier", "Tetap mencantumkan seluruh temuan audit secara objektif berdasarkan bukti sah dan menolaknya dari segala bentuk janji imbalan jabatan", "Menyampaikan temuan tersebut secara lisan saja kepada pejabat tinggi terkait tanpa menuliskannya dalam dokumen resmi audit", "Mencantumkan temuan tersebut sebagai catatan rekomendasi perbaikan ringan tanpa mengaitkannya dengan unsur kerugian keuangan negara"], "k": "C", "e": "Keteguhan moral auditor dan aparatur pengawas diuji saat berhadapan dengan tekanan kekuasaan dan bujukan imbalan; objektivitas kebenaran harus dijaga penuh."}, {"q": "Seorang calon peserta didik tidak memenuhi syarat batas zonasi maupun nilai seleksi masuk sekolah negeri. Orang tua siswa tersebut mendatangi panitia penerimaan dan menawarkan sumbangan pembangunan fasilitas sekolah dalam jumlah besar agar anaknya dapat diterima. Sikap panitia yang berintegritas adalah...", "a": ["Menerima sumbangan tersebut melalui komite sekolah dengan syarat nama penyumbang dirahasiakan dan siswa masuk melalui jalur khusus", "Menerima siswa tersebut sebagai peserta didik cadangan apabila terdapat bangku kosong setelah masa daftar ulang selesai", "Menolak uang tunai tersebut namun meminta orang tua menyumbangkan perangkat komputer laboratorium sebagai bentuk kepedulian pendidikan", "Menolak penawaran tersebut secara tegas dengan menjelaskan bahwa penerimaan peserta didik dilaksanakan secara objektif dan transparan sesuai aturan yang berlaku", "Menyarankan orang tua tersebut menyampaikan penawaran sumbangan langsung kepada kepala dinas pendidikan untuk meminta dispensasi kebijakan"], "k": "D", "e": "Keteguhan moral mencegah praktik jual-beli kursi dan mempertahankan keadilan akses pendidikan bagi seluruh warga negara."}, {"q": "Menjelang pernikahan putri seorang pejabat perizinan, beberapa pengusaha yang permohonan izin usahanya sedang diproses di unit kerjanya mengirimkan karangan bunga mewah dan amplop sumbangan bernilai puluhan juta rupiah ke gedung resepsi. Tindakan pejabat tersebut yang paling sesuai dengan prinsip pengendalian gratifikasi adalah...", "a": ["Menerima seluruh sumbangan tersebut karena diberikan dalam acara pribadi keluarga di luar lingkungan dan jam kerja kantor", "Menggunakan seluruh dana sumbangan pernikahan tersebut untuk membantu kegiatan sosial masyarakat sekitar tempat tinggal", "Menyerahkan pengelolaan amplop sumbangan sepenuhnya kepada panitia keluarga tanpa perlu mengetahui identitas pengirimnya", "Mencatat nama-nama pengusaha pemberi sumbangan agar proses perizinan mereka tetap dinilai secara objektif tanpa rasa sungkan", "Mengembalikan atau melaporkan penerimaan sumbangan dari pihak yang memiliki benturan kepentingan jabatan kepada KPK/UPG dalam batas waktu yang ditentukan undang-undang"], "k": "E", "e": "Dalam ketentuan pengendalian gratifikasi, pemberian dalam acara pribadi sekalipun (seperti pernikahan) apabila berasal dari pihak yang memiliki hubungan jabatan/benturan kepentingan tetap wajib dilaporkan."}, {"q": "Seorang pegawai mengetahui bahwa rekan satu ruangannya secara rutin memanipulasi bukti kuitansi pembelian perlengkapan rapat dengan menaikkan nominal pengeluaran setiap bulan. Ketika diingatkan secara pribadi, rekan tersebut justru mengajak Anda ikut menikmati selisihnya agar sama-sama diam. Sikap yang menunjukkan keteguhan moral adalah...", "a": ["Menolak ajakan tersebut secara tegas dan melaporkan dugaan penyimpangan anggaran melalui saluran sistem pelaporan pelanggaran (*whistleblowing system*) yang sah", "Menolak bagian uang selisih tersebut namun memilih diam karena tidak ingin merusak hubungan kekeluargaan di dalam satu ruangan kerja", "Menegur rekan tersebut di hadapan seluruh pegawai lain saat rapat bulanan berlangsung agar langsung mendapat sanksi sosial", "Mengancam rekan tersebut akan melaporkannya kepada atasan apabila praktik manipulasi kuitansi tidak segera dihentikan bulan depan", "Meminta pindah ruangan kerja ke bagian lain agar tidak terlibat maupun dianggap mengetahui praktik penyimpangan tersebut"], "k": "A", "e": "Keteguhan moral bukan hanya tidak ikut berbuat curang, tetapi juga berani melaporkan penyimpangan melalui mekanisme *whistleblowing system* yang akuntabel."}, {"q": "Mengapa konflik kepentingan (*conflict of interest*) yang tidak dikelola secara jujur sering menjadi pintu masuk utama terjadinya penyalahgunaan wewenang dan korupsi di sektor publik?", "a": ["Karena mewajibkan pejabat publik melaporkan seluruh daftar harta kekayaan dan riwayat pekerjaan keluarganya secara berkala", "Karena mendorong pengambil keputusan mendahulukan keuntungan pribadi, keluarga, atau kelompoknya di atas objektivitas dan kepentingan publik", "Karena menimbulkan perbedaan penafsiran antara peraturan tingkat pusat dengan kebijakan teknis di tingkat daerah", "Karena membatasi ruang gerak aparatur negara untuk berpartisipasi dalam kegiatan sosial kemasyarakatan di lingkungan tempat tinggal", "Karena memperlambat proses pengambilan keputusan strategis akibat banyaknya pihak yang terlibat dalam forum koordinasi"], "k": "B", "e": "Konflik kepentingan mengaburkan batas antara kepentingan publik dan pribadi; keteguhan moral menuntut aparatur mendeklarasikan dan menghindari situasi benturan kepentingan."}, {"q": "Anda ditunjuk menjadi anggota tim penilai proposal bantuan kewirausahaan pemuda. Salah satu proposal terbaik ternyata diajukan oleh sepupu kandung Anda sendiri yang memenuhi seluruh kriteria penilaian. Tindakan yang paling mencerminkan keteguhan moral dan pencegahan benturan kepentingan adalah...", "a": ["Meminta sepupu Anda mengganti nama ketua kelompok pengusul pada sampul proposal agar identitas kekerabatan tidak terlihat", "Tetap menilai proposal tersebut secara objektif dengan memberikan skor sedikit lebih rendah dari seharusnya agar tidak dicurigai memihak", "Mendeklarasikan hubungan kekerabatan tersebut secara terbuka kepada ketua tim dan mengundurkan diri dari penilaian khusus atas proposal tersebut", "Menilai proposal tersebut sesuai rubrik penilaian karena hubungan sepupu tidak termasuk dalam lingkup keluarga inti", "Memberikan skor maksimal tanpa catatan komentar agar penilaian terlihat tegas dan profesional di hadapan anggota tim lain"], "k": "C", "e": "Integritas menuntut transparansi terhadap potensi konflik kepentingan; mendeklarasikan hubungan kekerabatan dan menarik diri dari penilaian menjaga kredibilitas institusi."}, {"q": "Dalam menghadapi dilema etika di mana kejujuran berpotensi menimbulkan risiko dikucilkan oleh kelompok rekan kerja yang terbiasa melakukan praktik pungutan liar kecil-kecilan, sumber kekuatan utama yang menopang keteguhan moral seorang aparatur berintegritas adalah...", "a": ["Keinginan menjaga citra pribadi di media sosial sebagai aparatur muda yang bersih dan antikorupsi", "Harapan memperoleh penghargaan kenaikan pangkat luar biasa dari pimpinan atas keberanian menolak praktik pungutan liar", "Kemampuan bernegosiasi dengan kelompok rekan kerja agar praktik pungutan liar dialihkan menjadi sumbangan sukarela", "Komitmen hati nurani terhadap nilai kebenaran, sumpah jabatan, dan tanggung jawab kepada Tuhan serta bangsa di atas tekanan solidaritas semu", "Keyakinan bahwa tindakan pelanggaran yang dilakukan oleh rekan kerja pasti akan segera terungkap oleh aparat penegak hukum"], "k": "D", "e": "Keteguhan moral bersumber dari prinsip batin dan komitmen terhadap sumpah jabatan serta nilai keadilan, bukan semata-mata takut sanksi atau mencari pujian."}, {"q": "Sebuah perusahaan farmasi menawarkan paket perjalanan wisata ke luar negeri berkedok 'seminar kesehatan internasional' kepada dokter dan pejabat pengadaan obat di rumah sakit pemerintah yang sering merekomendasikan produk mereka. Sikap yang paling mencerminkan keteguhan moral dan integritas profesi adalah...", "a": ["Mengalihkan tawaran perjalanan tersebut kepada staf junior di rumah sakit sebagai bentuk penghargaan atas kinerja pelayanan mereka", "Menerima fasilitas tiket dan hotel tersebut namun membiayai sendiri keperluan konsumsi pribadi selama perjalanan berlangsung", "Menerima paket perjalanan tersebut dengan syarat tetap menghadiri seluruh sesi seminar ilmiah selama berada di negara tujuan", "Meminta perusahaan farmasi menyalurkan sponsor perjalanan tersebut melalui organisasi profesi agar tidak diterima secara langsung", "Menolak tawaran sponsor perjalanan tersebut dan menjaga independensi rekomendasi medis maupun pengadaan obat semata-mata berdasarkan kebutuhan pasien dan regulasi"], "k": "E", "e": "Sponsorship yang berpotensi memengaruhi independensi keputusan pengadaan atau layanan publik merupakan bentuk gratifikasi terselubung yang wajib ditolak."}, {"q": "Sebagai anggota panitia seleksi penerimaan pegawai baru, Anda menerima pesan dari pengurus organisasi alumni almamater Anda yang meminta agar beberapa peserta dari almamater yang sama diprioritaskan lulus demi memperkuat jaringan alumni di kementerian. Tindakan yang paling mencerminkan komitmen terhadap kepentingan bangsa dan negara adalah...", "a": ["Menolak permintaan tersebut secara tegas dan memastikan kelulusan sepenuhnya ditentukan berdasarkan hasil seleksi objektif dan kompetensi terbaik bagi negara", "Menyerahkan seluruh berkas peserta dari almamater tersebut kepada penguji lain agar penilaian tetap terlihat netral secara prosedural", "Menjelaskan kepada pengurus alumni bahwa kuota penerimaan tahun ini telah diprioritaskan bagi putra-putri daerah tertentu", "Menjanjikan akan membantu meloloskan peserta tersebut apabila terdapat peserta lain yang mengundurkan diri setelah pengumuman", "Memberikan nilai tambahan pada aspek wawancara bagi peserta dari almamater yang sama selama nilai tes kompetensinya memenuhi ambang batas"], "k": "A", "e": "Komitmen terhadap kepentingan bangsa dan negara menuntut penolakan terhadap nepotisme maupun solidaritas kelompok sempit demi memperoleh SDM unggul bagi negara."}, {"q": "Seorang pejabat daerah memiliki kewenangan menentukan lokasi pembangunan jalan penghubung antarwilayah. Ia memiliki lahan pribadi yang nilainya akan meningkat drastis jika jalan dibangun melewati sisi barat, padahal kajian teknis menunjukkan jalur sisi timur jauh lebih efektif memangkas biaya distribusi hasil pertanian warga. Keputusan yang mencerminkan integritas adalah...", "a": ["Mengusulkan pembangunan dua ruas jalan sekaligus di sisi timur dan barat secara bertahap agar kedua kepentingan dapat terakomodasi", "Menetapkan pembangunan jalan melalui jalur sisi timur sesuai kajian teknis dan kemanfaatan luas bagi masyarakat meskipun tidak menguntungkan aset pribadinya", "Menunda penetapan lokasi pembangunan jalan hingga masa jabatannya berakhir agar tidak menimbulkan polemik benturan kepentingan", "Menjual terlebih dahulu lahan pribadinya di sisi barat kepada kerabat sebelum menetapkan jalur pembangunan jalan tersebut", "Membangun jalan melalui sisi barat dengan alasan membuka kawasan pertumbuhan ekonomi baru yang juga akan menyerap tenaga kerja lokal"], "k": "B", "e": "Integritas dalam pengambilan kebijakan publik menempatkan kemaslahatan rakyat dan efisiensi anggaran negara di atas keuntungan finansial pribadi."}, {"q": "Dalam penyusunan kebijakan subsidi pupuk bagi petani, terjadi tarik-menarik kepentingan antara kelompok pengusaha distributor besar yang menginginkan margin distribusi lebih tinggi dengan kepentingan petani kecil yang membutuhkan harga pupuk terjangkau tepat waktu. Sebagai perumus kebijakan negara yang berintegritas, prinsip utama yang harus dipegang adalah...", "a": ["Membagi kuota distribusi secara merata kepada seluruh asosiasi pengusaha tanpa mempertimbangkan rekam jejak ketepatan penyaluran", "Mengakomodasi kenaikan margin distributor besar dengan mengurangi kuota volume pupuk bersubsidi yang diterima masing-masing petani", "Memprioritaskan perlindungan kesejahteraan petani kecil dan ketahanan pangan nasional di atas tekanan lobi kepentingan bisnis kelompok tertentu", "Menunda penyaluran subsidi hingga tercapai kesepakatan kompromi harga antara asosiasi distributor dengan kelompok tani", "Menyerahkan mekanisme harga dan distribusi pupuk sepenuhnya kepada hukum pasar bebas agar tidak membebani anggaran negara"], "k": "C", "e": "Komitmen terhadap kepentingan bangsa dan negara menuntut keberpihakan konstitusional pada kemakmuran rakyat dan kedaulatan nasional di atas tekanan lobi."}, {"q": "Seorang pegawai negeri yang memiliki keahlian analisis data strategis ditawari bayaran tinggi oleh sebuah perusahaan konsultan swasta untuk memberikan bocoran data rencana tata ruang dan proyek infrastruktur pemerintah sebelum diumumkan secara resmi kepada publik. Sikap yang mencerminkan integritas dan kesetiaan pada negara adalah...", "a": ["Memberikan gambaran umum arah pengembangan wilayah secara normatif tanpa menyerahkan dokumen peta teknis yang bersifat rahasia", "Menerima tawaran kerja sama analisis data umum dari perusahaan tersebut selama dilakukan di luar jam kerja dinas", "Menyarankan perusahaan konsultan tersebut mengajukan permohonan informasi publik secara resmi setelah dokumen rencana tata ruang disahkan", "Menolak tawaran tersebut secara tegas dan menjaga kerahasiaan informasi negara sesuai sumpah jabatan demi mencegah praktik spekulasi yang merugikan publik", "Melaporkan tawaran tersebut kepada rekan kerja terdekat namun tidak menindaklanjutinya karena belum terjadi transaksi penyerahan data"], "k": "D", "e": "Menjaga rahasia negara dan menolak memperjualbelikan informasi jabatan adalah wujud nyata komitmen terhadap kepentingan negara di atas keuntungan pribadi."}, {"q": "Ketika terjadi perbedaan tajam antara kepentingan golongan profesi tertentu dengan kebijakan reformasi birokrasi yang bertujuan mempercepat pelayanan publik secara digital, sikap aparatur negara yang berintegritas adalah...", "a": ["Menuntut pemberian tunjangan khusus terlebih dahulu sebelum bersedia mengoperasikan sistem pelayanan publik berbasis digital", "Mempertahankan prosedur manual lama selama masa transisi panjang agar seluruh pegawai senior tidak mengalami kesulitan adaptasi teknologi", "Membatasi jenis layanan yang didigitalkan hanya pada urusan administrasi sederhana yang tidak mengurangi kewenangan meja kerja", "Menerapkan layanan digital hanya sebagai pelengkap formalitas sambil tetap mewajibkan pemohon datang langsung ke kantor untuk verifikasi berkas", "Mendukung penuh transformasi pelayanan publik yang memudahkan masyarakat luas meskipun menuntut perubahan pola kerja dan penyesuaian kenyamanan pribadi"], "k": "E", "e": "Komitmen terhadap bangsa dan negara menempatkan kualitas pelayanan kepada rakyat di atas zona nyaman pribadi maupun kelompok."}, {"q": "Seorang dokter spesialis yang berstatus ASN di rumah sakit umum daerah sering terlambat memulai pelayanan poliklinik pagi karena mendahulukan jadwal praktik di klinik swasta pribadinya, sehingga puluhan pasien BPJS harus menunggu berjam-jam. Perilaku tersebut menunjukkan pelanggaran integritas dalam aspek...", "a": ["Komitmen mengutamakan tanggung jawab pelayanan publik bagi masyarakat di atas kepentingan pendapatan pribadi pada jam kerja negara", "Kepatuhan terhadap standar prosedur pemeriksaan medis yang membutuhkan waktu konsultasi panjang bagi setiap pasien", "Kemampuan mengatur manajemen waktu antara tugas pelayanan kesehatan masyarakat dengan pengembangan praktik profesi mandiri", "Koordinasi pembagian jadwal jaga antara dokter spesialis dengan dokter umum di unit pelayanan rawat jalan", "Pemenuhan hak pasien untuk memperoleh informasi estimasi waktu tunggu pelayanan secara transparan di ruang pendaftaran"], "k": "A", "e": "Pada jam dinas negara, komitmen seorang ASN sepenuhnya terikat pada pelayanan publik; mendahulukan kepentingan pribadi mengkhianati amanah negara."}, {"q": "Dalam forum musyawarah perencanaan pembangunan daerah, seorang tokoh masyarakat mengusulkan agar dana desa diprioritaskan untuk membangun gapura mewah di jalan utama desa daripada perbaikan saluran irigasi pertanian warga, karena jalan utama sering dilalui pejabat provinsi. Jika Anda berperan sebagai pendamping desa berintegritas, pandangan yang paling tepat disampaikan adalah...", "a": ["Menyerahkan keputusan sepenuhnya kepada pemungutan suara perangkat desa tanpa memberikan analisis dampak kemanfaatan anggaran", "Mendorong prioritas anggaran pada perbaikan saluran irigasi yang berdampak langsung pada produktivitas ekonomi dan kesejahteraan warga desa", "Mengusulkan penundaan kedua proyek tersebut hingga tersedia bantuan dana tambahan dari anggaran kabupaten", "Menyetujui pembangunan gapura mewah terlebih dahulu sebagai simbol kebanggaan identitas desa di mata tamu pemerintah provinsi", "Membagi anggaran secara seimbang untuk membangun gapura sederhana sekaligus memperbaiki sebagian kecil saluran irigasi"], "k": "B", "e": "Integritas pengelolaan anggaran publik berorientasi pada kemanfaatan substantif bagi hajat hidup rakyat, bukan pencitraan simbolis."}, {"q": "Mengapa nilai integritas menjadi fondasi utama dalam mewujudkan tata kelola pemerintahan yang bersih (*clean governance*) dan bebas dari korupsi, kolusi, dan nepotisme (KKN)?", "a": ["Karena nilai integritas menggantikan kebutuhan akan pemeriksaan laporan keuangan oleh lembaga audit eksternal negara", "Karena integritas memastikan seluruh kebijakan pemerintah daerah selalu selaras dengan aspirasi kelompok pengusaha lokal", "Karena sistem pengawasan dan regulasi secanggih apa pun tetap dapat disimpangi apabila aparatur pelaksananya tidak memiliki kejujuran dan keteguhan moral", "Karena penerapan nilai integritas secara otomatis meningkatkan besaran anggaran belanja pegawai di setiap kementerian", "Karena aparatur yang berintegritas tinggi tidak memerlukan petunjuk teknis dalam melaksanakan program pembangunan nasional"], "k": "C", "e": "Sistem dan aturan membutuhkan manusia yang berintegritas; tanpa integritas pribadi aparatur, regulasi sebaik apa pun rentan dimanipulasi."}, {"q": "Seorang diplomat atau delegasi Indonesia dalam perundingan perdagangan internasional ditawari fasilitas investasi khusus bagi perusahaan milik kerabatnya oleh mitra negara asing apabila bersedia melonggarkan syarat perlindungan produk pertanian lokal Indonesia. Sikap yang mencerminkan integritas kebangsaan adalah...", "a": ["Menyetujui kelonggaran syarat impor dengan meminta kompensasi bantuan hibah pendidikan dari negara mitra tersebut", "Menerima fasilitas investasi tersebut atas nama mitra usaha lain sambil menyetujui kelonggaran syarat pada komoditas pertanian tertentu", "Menunda pengambilan keputusan perundingan hingga masa penugasan diplomatiknya di negara tersebut berakhir", "Menolak tawaran pribadi tersebut secara tegas dan tetap memperjuangkan perlindungan kepentingan petani serta kedaulatan ekonomi nasional", "Menyerahkan keputusan akhir klausul pertanian kepada anggota delegasi lain agar tidak terlibat langsung dalam kesepakatan"], "k": "D", "e": "Integritas kebangsaan menempatkan kedaulatan dan kepentingan rakyat Indonesia secara mutlak di atas keuntungan pribadi maupun kerabat."}, {"q": "Apabila seluruh indikator subtes Integritas dirangkum ke dalam karakter utuh seorang aparatur sipil negara, wujud nyata yang paling tepat adalah...", "a": ["Mampu mencapai seluruh target serapan anggaran dan indikator kinerja formal dengan menyesuaikan laporan sesuai harapan pimpinan unit kerja", "Memberikan pelayanan yang cepat dan istimewa kepada pemohon yang memiliki kontribusi besar terhadap kemajuan institusi", "Mengutamakan keharmonisan hubungan internal antarpegawai dengan menyelesaikan setiap pelanggaran prosedur secara kekeluargaan tanpa catatan resmi", "Melaksanakan tugas sesuai perintah atasan secara mutlak tanpa perlu mempertimbangkan kesesuaiannya dengan peraturan perundang-undangan", "Selaras antara pikiran, perkataan, dan tindakan berlandaskan kejujuran, bertanggung jawab penuh atas amanah, konsisten menaati aturan, teguh menolak penyimpangan, serta mengutamakan kepentingan bangsa dan negara"], "k": "E", "e": "Sintesis utuh nilai Integritas mencakup lima pilar utama dalam kisi-kisi: keselarasan pikiran-perkataan-tindakan berdasarkan kejujuran, tanggung jawab, konsistensi, keteguhan moral, dan komitmen terhadap kepentingan bangsa dan negara."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 50 * 60; // 50 menit untuk 50 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 175;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI TARGET SKOR (≥ 175 POIN)' : '✕ BELUM MEMENUHI TARGET SKOR (< 175 POIN)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes Empat Konsensus Kebangsaan (50 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Empat Konsensus Kebangsaan (Pilar Negara) — Penalaran, Studi Kasus &amp; Konseptual (50 Soal)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>50 soal pilihan ganda berbasis penalaran, studi kasus HOTS, dan pemahaman konseptual</b> dari materi <i>Subtes Empat Konsensus Kebangsaan (Pilar Negara)</i>—mencakup pembentukan karakter positif melalui pemahaman dan pengamalan nilai-nilai dalam <b>Pancasila</b>, <b>Undang-Undang Dasar Negara Republik Indonesia Tahun 1945</b>, <b>Negara Kesatuan Republik Indonesia (NKRI)</b>, dan <b>Bhinneka Tunggal Ika</b>.</p>
+        <div class="badge-info">
+          <span class="pill">50 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 50 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Target Skor: ≥ 175 (70%)</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 250 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/50</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">50:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 50 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 50</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 250 Poin • Target Ambang Batas: 175)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (50)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Sebuah pemerintah daerah menyusun Rancangan Peraturan Daerah (Raperda) yang mewajibkan seluruh pegawai dan siswa di wilayahnya mengenakan pakaian adat tertentu setiap hari kerja serta membatasi izin kegiatan budaya kelompok masyarakat pendatang demi menjaga identitas lokal. Apabila diuji berdasarkan kedudukan Pancasila sebagai sumber dari segala sumber hukum negara, Raperda tersebut bermasalah karena...", "a": ["Pemerintah daerah tidak memiliki kewenangan mengatur pelestarian kebudayaan lokal di wilayah administrasinya sendiri", "Bertentangan dengan nilai kemanusiaan yang adil dan beradab serta persatuan Indonesia karena memaksakan penyeragaman budaya dan membatasi hak warga negara secara diskriminatif", "Pancasila hanya mengatur hubungan kerja antara pemerintah pusat dan kementerian tanpa mengikat produk hukum daerah", "Pancasila berkedudukan di atas Undang-Undang Dasar 1945 dalam tata urutan hierarki peraturan perundang-undangan tertulis", "Seluruh peraturan daerah harus disahkan secara langsung oleh Mahkamah Konstitusi sebelum dibahas bersama DPRD"], "k": "B", "e": "Sebagai sumber dari segala sumber hukum negara (Pasal 2 UU No. 12/2011), Pancasila menjadi tolok ukur materi muatan regulasi. Raperda yang diskriminatif dan memaksakan penyeragaman melanggar sila ke-2 dan ke-3."}, {"q": "Dalam sebuah forum perencanaan pembangunan desa, warga terbelah dua: kelompok pemuda mengusulkan pembangunan gelanggang olahraga modern untuk prestasi, sementara kelompok petani dan lansia mengusulkan perbaikan saluran irigasi dan pos kesehatan desa. Kepala desa mengarahkan agar keputusan tidak sekadar mengandalkan suara terbanyak, melainkan menimbang dampak kemanusiaan dan keadilan bagi warga rentan terlebih dahulu. Pendekatan ini mencerminkan hakikat Pancasila sebagai kesatuan organis yang hierarkis-piramidal karena...", "a": ["Setiap sila dalam Pancasila berdiri terpisah sehingga pemimpin desa bebas memilih satu sila yang paling menguntungkan anggaran", "Pembangunan fasilitas olahraga bertentangan dengan nilai persatuan karena hanya dimanfaatkan oleh kelompok usia tertentu", "Pengambilan keputusan demokratis (Sila ke-4) harus dijiwai oleh nilai kemanusiaan (Sila ke-2) dan diarahkan untuk mewujudkan keadilan sosial bagi seluruh warga (Sila ke-5)", "Sila keempat memiliki kedudukan hukum yang lebih tinggi sehingga dapat meniadakan aspirasi ekonomi masyarakat dalam musyawarah", "Keadilan sosial hanya dapat terwujud apabila kelompok mayoritas dalam musyawarah mengalah sepenuhnya tanpa pembahasan rasional"], "k": "C", "e": "Susunan hierarkis-piramidal berarti sila-sila saling menjiwai: demokrasi (sila ke-4) tidak boleh menghasilkan keputusan yang mengorbankan kemanusiaan (sila ke-2) dan keadilan sosial (sila ke-5)."}, {"q": "Perkembangan teknologi kecerdasan buatan (AI) dan transaksi keuangan digital mendorong pemerintah menyusun regulasi perlindungan data pribadi dan algoritma kredit agar tidak mendiskriminasi warga berpenghasilan rendah. Dinamika pembaruan hukum untuk menjawab tantangan zaman tanpa mengubah lima sila dasar menunjukkan kedudukan Pancasila sebagai ideologi terbuka pada dimensi...", "a": ["Penyerahan pengaturan etika teknologi sepenuhnya kepada mekanisme pasar bebas tanpa intervensi undang-undang nasional", "Penggantian fungsi Undang-Undang Dasar 1945 oleh pedoman teknis operasional yang dibuat oleh penyelenggara sistem digital", "Perubahan nilai dasar Pancasila setiap kali muncul inovasi teknologi baru yang memengaruhi pola kehidupan ekonomi masyarakat", "Nilai instrumental dan nilai praksis yang adaptif menjabarkan nilai dasar Pancasila secara kontekstual sesuai perkembangan ilmu pengetahuan dan teknologi", "Penolakan terhadap seluruh sistem teknologi digital asing demi menjaga kemurnian nilai tradisional bangsa Indonesia"], "k": "D", "e": "Ideologi terbuka memiliki nilai dasar yang tetap (5 sila), namun nilai instrumental (UU/regulasi) dan nilai praksisnya terus berkembang menjawab tantangan modern."}, {"q": "Sebuah pemerintah kabupaten merancang pembangunan kawasan industri baru di atas lahan yang selama ini menjadi ruang hidup dan sumber penghidupan masyarakat hukum adat setempat. Penerapan prinsip Sila Keempat dan Sila Kelima Pancasila yang paling tepat dalam menyikapi situasi tersebut adalah...", "a": ["Mengalihkan seluruh kompensasi pembebasan lahan kepada pemerintah desa tanpa melibatkan perwakilan masyarakat hukum adat", "Membatalkan seluruh rencana pembangunan ekonomi di daerah tersebut agar masyarakat adat tidak bersentuhan dengan perubahan modern", "Menetapkan izin kawasan industri secara sepihak demi mengejar target pertumbuhan investasi daerah dalam jangka pendek", "Melakukan pemungutan suara warga kabupaten secara keseluruhan untuk mengesampingkan keberatan masyarakat adat setempat", "Melibatkan masyarakat hukum adat dalam musyawarah bermakna sejak tahap perencanaan, menghormati hak ulayat sesuai hukum, dan memastikan distribusi manfaat ekonomi yang adil"], "k": "E", "e": "Sila ke-4 menuntut musyawarah bermakna yang menghormati pihak terdampak, sedangkan Sila ke-5 menjamin keadilan sosial dan perlindungan hak masyarakat adat (Pasal 18B ayat 2 UUD 1945)."}, {"q": "Di sebuah loket pelayanan administrasi kependudukan yang sedang antre panjang, datang seorang penyandang disabilitas netra dan seorang lansia yang kesulitan mengisi formulir digital, sementara seorang kerabat pejabat meminta berkasnya didahulukan agar cepat selesai. Sikap petugas yang mencerminkan Sila Kedua Pancasila ('Kemanusiaan yang adil dan beradab') adalah...", "a": ["Menolak permintaan kerabat pejabat secara santun agar tetap sesuai antrean, serta menyediakan pendampingan dan jalur prioritas yang manusiawi bagi penyandang disabilitas dan lansia", "Melayani kerabat pejabat terlebih dahulu agar tidak menimbulkan tekanan dari atasan, baru kemudian membantu pemohon lainnya", "Meminta penyandang disabilitas dan lansia tetap mengantre reguler tanpa bantuan khusus demi menjaga kesamaan perlakuan mekanis", "Menghentikan sementara seluruh antrean reguler selama satu jam untuk mengurus berkas pejabat dan keluarganya", "Menyarankan pemohon yang kesulitan menggunakan aplikasi digital untuk pulang dan kembali lagi jika sudah didampingi keluarga"], "k": "A", "e": "Kemanusiaan yang adil dan beradab menuntut perlakuan setara bebas nepotisme sekaligus keadilan substantif (afirmasi manusiawi) bagi kelompok rentan."}, {"q": "Dalam penyusunan tata tertib di sebuah instansi pemerintah yang pegawainya beragam keyakinan, muncul usulan agar seluruh rapat internal diawali dengan doa menurut satu tata cara agama mayoritas demi efisiensi waktu. Ketua tim kerja menolak usulan tersebut dan memilih mekanisme berdoa menurut agama dan kepercayaan masing-masing secara hening sebelum rapat dimulai. Keputusan ketua tim tersebut selaras dengan Sila Pertama Pancasila karena...", "a": ["Menghapuskan kebiasaan berdoa dalam kegiatan kedinasan agar rapat dapat berlangsung lebih cepat dan netral", "Menempatkan nilai ketuhanan sebagai landasan moral kerja sekaligus menghormati kemerdekaan beribadah setiap warga negara secara setara tanpa pemaksaan", "Memberikan hak istimewa kepada kelompok tertentu untuk menentukan standar ritual keagamaan di lingkungan kantor", "Mewajibkan negara menyeragamkan tata cara ibadah di ruang publik agar tercipta kesatuan praktik keagamaan nasional", "Memisahkan sepenuhnya nilai-nilai spiritual dan moral ketuhanan dari seluruh aktivitas penyelenggaraan pemerintahan"], "k": "B", "e": "Sila Pertama Pancasila menjamin kebebasan beragama dan berkepercayaan secara setara (Pasal 29 UUD 1945) tanpa paksaan mayoritas maupun sekularisme ekstrem."}, {"q": "Saat musim kemarau panjang melanda tiga desa bertetangga, debit air sungai menurun drastis. Warga desa di bagian hulu berinisiatif membatasi jam pengairan sawah mereka secara bergilir agar warga desa di bagian tengah dan hilir tetap memperoleh pasokan air bersih dan irigasi. Praktik sosial warga tersebut mencerminkan inti sari Pancasila yang dirumuskan Soekarno sebagai 'Gotong Royong' karena...", "a": ["Hanya dapat diterapkan pada masyarakat pedesaan yang memiliki kesamaan ikatan kekerabatan dan mata pencaharian", "Menggantikan sepenuhnya tugas pemerintah daerah dalam membangun infrastruktur waduk dan jaringan irigasi permanen", "Menghadirkan solidaritas kolektif lintas wilayah, mengekang ego kelompok demi keselamatan bersama, dan mewujudkan keadilan sosial secara nyata", "Menghapuskan hak pengelolaan air bagi warga desa hulu demi memenuhi seluruh kebutuhan ekonomi warga desa hilir", "Merupakan kewajiban hukum yang dikenakan sanksi pidana apabila tidak dilaksanakan oleh warga desa di wilayah hulu"], "k": "C", "e": "Gotong royong dalam Pancasila adalah kerja bersama dan kerelaan berbagi beban demi kemaslahatan semua pihak secara adil."}, {"q": "Dalam rapat pleno penetapan penerima bantuan rehabilitasi rumah tidak layak huni tingkat kecamatan, perdebatan berlangsung alot hingga larut malam karena kuota bantuan terbatas sementara jumlah pengusul sangat banyak. Setelah kriteria kelayakan diverifikasi secara objektif dan mufakat bulat belum tercapai, langkah pimpinan rapat yang paling mencerminkan Sila Keempat Pancasila adalah...", "a": ["Menunda penetapan penerima bantuan hingga tahun anggaran berikutnya sampai seluruh peserta rapat memiliki pendapat identik", "Menyerahkan penetapan daftar penerima sepenuhnya kepada pejabat struktural paling senior tanpa melibatkan forum rapat", "Mengizinkan peserta rapat yang kalah suara untuk membuat daftar penerima tandingan di kelurahan masing-masing", "Mengambil keputusan melalui pemungutan suara terbanyak berdasarkan data verifikasi yang jujur dan hikmat kebijaksanaan, lalu seluruh peserta komitmen mengawal pelaksanaannya", "Membagi dana bantuan secara merata kepada seluruh pengusul meskipun jumlahnya menjadi terlalu kecil untuk memperbaiki rumah"], "k": "D", "e": "Sila ke-4 mengutamakan musyawarah mufakat; bila belum tercapai setelah pembahasan mendalam, keputusan diambil melalui suara terbanyak (voting) yang dilandasi hikmat kebijaksanaan dan dilaksanakan bersama."}, {"q": "Sebuah pemerintah provinsi memiliki anggaran pembangunan jalan yang terbatas. Di satu sisi, pembangunan jalan tol lingkar kota dapat mempercepat arus logistik kawasan industri; di sisi lain, beberapa kabupaten kepulauan terluar belum memiliki akses jalan penghubung menuju pelabuhan perintis dan puskesmas. Berdasarkan Sila Ketiga dan Sila Kelima Pancasila, prioritas kebijakan yang paling tepat adalah...", "a": ["Membatasi mobilitas warga dari wilayah kepulauan ke pusat provinsi agar beban infrastruktur perkotaan tidak meningkat", "Menunda kedua proyek infrastruktur tersebut hingga pendapatan asli daerah meningkat dua kali lipat", "Menyerahkan pembangunan jalan di kabupaten kepulauan sepenuhnya kepada swadaya masyarakat dan dana desa setempat", "Memusatkan seluruh anggaran pada jalan tol lingkar kota karena memberikan tingkat pengembalian investasi tercepat", "Mengalokasikan anggaran secara berkeadilan untuk membuka keterisolasian wilayah kepulauan terluar agar pemerataan pembangunan dan integrasi wilayah terjaga"], "k": "E", "e": "Persatuan Indonesia (Sila ke-3) dan Keadilan Sosial (Sila ke-5) menuntut kehadiran negara membuka keterisolasian wilayah agar seluruh rakyat merasakan keadilan pembangunan."}, {"q": "Di sebuah kabupaten sentra hortikultura, sekelompok tengkulak bermodal besar bersepakat menekan harga beli hasil panen petani jauh di bawah biaya produksi sehingga petani mengalami kerugian berulang. Dinas Koperasi dan Perdagangan setempat merespons dengan memperkuat koperasi petani, membuka akses pasar langsung, dan menindak praktik kartel harga. Kebijakan dinas tersebut mencerminkan Sila Kelima Pancasila karena...", "a": ["Mencegah praktik monopoli/kartel yang merugikan rakyat kecil serta memberdayakan kemandirian ekonomi warga melalui kelembagaan koperasi yang berkeadilan", "Mengambil alih seluruh lahan pertanian warga untuk dikelola secara terpusat oleh badan usaha milik daerah", "Memberikan bantuan tunai sesaat kepada petani tanpa membenahi struktur tata niaga dan rantai pasok yang timpang", "Menetapkan harga jual komoditas secara seragam di seluruh Indonesia tanpa mempertimbangkan biaya distribusi wilayah", "Melarang seluruh pelaku usaha swasta membeli komoditas pertanian secara langsung dari petani di tingkat desa"], "k": "A", "e": "Sila ke-5 Pancasila (dan Pasal 33 UUD 1945) menghendaki keadilan ekonomi dengan memberdayakan koperasi dan mencegah pemusatan kekuatan ekonomi yang menindas rakyat."}, {"q": "Sebuah proyek pembangunan kawasan wisata terpadu menawarkan peningkatan pendapatan asli daerah secara signifikan, namun analisis dampak lingkungan menunjukkan proyek tersebut akan merusak ekosistem mangrove pelindung abrasi dan menghilangkan ruang tangkap nelayan tradisional. Jika pejabat daerah menjadikan Pancasila sebagai paradigma pembangunan nasional, keputusan yang paling tepat adalah...", "a": ["Tetap menyetujui proyek tersebut secara penuh karena pertumbuhan ekonomi daerah merupakan satu-satunya ukuran keberhasilan pembangunan", "Menolak desain proyek yang merusak lingkungan serta mewajibkan penataan ulang konsep ekowisata berkelanjutan yang melindungi ekosistem mangrove dan penghidupan nelayan", "Mengabaikan kajian lingkungan selama investor bersedia membayar denda administratif kerusakan ekosistem setiap tahun", "Menyerahkan seluruh pengambilan keputusan perizinan lingkungan kepada pihak konsultan yang dibiayai oleh investor", "Memindahkan seluruh nelayan tradisional ke sektor pekerjaan lain secara paksa agar kawasan pesisir steril untuk investor"], "k": "B", "e": "Pancasila sebagai paradigma pembangunan menempatkan manusia, keadilan sosial, dan kelestarian alam sebagai tujuan utama, bukan sekadar mengejar angka pertumbuhan ekonomi."}, {"q": "Seorang pejabat pembuat komitmen dalam pengadaan barang dan jasa pemerintah mengetahui bahwa salah satu peserta tender yang lolos kualifikasi teknis adalah perusahaan milik adik kandungnya. Agar tetap menjunjung tinggi nilai-nilai Pancasila, sikap paling tepat yang harus diambil pejabat tersebut adalah...", "a": ["Memenangkan perusahaan adiknya dengan alasan kualitas pekerjaannya sudah dikenal baik sehingga mengurangi risiko kegagalan proyek", "Meminta panitia tender lainnya merahasiakan hubungan kekerabatan tersebut agar proses pengadaan berjalan lancar tanpa sorotan publik", "Menyatakan adanya benturan kepentingan secara terbuka dan mengundurkan diri dari proses evaluasi tender tersebut agar penilaian berlangsung objektif dan adil bagi semua peserta", "Tetap memimpin evaluasi tender dengan berjanji di dalam hati akan menilai perusahaan adiknya secara objektif tanpa berpihak", "Menggugurkan perusahaan adiknya secara sepihak pada tahap administrasi meskipun seluruh dokumennya lengkap dan sah"], "k": "C", "e": "Menghindari benturan kepentingan secara transparan menjaga keadilan kompetisi (Sila ke-5) dan keluhuran integritas kemanusiaan (Sila ke-2)."}, {"q": "Dalam sebuah forum lintas organisasi kepemudaan nasional, muncul perdebatan mengenai dasar penentuan etika publik bersama di tengah masyarakat yang sangat majemuk. Seorang peserta mengusulkan agar standar etika publik diambil dari nilai-nilai yang telah disepakati dalam Pancasila. Argumen paling kuat yang mendukung usulan tersebut adalah...", "a": ["Pancasila menghapuskan seluruh norma adat dan nilai agama yang hidup di tengah masyarakat demi menciptakan keseragaman tunggal", "Pancasila disusun dengan mengadopsi secara utuh sistem hukum negara-negara maju sehingga langsung diakui secara internasional", "Pancasila hanya mengatur tata cara upacara kenegaraan sehingga mudah diterapkan tanpa mengubah perilaku sosial sehari-hari", "Pancasila merupakan titik temu (common denominator) yang digali dari kepribadian bangsa sendiri sehingga mampu menyatukan seluruh keragaman tanpa meniadakan identitas masing-masing", "Pancasila memberikan hak dominasi kebijakan kepada kelompok masyarakat yang memiliki jumlah anggota paling besar"], "k": "D", "e": "Pancasila menjadi pemersatu bangsa majemuk karena berakar pada nilai luhur Nusantara dan merangkul seluruh elemen bangsa dalam kesetaraan."}, {"q": "Dalam sebuah diskusi kebijakan publik, seorang narasumber berpendapat bahwa apabila Presiden dan DPR gagal menyepakati program pembangunan strategis, MPR dapat bersidang untuk membatalkan kebijakan Presiden dan memberhentikannya secara langsung karena MPR adalah lembaga tertinggi negara. Tanggapan yang tepat berdasarkan UUD 1945 pasca-amandemen adalah...", "a": ["Pendapat tersebut benar apabila usulan pemberhentian Presiden didukung oleh minimal setengah jumlah gubernur di seluruh Indonesia", "Pendapat tersebut keliru karena dalam sistem presidensial Indonesia, Presiden tidak dapat diberhentikan dalam masa jabatannya dalam keadaan apa pun", "Pendapat tersebut keliru karena kewenangan memberhentikan Presiden di tengah masa jabatan kini sepenuhnya berada di tangan Mahkamah Agung", "Pendapat tersebut benar karena MPR masih memegang kedaulatan rakyat sepenuhnya dan berwenang menilai laporan pertanggungjawaban tahunan Presiden", "Pendapat tersebut keliru karena pasca-amandemen UUD 1945, MPR bukan lagi lembaga tertinggi negara; kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD, sehingga pemberhentian Presiden hanya dapat dilakukan atas pelanggaran hukum tertentu melalui putusan Mahkamah Konstitusi"], "k": "E", "e": "Pasca-amandemen (Pasal 1 ayat 2 dan Pasal 7A UUD 1945), tidak ada lembaga tertinggi negara dan mekanisme impeachment bersifat yuridis-konstitusional melalui MK, bukan sekadar ketidaksepakatan kebijakan."}, {"q": "Sebuah kelompok politik mengusulkan amandemen UUD 1945 yang tidak hanya mengubah pasal-pasal mengenai masa jabatan lembaga negara, tetapi juga hendak merombak rumusan alinea keempat Pembukaan UUD 1945 agar sesuai dengan agenda ekonomi mereka. Ditinjau dari hukum tata negara Indonesia, usulan perubahan Pembukaan UUD 1945 tersebut tidak dapat dibenarkan karena...", "a": ["Pembukaan UUD 1945 merupakan kaidah fundamental negara (Staatsfundamentalnorm) yang memuat Proklamasi dan dasar negara Pancasila; mengubahnya berarti membubarkan negara hasil Proklamasi 17 Agustus 1945", "Perubahan terhadap Pembukaan UUD 1945 hanya dapat diajukan oleh Presiden setelah memperoleh persetujuan Mahkamah Agung", "Alinea keempat Pembukaan UUD 1945 hanya berisi catatan sejarah seremonial tanpa kekuatan mengikat dalam sistem hukum", "Pasal 37 UUD 1945 melarang MPR mengadakan sidang perubahan konstitusi selama masa bakti lima tahun berjalan", "Seluruh bagian UUD 1945 termasuk pasal-pasalnya bersifat permanen dan tidak pernah mengalami amandemen sejak disahkan tahun 1945"], "k": "A", "e": "MPR dalam ketetapan reformasi menegaskan komitmen tidak mengubah Pembukaan UUD 1945 karena kedudukannya sebagai pokok kaidah fundamental negara."}, {"q": "Dalam wacana reformasi tata kelola pemerintahan daerah, muncul gagasan untuk mengubah bentuk negara Indonesia dari Negara Kesatuan menjadi Negara Federal agar setiap provinsi memiliki kedaulatan penuh menyusun konstitusi sendiri. Menurut Pasal 37 ayat (5) UUD 1945, bagaimana status konstitusional gagasan tersebut?", "a": ["Dapat dilakukan secara otomatis setelah dilaksanakan referendum di masing-masing ibu kota provinsi di Indonesia", "Tidak dapat dilakukan perubahan melalui mekanisme amandemen UUD 1945 karena Pasal 37 ayat (5) secara tegas menetapkan bahwa bentuk Negara Kesatuan Republik Indonesia tidak dapat diubah", "Dapat dilakukan apabila diusulkan oleh sekurang-kurangnya dua pertiga dari seluruh Dewan Perwakilan Rakyat Daerah provinsi", "Dapat dilakukan melalui penerbitan Peraturan Pemerintah Pengganti Undang-Undang dalam situasi krisis ekonomi nasional", "Dapat dilakukan apabila disetujui oleh Mahkamah Konstitusi dalam sidang pleno pengujian undang-undang pemerintahan daerah"], "k": "B", "e": "Pasal 37 ayat (5) UUD 1945 mengunci secara eksplisit bahwa bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan."}, {"q": "Dalam proses legislasi nasional, sebuah Rancangan Undang-Undang (RUU) yang diajukan pemerintah ditolak oleh mayoritas fraksi di DPR setelah melalui pembahasan tingkat pertama. Beberapa pihak mengusulkan agar Presiden membubarkan DPR dan mempercepat pemilu legislatif agar RUU tersebut dapat disahkan. Berdasarkan UUD 1945, langkah tersebut tidak mungkin dilakukan karena...", "a": ["Presiden hanya dapat membekukan DPR apabila negara berada dalam status darurat sipil yang diumumkan menteri dalam negeri", "RUU yang ditolak oleh DPR dapat langsung diberlakukan oleh Presiden menjadi undang-undang setelah lewat tiga puluh hari", "Pasal 7C UUD 1945 menegaskan Presiden tidak dapat membekukan dan/atau membubarkan DPR, serta Pasal 20 ayat (2) mensyaratkan setiap RUU dibahas bersama untuk mendapat persetujuan bersama", "Pembubaran DPR hanya dapat dilakukan oleh Presiden setelah memperoleh pertimbangan tertulis dari Badan Pemeriksa Keuangan", "DPR memiliki kewenangan membubarkan kabinet Presiden apabila rancangan undang-undang pemerintah tidak disetujui"], "k": "C", "e": "Sistem presidensial Indonesia dalam UUD 1945 menjamin kedudukan sejajar: Presiden tidak dapat membubarkan DPR (Pasal 7C) dan legislasi memerlukan persetujuan bersama (Pasal 20 ayat 2)."}, {"q": "Sebuah organisasi profesi guru dan masyarakat sipil menilai bahwa salah satu pasal dalam undang-undang yang baru diundangkan bertentangan dengan jaminan hak konstitusional atas kepastian hukum yang adil dalam Pasal 28D ayat (1) UUD 1945. Langkah konstitusional yang paling tepat ditempuh organisasi tersebut adalah...", "a": ["Mengajukan gugatan tata usaha negara kepada Pengadilan Tinggi untuk mencabut keberlakuan pasal undang-undang tersebut", "Mengajukan permohonan uji materiil undang-undang tersebut kepada Mahkamah Agung agar dinyatakan batal demi hukum", "Meminta Presiden menerbitkan Peraturan Presiden guna menghapus pasal undang-undang yang dinilai merugikan warga negara", "Mengajukan permohonan pengujian undang-undang terhadap UUD 1945 (judicial review) kepada Mahkamah Konstitusi", "Menyerukan kepada seluruh anggota profesi untuk tidak mematuhi undang-undang tersebut hingga DPR merevisinya"], "k": "D", "e": "Pasal 24C ayat (1) UUD 1945 memberikan kewenangan kepada Mahkamah Konstitusi untuk menguji undang-undang terhadap UUD 1945 dengan putusan final dan mengikat."}, {"q": "Seorang pelaku usaha mikro merasa dirugikan oleh terbitnya sebuah Peraturan Menteri yang ketentuan perizinannya bertentangan dengan Undang-Undang tentang Usaha Mikro, Kecil, dan Menengah. Berdasarkan pembagian kekuasaan kehakiman dalam UUD 1945, lembaga peradilan yang berwenang menguji Peraturan Menteri tersebut terhadap undang-undang adalah...", "a": ["Mahkamah Konstitusi, karena seluruh sengketa pengujian peraturan perundang-undangan ditangani dalam satu atap di MK", "Komisi Yudisial, karena berwenang mengawasi perilaku pejabat kementerian dalam menyusun peraturan teknis", "Dewan Perwakilan Daerah, karena berwenang mengawasi pelaksanaan undang-undang yang berkaitan dengan ekonomi daerah", "Badan Pemeriksa Keuangan, karena peraturan perizinan usaha berdampak langsung pada penerimaan keuangan negara", "Mahkamah Agung, karena berwenang menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang (Pasal 24A ayat 1 UUD 1945)"], "k": "E", "e": "Pasal 24A ayat (1) UUD 1945 menetapkan Mahkamah Agung berwenang mengadili pada tingkat kasasi serta menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang."}, {"q": "Sebuah kelompok pengunjuk rasa menutup total akses jalan tol utama menuju bandara dan rumah sakit rujukan selama berjam-jam dengan alasan kebebasan menyampaikan pendapat di muka umum dijamin oleh Pasal 28E ayat (3) UUD 1945. Penilaian konstitusional yang tepat atas tindakan tersebut berdasarkan UUD 1945 adalah...", "a": ["Kebebasan menyampaikan pendapat tetap tunduk pada pembatasan yang ditetapkan undang-undang berdasarkan Pasal 28J ayat (2) UUD 1945 demi menghormati hak orang lain serta ketertiban umum", "Pembatasan unjuk rasa dapat dilakukan secara bebas oleh pejabat daerah tanpa memerlukan dasar pengaturan dalam undang-undang", "Pasal 28E UUD 1945 hanya berlaku bagi penyampaian pendapat melalui media cetak dan tidak mencakup unjuk rasa di ruang publik", "Hak menyampaikan pendapat bersifat mutlak tanpa batas sehingga aparat keamanan tidak berwenang menertibkan penutupan akses layanan darurat", "Hak pengguna jalan dan pasien rumah sakit dapat dikesampingkan sepenuhnya selama unjuk rasa menyampaikan aspirasi publik"], "k": "A", "e": "Pasal 28J ayat (2) UUD 1945 menegaskan pelaksanaan HAM dibatasi undang-undang untuk menjamin pengakuan dan penghormatan atas hak serta kebebasan orang lain dan ketertiban umum."}, {"q": "Ketika terjadi krisis keuangan global mendadak yang mengancam stabilitas sistem perbankan nasional sementara DPR sedang memasuki masa reses, Presiden menerbitkan Peraturan Pemerintah Pengganti Undang-Undang (Perppu) untuk menyelamatkan likuiditas nasional. Agar Perppu tersebut sah menjadi undang-undang secara permanen menurut Pasal 22 UUD 1945, mekanisme selanjutnya adalah...", "a": ["Perppu hanya dapat dicabut oleh Presiden sendiri apabila kondisi krisis keuangan dinyatakan telah berakhir", "Perppu wajib diajukan ke DPR dalam persidangan yang berikut untuk mendapat persetujuan; apabila DPR menolak, Perppu tersebut harus dicabut", "Perppu cukup disetujui oleh pimpinan DPR bersama menteri terkait tanpa perlu dibahas dalam rapat paripurna DPR", "Perppu wajib dimintakan pengesahan kepada Mahkamah Konstitusi terlebih dahulu sebelum dilaksanakan oleh lembaga keuangan", "Perppu otomatis berubah status menjadi undang-undang setelah berlaku selama enam bulan tanpa melalui pembahasan DPR"], "k": "B", "e": "Pasal 22 ayat (2) dan (3) UUD 1945 mengatur kontrol DPR atas Perppu: diajukan pada masa sidang berikutnya untuk disetujui menjadi UU atau dicabut."}, {"q": "Sebuah pemerintah provinsi merancang APBD dengan mengalokasikan anggaran pendidikan hanya sebesar 11 persen dari total belanja daerah dengan alasan sisanya dialihkan untuk membangun gedung perkantoran pemerintahan baru. Berdasarkan Pasal 31 ayat (4) UUD 1945, rancangan anggaran tersebut harus dievaluasi karena...", "a": ["Anggaran pendidikan daerah seharusnya dikelola seluruhnya oleh kementerian pendidikan pusat tanpa melalui APBD", "Pembangunan gedung perkantoran pemerintahan dilarang sepenuhnya oleh undang-undang keuangan daerah", "UUD 1945 mengamanatkan negara memprioritaskan anggaran pendidikan sekurang-kurangnya dua puluh persen dari APBN dan APBD untuk memenuhi kebutuhan penyelenggaraan pendidikan nasional", "Pemerintah provinsi bebas menentukan persentase anggaran pendidikan asalkan tingkat kelulusan ujian daerah sudah tinggi", "Alokasi anggaran pendidikan sebesar dua puluh persen hanya mengikat pemerintah pusat dalam APBN dan tidak berlaku bagi APBD"], "k": "C", "e": "Pasal 31 ayat (4) UUD 1945 mewajibkan prioritas anggaran pendidikan minimal 20% baik pada APBN maupun APBD."}, {"q": "Sebuah perusahaan pertambangan asing mengajukan gugatan karena menolak kewajiban membangun fasilitas pengolahan dan pemurnian mineral di dalam negeri (hilirisasi) serta kewajiban reklamasi pascatambang yang ditetapkan pemerintah. Kebijakan pemerintah mewajibkan hilirisasi dan reklamasi tersebut memiliki landasan konstitusional kuat dalam Pasal 33 UUD 1945 karena...", "a": ["Pasal 33 UUD 1945 melarang seluruh bentuk penanaman modal asing di sektor pertambangan dan energi nasional", "Negara wajib mengambil alih seluruh operasional teknis perusahaan swasta tanpa melalui mekanisme perizinan hukum", "Prinsip efisiensi ekonomi membolehkan eksploitasi bahan mentah secara langsung tanpa kewajiban pemulihan lingkungan", "Bumi, air, dan kekayaan alam dikuasai negara untuk sebesar-besar kemakmuran rakyat serta perekonomian diselenggarakan berdasarkan prinsip kemandirian dan berwawasan lingkungan", "Kekayaan alam di wilayah Indonesia sepenuhnya menjadi milik pemerintah kabupaten tanpa pengawasan pemerintah pusat"], "k": "D", "e": "Pasal 33 ayat (3) dan (4) UUD 1945 menegaskan hak menguasai negara demi kemakmuran rakyat dengan prinsip kemandirian, efisiensi berkeadilan, dan berwawasan lingkungan."}, {"q": "Di sebuah kota besar, razia penertiban ketertiban umum menjaring puluhan anak jalanan dan lansia terlantar yang tidak memiliki tempat tinggal maupun dokumen kependudukan. Pemerintah kota kemudian membangun rumah singgah terpadu, memfasilitasi perekaman identitas kependudukan, layanan kesehatan, serta pelatihan keterampilan kerja. Langkah pemerintah kota tersebut merupakan wujud nyata amanat Pasal 34 UUD 1945 karena...", "a": ["Pemeliharaan warga terlantar bertujuan memindahkan seluruh penduduk berpenghasilan rendah ke luar batas wilayah perkotaan", "Penanganan penyandang masalah kesejahteraan sosial merupakan syarat utama untuk memperoleh bantuan pinjaman luar negeri", "Tanggung jawab pemeliharaan anak terlantar sepenuhnya merupakan kewenangan lembaga sosial swasta tanpa anggaran publik", "Jaminan sosial negara hanya diberikan kepada warga yang telah memiliki kartu tanda penduduk sebelum razia dilakukan", "Negara memelihara fakir miskin dan anak-anak terlantar serta memberdayakan masyarakat yang lemah dan tidak mampu sesuai martabat kemanusiaan"], "k": "E", "e": "Pasal 34 ayat (1) dan (2) UUD 1945 mewajibkan negara memelihara fakir miskin dan anak terlantar serta memberdayakan kelompok lemah secara bermartabat."}, {"q": "Dalam laporan hasil pemeriksaan pengelolaan dana bantuan sosial di sebuah kementerian, Badan Pemeriksa Keuangan (BPK) menemukan adanya ketidaksesuaian penyaluran anggaran senilai puluhan miliar rupiah. Berdasarkan Pasal 23E ayat (2) dan (3) UUD 1945, tindak lanjut konstitusional atas hasil pemeriksaan BPK tersebut adalah...", "a": ["Hasil pemeriksaan BPK diserahkan kepada DPR, DPD, dan DPRD sesuai kewenangannya untuk ditindaklanjuti oleh lembaga perwakilan dan badan terkait sesuai undang-undang", "Hasil pemeriksaan BPK disimpan secara rahasia oleh Presiden dan tidak boleh dipublikasikan kepada lembaga perwakilan", "BPK mengambil alih pengelolaan anggaran kementerian tersebut pada tahun anggaran berikutnya hingga temuan selesai", "BPK secara langsung menjatuhkan vonis hukuman pidana penjara kepada pejabat pengelola anggaran yang terbukti lalai", "DPR membatalkan laporan BPK apabila dinilai dapat menurunkan tingkat kepercayaan publik terhadap pemerintah"], "k": "A", "e": "Pasal 23E UUD 1945 menegaskan BPK menyerahkan hasil pemeriksaan kepada DPR, DPD, dan DPRD untuk ditindaklanjuti sesuai mekanisme pengawasan dan penegakan hukum."}, {"q": "Seorang kepala bidang di dinas perizinan daerah menemukan bahwa standar operasional prosedur (SOP) internal yang disusun lima tahun lalu masih mensyaratkan surat rekomendasi tambahan yang telah dihapus oleh Peraturan Pemerintah terbaru tentang kemudahan berusaha. Tindakan yang mencerminkan kepatuhan pada asas hierarki peraturan perundang-undangan di bawah UUD 1945 adalah...", "a": ["Menolak penerapan Peraturan Pemerintah baru dengan alasan kondisi administratif daerah memiliki kekhususan tersendiri", "Segera mengusulkan revisi SOP internal kepada pimpinan dinas dan menerapkan ketentuan Peraturan Pemerintah terbaru karena aturan yang lebih tinggi mengesampingkan aturan yang lebih rendah", "Memberikan pilihan bebas kepada pemohon untuk mengikuti SOP lama atau Peraturan Pemerintah baru sesuai kenyamanan petugas", "Menunda penerbitan seluruh izin usaha di dinas tersebut sampai kementerian terkait mengirimkan surat teguran tertulis", "Tetap mewajibkan pemohon melampirkan surat rekomendasi lama hingga dokumen SOP internal dicetak ulang pada tahun anggaran depan"], "k": "B", "e": "Berdasarkan asas lex superior derogat legi inferior, Peraturan Pemerintah mengesampingkan SOP internal yang bertentangan dengannya."}, {"q": "Seorang kepala daerah di wilayah penghasil sumber daya energi mengusulkan agar pemerintah provinsinya diberikan kewenangan membentuk kebijakan luar negeri mandiri untuk menandatangani perjanjian pertahanan dan perdagangan langsung dengan negara asing tanpa persetujuan Pemerintah Pusat. Usulan tersebut bertentangan dengan prinsip NKRI dalam Pasal 18 UUD 1945 dan UU Pemerintahan Daerah karena...", "a": ["Kerja sama dengan negara asing hanya dapat dilakukan oleh badan usaha milik daerah setelah disahkan oleh DPRD provinsi", "Pemerintah pusat melarang seluruh bentuk promosi potensi ekonomi daerah kepada pelaku usaha dari luar negeri", "Indonesia adalah negara kesatuan dengan otonomi daerah dalam kerangka NKRI, di mana urusan politik luar negeri dan pertahanan merupakan urusan absolut Pemerintah Pusat", "Pemerintah provinsi hanya diperbolehkan menjalin kerja sama luar negeri apabila mendapat persetujuan dari pemerintah kabupaten di wilayahnya", "Otonomi daerah di Indonesia menganut sistem negara bagian federasi yang membatasi kerja sama pada bidang kebudayaan saja"], "k": "C", "e": "Dalam NKRI (Pasal 18 UUD 1945 & UU No. 23/2014), daerah memiliki otonomi luas, namun urusan absolut (politik luar negeri, pertahanan, keamanan, yustisi, moneter/fiskal, agama) dipegang penuh Pemerintah Pusat."}, {"q": "Ketika terjadi konflik sosial yang dipicu isu keyakinan di sebuah kabupaten, pemerintah kabupaten setempat berencana menerbitkan peraturan daerah yang mengatur penafsiran ajaran agama dan menetapkan sanksi pidana bagi aliran tertentu. Langkah tersebut melampaui kewenangan daerah dan berpotensi memecah keutuhan NKRI karena...", "a": ["Konflik sosial di daerah harus dibiarkan selesai secara alami tanpa keterlibatan aparatur pemerintahan maupun penegak hukum", "Pengaturan sanksi pidana di bidang keagamaan hanya boleh ditetapkan melalui peraturan gubernur di tingkat provinsi", "Pemerintah kabupaten seharusnya menyerahkan pembentukan peraturan mengenai agama kepada pemerintah desa setempat", "Urusan agama dan yustisi merupakan urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan Pemerintah Pusat demi menjaga kesatuan hukum dan kerukunan nasional", "Pemerintah daerah tidak memiliki peran sama sekali dalam memfasilitasi dialog kerukunan antarumat beragama"], "k": "D", "e": "Agama dan yustisi termasuk dalam enam urusan pemerintahan absolut Pemerintah Pusat (Pasal 10 UU No. 23/2014) agar tidak terjadi fragmentasi hukum di wilayah NKRI."}, {"q": "Sebuah kapal riset asing memasuki perairan laut di antara pulau-pulau kepulauan Indonesia dan melakukan pengambilan sampel sumber daya hayati tanpa izin pemerintah Indonesia dengan dalih perairan tersebut berada di luar batas 12 mil dari garis pantai pulau terdekat. Berdasarkan prinsip Deklarasi Djuanda 1957 dan Pasal 25A UUD 1945, sikap tegas pemerintah Indonesia didasarkan pada ketentuan bahwa...", "a": ["Kapal riset asing bebas melakukan penelitian sumber daya alam di perairan Indonesia selama tidak membawa persenjataan militer", "Pengawasan wilayah perairan antar-pulau sepenuhnya menjadi kewenangan pemerintah kabupaten pesisir terdekat", "Setiap pulau di Indonesia memiliki batas laut teritorial terpisah sehingga perairan di tengah kepulauan berstatus laut lepas internasional", "Indonesia hanya memiliki hak berdaulat atas wilayah daratan pulau tanpa yurisdiksi atas ruang laut di antara kepulauan", "Laut di antara dan di dalam kepulauan Indonesia merupakan perairan kepulauan yang berada di bawah kedaulatan penuh NKRI sebagai satu kesatuan wilayah negara kepulauan"], "k": "E", "e": "Deklarasi Djuanda (diakui UNCLOS 1982 dan Pasal 25A UUD 1945) menetapkan konsep negara kepulauan (archipelagic state): laut di antara pulau-pulau adalah pemersatu kedaulatan NKRI."}, {"q": "Dalam pelaksanaan otonomi khusus di Papua dan keistimewaan di Aceh serta DI Yogyakarta berdasarkan Pasal 18B ayat (1) UUD 1945, sebagian masyarakat mempertanyakan mengapa daerah-daerah tersebut memiliki pengaturan khusus yang berbeda dengan provinsi lainnya. Penjelasan yang paling tepat dalam bingkai NKRI adalah...", "a": ["Pengakuan kekhususan dan keistimewaan merupakan bentuk desentralisasi asimetris untuk menghormati akar sejarah dan mempercepat kesejahteraan masyarakat guna memperkukuh kesetiaan pada NKRI", "Pengaturan khusus tersebut berlaku sementara selama satu periode pemilihan kepala daerah sebelum dihapuskan sepenuhnya", "Pemberian otonomi khusus bertujuan mempersiapkan daerah-daerah tersebut untuk membentuk pemerintahan konfederasi mandiri", "Status daerah khusus memberikan kedaulatan terpisah sehingga undang-undang nasional tidak lagi berlaku di wilayah tersebut", "Daerah istimewa dibebaskan dari kewajiban menjamin hak asasi manusia dan kesetaraan warga negara di hadapan hukum"], "k": "A", "e": "Pasal 18B ayat (1) UUD 1945 menunjukkan kelenturan NKRI dalam menghargai kekhasan historis dan kultural daerah demi memperkuat persatuan nasional."}, {"q": "Sebuah pemerintah kabupaten menerbitkan kebijakan rekrutmen pegawai kontrak daerah yang mensyaratkan pelamar wajib merupakan putra daerah asli yang lahir dan ber-KTP di kabupaten tersebut minimal sepuluh tahun, meskipun posisi yang dibutuhkan adalah tenaga medis spesialis yang sangat langka. Ditinjau dari Wawasan Nusantara dalam bingkai NKRI, kebijakan tersebut keliru karena...", "a": ["Setiap warga negara hanya diperbolehkan bekerja di instansi pemerintah sesuai dengan provinsi tempat kelahirannya", "Bertentangan dengan prinsip satu kesatuan wilayah politik dan ruang hidup bangsa Indonesia serta menghambat pemenuhan hak pelayanan kesehatan masyarakat", "Kebijakan rekrutmen pegawai daerah sepenuhnya ditentukan oleh organisasi profesi tanpa campur tangan kepala daerah", "Tenaga medis spesialis hanya boleh direkrut oleh kementerian kesehatan pusat tanpa melalui pemerintah daerah", "Wawasan Nusantara mewajibkan seluruh pemerintah daerah merekrut pegawai dari luar pulau demi pemerataan penduduk"], "k": "B", "e": "Wawasan Nusantara memandang seluruh wilayah Indonesia sebagai satu kesatuan politik, sosial, dan ekonomi; sentimen kedaerahan sempit merusak integrasi NKRI."}, {"q": "Ketika terjadi ketegangan antarwarga dari dua daerah perbatasan kabupaten akibat perebutan akses air irigasi pertanian di musim kemarau, langkah penyelesaian yang paling mencerminkan semangat menjaga keutuhan NKRI adalah...", "a": ["Mengutamakan pasokan air irigasi bagi kabupaten yang memiliki jumlah penduduk lebih besar tanpa kompensasi bagi daerah hilir", "Menutup seluruh pintu air irigasi selama musim kemarau agar tidak ada pihak yang merasa dirugikan", "Memfasilitasi dialog lintas pemerintah kabupaten bersama tokoh masyarakat dan dinas pengairan untuk menyusun jadwal pembagian air yang adil dan berkelanjutan", "Membangun tembok pembatas permanen di sepanjang saluran irigasi agar air hanya mengalir ke wilayah kabupaten hulu", "Membiarkan warga kedua kabupaten menyelesaikan sengketa secara langsung tanpa keterlibatan pemerintah daerah"], "k": "C", "e": "Keutuhan NKRI menuntut kolaborasi antardaerah dan penyelesaian konflik sumber daya secara adil berbasis semangat persaudaraan sebangsa."}, {"q": "Menjelang pemilihan kepala daerah serentak, beredar konten hoaks terorganisasi di media sosial yang memprovokasi warga pendatang dan warga lokal di sebuah kota pelabuhan agar saling memboikot usaha ekonomi satu sama lain. Langkah paling strategis yang perlu dilakukan pemerintah daerah bersama elemen masyarakat untuk menjaga ketahanan NKRI adalah...", "a": ["Mengabaikan provokasi di media sosial karena dianggap hanya dinamika politik biasa yang akan hilang dengan sendirinya", "Meminta warga pendatang menghentikan sementara aktivitas perdagangan mereka hingga proses pemungutan suara selesai", "Membentuk kelompok pengamanan swasta berdasarkan asal daerah masing-masing warga untuk menjaga kawasan pasar", "Menggelar klarifikasi fakta secara cepat, mempertemukan tokoh lintas komunitas dalam dialog publik yang menyejukkan, dan menindak penyebar ujaran kebencian sesuai hukum", "Memutus layanan internet di seluruh wilayah kota pelabuhan selama masa kampanye pemilihan kepala daerah berlangsung"], "k": "D", "e": "Ketahanan NKRI di era informasi dijaga melalui respons cepat berbasis literasi, dialog lintas tokoh, dan penegakan hukum yang adil terhadap provokator SARA."}, {"q": "Sebuah peraturan daerah di provinsi penghasil komoditas pangan menetapkan pungutan retribusi khusus bagi setiap truk pengangkut bahan pangan yang keluar menuju provinsi tetangga demi meningkatkan pendapatan asli daerah. Pemerintah pusat membatalkan ketentuan retribusi tersebut karena...", "a": ["Pemerintah provinsi tidak diperbolehkan memungut pajak maupun retribusi daerah dalam bentuk apa pun menurut undang-undang", "Retribusi daerah hanya boleh dikenakan terhadap komoditas yang diimpor langsung dari luar negeri melalui pelabuhan", "Seluruh perdagangan komoditas pangan antarpulau harus dikelola secara monopoli oleh badan usaha milik negara", "Pengaturan lalu lintas kendaraan angkutan barang sepenuhnya merupakan kewenangan desa yang dilintasi jalan raya", "Menghambat kelancaran arus distribusi logistik nasional, memicu inflasi daerah lain, dan bertentangan dengan prinsip kesatuan ekonomi wilayah NKRI"], "k": "E", "e": "Dalam NKRI, seluruh wilayah kepulauan adalah satu kesatuan ekonomi; pemerintah daerah dilarang membuat hambatan tarif/retribusi lintas daerah."}, {"q": "Seorang ASN muda asal kota besar ditempatkan sebagai tenaga penyuluh dan administrator layanan publik di kecamatan terluar yang berbatasan langsung dengan negara tetangga. Selama bertugas, ia tidak hanya menertibkan administrasi warga, tetapi juga aktif menjembatani komunikasi warga perbatasan dengan program pembangunan pemerintah. Peran ASN tersebut mencerminkan fungsi strategis dalam NKRI sebagai...", "a": ["Perekat dan pemersatu bangsa yang menghadirkan wajah negara secara nyata dan berkeadilan di beranda terdepan NKRI", "Aparat keamanan bersenjata yang menggantikan tugas pokok prajurit TNI dalam menjaga patok batas negara", "Pengawas politik yang membatasi warga perbatasan menyampaikan aspirasi kritik kepada pemerintah pusat", "Pengganti peran lembaga adat setempat dalam memutuskan sengketa waris dan tradisi kebudayaan warga perbatasan", "Pengelola tunggal seluruh usaha perdagangan lintas batas agar tidak dijalankan oleh masyarakat lokal"], "k": "A", "e": "UU ASN menegaskan salah satu fungsi utama ASN adalah sebagai perekat dan pemersatu bangsa di seluruh wilayah NKRI."}, {"q": "Di sebuah pulau kecil terluar yang berbatasan dengan negara tetangga, nelayan asing kerap masuk menangkap ikan secara ilegal dan sebagian warga setempat mulai terbiasa menggunakan mata uang negara tetangga karena keterbatasan akses logistik dan perbankan nasional. Kebijakan terpadu yang paling mencerminkan penguatan kedaulatan NKRI berdasarkan Pasal 25A UUD 1945 adalah...", "a": ["Merelokasi seluruh penduduk pulau terluar ke pulau induk agar biaya pengawasan wilayah perbatasan menjadi lebih hemat", "Memperkuat patroli pengawasan laut, membangun konektivitas transportasi logistik rutin, serta menghadirkan layanan perbankan dan peredaran rupiah secara memadai", "Melegalkan penggunaan mata uang asing sebagai alat pembayaran utama di seluruh wilayah kabupaten perbatasan", "Menyerahkan pengelolaan pengawasan perairan pulau terluar kepada perusahaan swasta asing melalui skema sewa wilayah", "Menutup akses pelayaran warga pulau terluar menuju wilayah daratan utama guna mencegah penyelundupan barang"], "k": "B", "e": "Kedaulatan NKRI di wilayah terluar dijaga secara menyeluruh melalui pertahanan laut, konektivitas ekonomi, dan kedaulatan mata uang Rupiah."}, {"q": "Apabila muncul kelompok bersenjata yang hendak memisahkan suatu wilayah dari Negara Kesatuan Republik Indonesia dengan memanfaatkan isu ketimpangan pembangunan daerah, pendekatan komprehensif yang selaras dengan konstitusi dan nilai kebangsaan adalah...", "a": ["Mengabulkan tuntutan pemisahan wilayah secara langsung agar anggaran belanja negara dapat dialihkan ke provinsi lain", "Menghentikan seluruh layanan pendidikan dan kesehatan di wilayah tersebut hingga situasi keamanan pulih sepenuhnya", "Memadukan percepatan pembangunan kesejahteraan yang berkeadilan, dialog bermartabat dengan elemen masyarakat, serta penegakan hukum yang tegas dan terukur terhadap aksi kekerasan bersenjata", "Menyerahkan penyelesaian persoalan kedaulatan wilayah NKRI tersebut kepada keputusan organisasi nonpemerintah asing", "Mengabaikan tuntutan kesejahteraan masyarakat setempat dan hanya mengandalkan pendekatan keamanan semata tanpa pembangunan"], "k": "C", "e": "Menjaga keutuhan NKRI menuntut penyelesaian akar masalah kesejahteraan secara persuasif sekaligus penegakan hukum yang sah terhadap ancaman kedaulatan."}, {"q": "Dalam sebuah diskusi mahasiswa, seorang peserta menyatakan bahwa slogan 'NKRI Harga Mati' membuat warga negara tidak boleh mengkritik kebijakan pemerintah pusat yang dinilai kurang adil bagi daerah. Tanggapan yang paling mencerminkan pemahaman konstruktif tentang NKRI adalah...", "a": ["Keutuhan negara kesatuan menuntut keseragaman pendapat politik seluruh warga negara tanpa perbedaan pandangan", "Daerah yang merasa kebijakannya kurang terakomodasi berhak menangguhkan keberlakuan undang-undang nasional di wilayahnya", "Kritik terhadap kebijakan pemerintah pusat hanya boleh disampaikan oleh kepala daerah dalam sidang tertutup bersama Presiden", "Komitmen menjaga keutuhan NKRI justru diwujudkan dengan merawat persatuan bangsa sambil terus menyampaikan kritik konstruktif agar pemerintahan berjalan adil dan demokratis", "Slogan kebangsaan hanya berfungsi sebagai simbol upacara dan tidak memiliki keterkaitan dengan kualitas tata kelola pemerintahan"], "k": "D", "e": "Menjaga NKRI bukan sikap anti-kritik, melainkan merawat rumah bersama Indonesia melalui demokrasi sehat, keadilan sosial, dan persatuan."}, {"q": "Dalam menyusun aturan tata tertib baru di sebuah sekolah negeri, seorang anggota komite mengusulkan agar seluruh siswa menggunakan satu logat tutur baku tertentu bahkan saat istirahat dan meniadakan ekstrakurikuler kesenian daerah agar tidak terbentuk kelompok berdasarkan asal suku. Usulan tersebut tidak selaras dengan makna filosofis semboyan Bhinneka Tunggal Ika (Pasal 36A UUD 1945) karena...", "a": ["Setiap siswa berhak menolak penggunaan bahasa Indonesia dalam forum resmi sekolah demi mempertahankan bahasa daerahnya", "Bahasa Indonesia tidak boleh digunakan sebagai bahasa pengantar pembelajaran di sekolah yang siswanya berasal dari satu daerah", "Kesenian daerah hanya boleh dipelajari di lembaga adat luar sekolah dan dilarang masuk dalam kegiatan kesiswaan", "Persatuan di lingkungan sekolah hanya dapat dicapai apabila siswa dikelompokkan ke dalam kelas terpisah sesuai asal suku", "Bhinneka Tunggal Ika merawat persatuan dengan menghargai keberagaman identitas budaya dan bahasa daerah, bukan dengan menyeragamkan atau menghapus kekhasan masing-masing"], "k": "E", "e": "Bhinneka Tunggal Ika menolak baik penyeragaman paksa (asimilasi total) maupun pengotak-ngotakan (segregasi); keberagaman dirawat dalam persatuan."}, {"q": "Dalam proses seleksi terbuka jabatan pimpinan tinggi pratama di sebuah pemerintah daerah, dua kandidat memiliki nilai kompetensi manajerial dan teknis yang unggul. Sebagian pihak berbisik kepada panitia seleksi agar memilih kandidat yang berasal dari suku mayoritas setempat demi kenyamanan komunikasi sosial, meskipun kandidat lainnya memiliki rekam jejak kinerja dan inovasi lebih tinggi. Sikap panitia seleksi yang mencerminkan Bhinneka Tunggal Ika adalah...", "a": ["Menetapkan peringkat secara objektif berdasarkan sistem merit, kompetensi, dan rekam jejak kinerja tanpa diskriminasi suku, agama, ras, maupun latar belakang daerah", "Menambahkan poin penilaian khusus bagi pelamar yang lahir di kabupaten tersebut sebagai bentuk penghargaan kedaerahan", "Membatalkan proses seleksi terbuka dan menunjuk pejabat pelaksana tugas dari kalangan internal yang paling senior", "Memilih kandidat dari suku mayoritas setempat agar tidak memicu pertanyaan dari organisasi kemasyarakatan lokal", "Membagi masa jabatan pimpinan tersebut menjadi dua periode bergantian antara kandidat suku lokal dan kandidat pendatang"], "k": "A", "e": "Sistem merit dalam manajemen ASN (UU ASN) mencerminkan keadilan dan kebinekaan: setiap warga negara memiliki kesempatan setara berdasarkan kompetensi."}, {"q": "Di sebuah sekolah menengah negeri yang siswanya berasal dari beragam agama, OSIS merencanakan kegiatan bakti sosial dan buka puasa bersama pada bulan Ramadan. Sebagian panitia mengusulkan agar seluruh siswa nonmuslim diwajibkan mengikuti rangkaian ceramah keagamaan hingga selesai sebagai bentuk solidaritas. Pengaturan acara yang lebih tepat sesuai nilai Bhinneka Tunggal Ika adalah...", "a": ["Memisahkan siswa berdasarkan agama ke dalam gedung berbeda selama bulan Ramadan agar tidak terjadi interaksi lintas iman", "Mengajak seluruh siswa berkolaborasi dalam kegiatan bakti sosial kemanusiaan, sementara sesi ibadah dan ceramah diikuti oleh siswa muslim secara khidmat dengan penghormatan penuh dari teman-temannya", "Melarang pelaksanaan kegiatan keagamaan apa pun di lingkungan sekolah negeri agar tidak menyinggung perbedaan keyakinan", "Mewajibkan seluruh siswa tanpa kecuali mengikuti seluruh ritual keagamaan sebagai syarat memperoleh nilai sikap toleransi", "Hanya mengizinkan kegiatan keagamaan bagi agama dengan jumlah siswa terbanyak dan menolak usulan kegiatan agama lainnya"], "k": "B", "e": "Bhinneka Tunggal Ika menghormati kemurnian ibadah masing-masing umat tanpa pemaksaan, sekaligus membuka ruang kerja sama sosial lintas keyakinan."}, {"q": "Dalam sebuah rapat evaluasi kerja lintas daerah, seorang peserta menyindir metode kerja tim dari provinsi lain sebagai 'lamban dan kurang modern' dibandingkan kebiasaan budaya daerah asalnya, sehingga suasana diskusi menjadi tegang dan defensif. Sikap etnosentrisme semacam ini berbahaya bagi implementasi Bhinneka Tunggal Ika karena...", "a": ["Mempermudah pimpinan rapat dalam membagi tugas berdasarkan kesamaan latar belakang budaya masing-masing pegawai", "Meningkatkan kebanggaan identitas lokal yang diperlukan untuk bersaing dalam perdagangan antarprovinsi", "Menilai budaya kelompok sendiri sebagai tolok ukur superioritas sambil merendahkan kelompok lain sehingga memicu prasangka dan merusak kolaborasi kebangsaan", "Mempercepat pengambilan keputusan strategis karena hanya satu standar budaya kerja yang dijadikan acuan utama", "Mendorong setiap peserta rapat untuk mempelajari keunggulan sistem kerja tradisional dari berbagai daerah di Indonesia"], "k": "C", "e": "Etnosentrisme adalah penghambat utama persatuan dalam masyarakat majemuk; Bhinneka Tunggal Ika menuntut sikap saling menghargai dan belajar antarkelompok."}, {"q": "Sebuah pemerintah kota merencanakan revitalisasi kawasan taman budaya dan alun-alun kota. Agar ruang publik tersebut menjadi wahana efektif mempererat Bhinneka Tunggal Ika di tengah masyarakat urban yang heterogen, desain kebijakan pengelolaan yang paling tepat adalah...", "a": ["Memberlakukan tarif masuk berbeda antara warga ber-KTP kota setempat dengan warga pendatang dari luar provinsi", "Membagi area taman kota menjadi beberapa zona tertutup berdasarkan asal suku dan komunitas agama agar tidak saling bercampur", "Memberikan hak pengelolaan panggung seni kota secara eksklusif kepada satu sanggar budaya resmi pemerintah daerah", "Membuka akses ruang publik secara inklusif bagi seluruh warga tanpa sekat kelompok, menyediakan fasilitas ramah difabel, dan memberi panggung bergilir bagi beragam ekspresi seni Nusantara", "Menghapus seluruh pertunjukan seni tradisi daerah dan menggantinya dengan hiburan modern agar terlihat kosmopolitan"], "k": "D", "e": "Ruang publik yang inklusif mempertemukan warga lintas identitas dalam kesetaraan serta merayakan kekayaan budaya Nusantara secara harmonis."}, {"q": "Ketika bertugas sebagai panitia kegiatan nasional yang diikuti perwakilan pemuda dari 38 provinsi, seorang koordinator acara menemukan adanya kesalahpahaman komunikasi akibat perbedaan dialek dan kebiasaan bertutur antarpeserta. Sikap yang paling sesuai dengan Bhinneka Tunggal Ika adalah...", "a": ["Melarang seluruh peserta menggunakan bahasa atau logat daerah masing-masing selama berada di lingkungan kegiatan", "Menegur peserta yang memiliki logat daerah kental di hadapan forum agar segera mengubah cara berbicaranya", "Mengelompokkan peserta hanya dengan rekan yang berasal dari pulau yang sama agar komunikasi berjalan cepat", "Membiarkan kesalahpahaman tersebut berlarut-larut agar peserta belajar menyelesaikan konflik komunikasi sendiri", "Menjembatani komunikasi dengan penuh empati, mengajak peserta menggunakan bahasa Indonesia sebagai bahasa persatuan saat berdiskusi bersama, sekaligus menghargai kekayaan bahasa daerah"], "k": "E", "e": "Bahasa Indonesia berfungsi sebagai bahasa pemersatu lintas suku (Sumpah Pemuda & Pasal 36 UUD 1945) tanpa meniadakan penghormatan terhadap bahasa daerah (Pasal 32 ayat 2)."}, {"q": "Di sebuah kompleks perumahan yang dihuni warga berbagai agama dan suku, terjadi banjir lokal yang merendam sebagian rumah warga. Warga yang rumahnya tidak terdampak segera bergotong royong mengevakuasi barang, menyediakan makanan hangat, dan membersihkan lumpur di rumah tetangga tanpa memandang perbedaan latar belakang. Perilaku warga tersebut merupakan wujud 'toleransi aktif' dalam Bhinneka Tunggal Ika karena...", "a": ["Tidak sekadar membiarkan keberadaan pihak yang berbeda, melainkan hadir membangun solidaritas dan kerja sama kemanusiaan yang nyata demi keselamatan bersama", "Menghindari interaksi sosial sehari-hari dengan tetangga berbeda keyakinan kecuali saat terjadi keadaan darurat", "Membatasi bantuan logistik hanya bagi warga yang rutin mengikuti kegiatan pertemuan warga setiap akhir pekan", "Mengambil alih seluruh tanggung jawab pemerintah daerah dalam penanganan drainase dan penanggulangan banjir kota", "Menyeragamkan tata cara ibadah warga kompleks agar tercipta kekompakan spiritual saat menghadapi musibah bencana"], "k": "A", "e": "Toleransi aktif melampaui sikap sekadar 'tidak mengganggu'; ia diwujudkan melalui empati, solidaritas, dan gotong royong lintas identitas."}, {"q": "Sebuah tim penyusun modul pembelajaran sejarah dan pendidikan kewarganegaraan tingkat nasional diminta merevisi buku ajar agar lebih mencerminkan semangat Bhinneka Tunggal Ika. Langkah editorial yang paling tepat dilakukan tim tersebut adalah...", "a": ["Menyusun versi buku ajar sejarah yang berbeda-beda narasi kebangsaannya untuk masing-masing provinsi di Indonesia", "Menghadirkan narasi yang proporsional dan bermartabat mengenai kontribusi tokoh pahlawan, budaya, serta perjuangan dari berbagai wilayah Indonesia dalam membangun bangsa", "Menghapus pembahasan mengenai keberagaman suku dan tradisi lokal supaya peserta didik berorientasi pada identitas global", "Memfokuskan pembahasan sejarah hanya pada peristiwa yang terjadi di ibu kota negara agar alur materi lebih ringkas", "Menjadikan budaya satu daerah tertentu sebagai standar utama dalam menilai kemajuan peradaban daerah lainnya"], "k": "B", "e": "Pendidikan berbasis Bhinneka Tunggal Ika menumbuhkan kesadaran kolektif bahwa NKRI lahir dan tumbuh dari perjuangan seluruh penjuru Nusantara."}, {"q": "Seorang camat mendapati adanya penolakan dari segelintir warga terhadap rencana pendirian rumah ibadah salah satu agama minoritas meskipun seluruh persyaratan administratif dan rekomendasi forum kerukunan umat beragama (FKUB) telah terpenuhi sesuai peraturan. Tindakan camat yang mencerminkan Bhinneka Tunggal Ika dan negara hukum adalah...", "a": ["Menunda penyelesaian persoalan tersebut tanpa batas waktu agar tidak memengaruhi stabilitas politik lokal", "Membiarkan warga yang menolak dan pemohon izin berkonflik langsung tanpa mediasi dari pemerintah kecamatan", "Memfasilitasi dialog terbuka bersama FKUB, tokoh masyarakat, dan aparat keamanan untuk memberikan pemahaman hukum serta melindungi hak konstitusional warga negara beribadah", "Membatalkan izin pendirian rumah ibadah tersebut secara sepihak demi meredam tekanan dari segelintir warga yang menolak", "Meminta pemohon izin memindahkan lokasi rumah ibadah ke kecamatan lain meskipun telah memenuhi syarat sah"], "k": "C", "e": "Dalam negara hukum berlandaskan Pancasila dan Bhinneka Tunggal Ika, hak konstitusional warga yang telah memenuhi ketentuan hukum wajib dilindungi melalui mediasi dan ketegasan hukum."}, {"q": "Dalam menangani kasus sengketa lahan fasilitas umum desa yang melibatkan warga asli setempat dan warga transmigrasi yang telah menetap puluhan tahun, kepala desa dan tim mediasi menerapkan musyawarah berlandaskan aturan pertanahan nasional dengan tetap menghormati kearifan lokal tanpa diskriminasi asal-usul. Pendekatan tersebut menunjukkan sinergi Empat Konsensus Kebangsaan karena...", "a": ["Menyerahkan keputusan sepenuhnya kepada pemungutan suara warga asli desa tanpa mempertimbangkan bukti hukum pertanahan", "Menunda penyelesaian sengketa hingga generasi berikutnya agar tidak menimbulkan ketegangan sosial di tingkat desa", "Memisahkan wilayah permukiman warga asli dan warga transmigrasi secara administratif agar tidak lagi berinteraksi", "Mengamalkan musyawarah dan keadilan Pancasila sesuai aturan hukum UUD 1945 untuk menjaga persatuan NKRI dalam bingkai Bhinneka Tunggal Ika", "Mengutamakan hukum adat lokal untuk membatalkan sertifikat hak milik warga pendatang yang diterbitkan badan pertanahan negara"], "k": "D", "e": "Empat Konsensus Kebangsaan bekerja terpadu: nilai Pancasila, kepastian hukum UUD 1945, keutuhan sosial NKRI, dan penghargaan setara dalam Bhinneka Tunggal Ika."}, {"q": "Sebuah sanggar seni muda Nusantara memadukan musik tradisional gamelan dan sasando dengan aransemen orkestra digital modern dalam pertunjukan diplomasi budaya internasional, sekaligus tetap melestarikan pakem aslinya dalam pembinaan generasi muda. Sikap kreatif tersebut selaras dengan Bhinneka Tunggal Ika di era global karena...", "a": ["Menyeragamkan seluruh alat musik daerah di Indonesia ke dalam satu format pertunjukan tunggal", "Menghapus seluruh aturan tradisional seni daerah agar lebih mudah diterima oleh pasar hiburan komersial luar negeri", "Menggantikan mata pelajaran seni budaya daerah di sekolah dengan pelatihan produksi musik digital internasional", "Menolak penggunaan teknologi musik modern dalam pertunjukan seni daerah demi menjaga kemurnian tradisi", "Berakar kuat pada jati diri budaya Nusantara yang beragam sekaligus terbuka berinovasi secara selektif menghadapi perkembangan peradaban dunia"], "k": "E", "e": "Bhinneka Tunggal Ika bersifat dinamis: berakar pada jati diri kebangsaan yang majemuk namun adaptif dan kreatif di panggung global."}, {"q": "Seorang aparatur sipil negara yang bertugas di unit layanan terpadu kabupaten sering melayani warga dari berbagai suku, bahasa daerah, dan latar belakang sosial ekonomi. Perilaku sehari-hari yang paling autentik mencerminkan integrasi keempat konsensus kebangsaan (Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika) adalah...", "a": ["Melayani setiap warga negara dari seluruh penjuru Nusantara secara adil tanpa diskriminasi, taat pada konstitusi dan regulasi, serta merawat persatuan dalam keberagaman", "Menghafal seluruh teks pembukaan UUD 1945 dan sila Pancasila untuk diucapkan dalam upacara resmi tanpa menerapkannya dalam pelayanan", "Mengutamakan pelayanan bagi warga yang memiliki kesamaan latar belakang daerah asal demi mempererat ikatan emosional", "Menghindari kerja sama lintas unit kerja dan daerah agar tanggung jawab administratif tetap terpisah secara kaku", "Menerapkan aturan internal unit kerja secara kaku meskipun bertentangan dengan hak konstitusional masyarakat penerima layanan"], "k": "A", "e": "Integrasi Empat Konsensus Kebangsaan bermuara pada karakter aparatur dan warga negara yang Pancasilais, konstitusional, setia pada NKRI, dan merawat kebinekaan."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 50 * 60; // 50 menit untuk 50 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 175;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI TARGET SKOR (≥ 175 POIN)' : '✕ BELUM MEMENUHI TARGET SKOR (< 175 POIN)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>

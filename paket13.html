@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi TWK CPNS - Subtes Bela Negara (50 Soal)</title>
+<style>
+  :root {
+    --navy: #0f2c52;
+    --navy-mid: #1c4980;
+    --gold: #eab338;
+    --gold-dark: #c9921c;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue-soft: #eff6ff;
+    --blue-border: #3b82f6;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px 72px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(234,179,56,0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fde68a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: -42px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 44, 82, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .start, .result {
+    padding: 34px;
+  }
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .badge-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+  .pill {
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: 1px solid #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .start p {
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 8px;
+  }
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .name {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .name:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+  }
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rules-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.85;
+    color: #475569;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .gold { background: var(--gold); color: #271a04; }
+  .gold:hover { background: #f3be49; }
+  .soft { background: #e2e8f0; color: #1e293b; }
+  .soft:hover { background: #cbd5e1; }
+  .amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+  .amber:hover { background: #fef3c7; }
+  .green { background: var(--green); color: #fff; }
+  .green:hover { background: #166534; }
+  .hidden { display: none !important; }
+
+  /* Exam Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 680px;
+  }
+  .side {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .num {
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .num.done { background: #1d4ed8; color: #fff; }
+  .num.doubt { background: #f59e0b; color: #fff; }
+  .num.active { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .legend {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .participant-tag {
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--blue-soft);
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .timer {
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .65; } }
+
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-mid), #3b82f6);
+    width: 0;
+    transition: width .25s ease;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 600;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    color: #0f172a;
+  }
+  .hint {
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue-border);
+  }
+  .answers {
+    display: grid;
+    gap: 11px;
+  }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    line-height: 1.55;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .answer:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .answer.selected {
+    border: 2px solid #2563eb;
+    background: var(--blue-soft);
+    padding: 13.5px 15.5px;
+  }
+  .letter {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: #f8fafc;
+  }
+  .answer.selected .letter {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .footnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results Section */
+  .scorebox {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 18px auto 0;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .score {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+  .pg-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .pg-pass { background: #dcfce7; color: var(--green); }
+  .pg-fail { background: #fee2e2; color: var(--red); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .review {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    line-height: 1.65;
+    background: #fff;
+  }
+  .review.correct { border-left-color: var(--green); }
+  .review.empty { border-left-color: #94a3b8; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--green-soft); color: var(--green); }
+  .status-no { background: var(--red-soft); color: var(--red); }
+  .status-blank { background: #f1f5f9; color: #475569; }
+  .key { color: var(--green); font-weight: 700; }
+  .explain {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .numbers { grid-template-columns: repeat(10, 1fr); }
+    .content { padding: 20px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .numbers { grid-template-columns: repeat(5, 1fr); }
+    .topline { flex-direction: column; align-items: flex-start; }
+    .footnav { flex-direction: column; align-items: stretch; }
+    .nav-group { justify-content: space-between; }
+    .nav-group button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">SIMULASI SKD CPNS • TES WAWASAN KEBANGSAAN</div>
+  <h1>Simulasi CAT TWK CPNS</h1>
+  <p>Subtes Bela Negara — Penalaran, Studi Kasus &amp; Konseptual (50 Soal)</p>
+</header>
+
+<main class="wrap">
+  <!-- HALAMAN AWAL -->
+  <section id="intro" class="panel start">
+    <div class="start-grid">
+      <div>
+        <h2 style="margin-top:0;color:var(--navy)">Siap menguji pemahamanmu?</h2>
+        <p>Latihan ini berisi <b>50 soal pilihan ganda berbasis penalaran, studi kasus HOTS, dan pemahaman konseptual</b> dari materi <i>Subtes Bela Negara</i>—mencakup aktualisasi 5 nilai dasar bela negara (cinta tanah air, kesadaran berbangsa dan bernegara, kesetiaan pada Pancasila, rela berkorban, serta kemampuan awal bela negara) sesuai peran, tanggung jawab, dan ketentuan peraturan perundang-undangan untuk menjaga kedaulatan negara, keutuhan wilayah, dan keselamatan bangsa.</p>
+        <div class="badge-info">
+          <span class="pill">50 Soal Pilihan Ganda</span>
+          <span class="pill">Waktu: 50 Menit</span>
+          <span class="pill">Skor CAT (+5 / 0)</span>
+          <span class="pill">Target Skor: ≥ 175 (70%)</span>
+        </div>
+        <label class="field-label" for="participant">Nama Peserta (opsional)</label>
+        <input id="participant" class="name" placeholder="Masukkan nama peserta">
+        <button class="gold" style="width:100%;font-size:16px;padding:15px" onclick="startTest()">Mulai Simulasi Sekarang →</button>
+      </div>
+      <div class="rules-box">
+        <h3>Petunjuk Pengerjaan CAT:</h3>
+        <ul>
+          <li>Pilih satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+          <li>Sistem penilaian standar CAT TWK CPNS: <b>Benar = +5 poin</b>, <b>Salah / Kosong = 0 poin</b> (Maksimal 250 poin).</li>
+          <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau kembali.</li>
+          <li>Gunakan panel <b>Navigasi Nomor Soal</b> untuk melompat ke soal tertentu.</li>
+          <li>Kunci jawaban, skor akhir, status Passing Grade, dan pembahasan lengkap muncul otomatis setelah selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam" class="panel hidden">
+    <div class="layout">
+      <aside class="side">
+        <div>
+          <h3 class="side-title">
+            <span>NAVIGASI NOMOR SOAL</span>
+            <span id="sideCount" style="color:var(--muted);font-size:12px">0/50</span>
+          </h3>
+          <div id="numbers" class="numbers"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#e2e8f0"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:#1d4ed8"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+          </div>
+        </div>
+        <button class="gold" style="width:100%;margin-top:22px" onclick="finishTest()">Selesaikan Ujian</button>
+      </aside>
+
+      <section class="content">
+        <div class="topline">
+          <span id="who" class="participant-tag"></span>
+          <span id="timerBox" class="timer">⏱ <span id="clock">50:00</span></span>
+        </div>
+
+        <div class="topline" style="margin-top:16px">
+          <span id="answered">Terjawab: 0 dari 50 soal</span>
+          <b id="counter" style="color:var(--navy)">SOAL NOMOR 1</b>
+        </div>
+
+        <div class="progress"><div id="bar" class="bar"></div></div>
+
+        <div>
+          <span class="q-badge" id="qBadge">Nomor 1 / 50</span>
+          <div id="question" class="question"></div>
+        </div>
+
+        <div class="hint">ⓘ Klik salah satu opsi jawaban di bawah ini. Jawaban dapat diubah selama waktu masih tersedia.</div>
+        <div id="answers" class="answers"></div>
+
+        <div class="footnav">
+          <div class="nav-group">
+            <button class="soft" onclick="move(-1)">← Sebelumnya</button>
+            <button class="amber" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-ragu</button>
+            <button class="soft" onclick="move(1)">Selanjutnya →</button>
+          </div>
+          <button class="green" onclick="finishTest()">✓ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="results" class="panel result hidden">
+    <h2 style="margin-top:0;color:var(--navy)">Hasil Simulasi TWK CPNS</h2>
+    <div class="scorebox">
+      <div id="resultName" style="font-weight:700;color:var(--muted)"></div>
+      <div class="score" id="score">0</div>
+      <div style="font-size:13px;color:var(--muted)">Skor CAT TWK (Maksimal 250 Poin • Target Ambang Batas: 175)</div>
+      <div id="pgStatus" class="pg-badge"></div>
+
+      <div class="score-grid">
+        <div class="stat-card"><b id="statCorrect" style="color:var(--green)">0</b><span>Benar (+5)</span></div>
+        <div class="stat-card"><b id="statWrong" style="color:var(--red)">0</b><span>Salah (0)</span></div>
+        <div class="stat-card"><b id="statBlank">0</b><span>Kosong (0)</span></div>
+        <div class="stat-card"><b id="statPct">0%</b><span>Akurasi</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0;color:var(--navy)">Kunci Jawaban dan Pembahasan</h3>
+      <button class="gold" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterReviews('all', this)">Semua (50)</button>
+      <button class="filter-btn" onclick="filterReviews('wrong', this)">Salah / Kosong</button>
+      <button class="filter-btn" onclick="filterReviews('correct', this)">Benar</button>
+    </div>
+
+    <div id="reviews"></div>
+    <button class="gold" style="margin-top:16px" onclick="location.reload()">↻ Ulangi Latihan</button>
+  </section>
+</main>
+
+<div class="footer">SEPUTAR PPKn • Media Latihan dan Simulasi CAT CPNS</div>
+
+<script>
+const questions = [{"q": "Sebagai pengelola sistem informasi geografis di instansi pemerintah, Anda menemukan adanya peta digital pada sebuah situs layanan publik daerah yang secara keliru mencantumkan garis batas laut teritorial dan menghilangkan dua pulau kecil terluar Indonesia. Tindakan yang paling mencerminkan aktualisasi nilai cinta tanah air dalam kerangka bela negara adalah...", "a": ["Melaporkan pengelola situs tersebut kepada aparat penegak hukum karena dianggap telah melakukan pelanggaran kedaulatan teritorial", "Menghapus seluruh fitur peta wilayah perairan dari situs layanan publik agar tidak menimbulkan polemik dengan masyarakat pengguna", "Segera berkoordinasi dengan Badan Informasi Geospasial (BIG) dan pengelola situs untuk menarik serta memperbaiki peta tersebut sesuai rujukan resmi kedaulatan wilayah NKRI", "Menunggu hingga jadwal pembaruan sistem informasi tahunan dilakukan oleh pihak ketiga pengembang aplikasi daerah", "Menambahkan catatan penjelasan pada bagian bawah peta bahwa batas wilayah tersebut masih bersifat ilustrasi dan tidak mengikat secara hukum"], "k": "C", "e": "Dalam perspektif bela negara, cinta tanah air diwujudkan dengan menjaga keutuhan wilayah dan kedaulatan ruang NKRI termasuk akurasi data geospasial negara sesuai ketentuan perundang-undangan."}, {"q": "Di sebuah kabupaten pesisir, praktik penangkapan ikan menggunakan bahan peledak dan pukat harimau oleh sekelompok nelayan mulai merusak ekosistem terumbu karang dan menurunkan hasil tangkapan jangka panjang. Sebagai penyuluh perikanan yang mengaktualisasikan nilai bela negara sesuai perannya, langkah paling tepat adalah...", "a": ["Mengusulkan penutupan total seluruh aktivitas melaut bagi nelayan tradisional selama dua tahun tanpa skema mata pencaharian pengganti", "Membiarkan praktik tersebut berlangsung sementara waktu karena para nelayan sedang menghadapi tekanan biaya operasional melaut", "Menyarankan nelayan memindahkan lokasi penangkapan ikan ke perairan kabupaten tetangga agar ekosistem lokal dapat pulih", "Memberikan pendampingan alat tangkap ramah lingkungan, mengedukasi dampak kerusakan sumber daya laut bagi ketahanan pangan nasional, serta berkoordinasi dengan pengawas kelautan", "Melakukan razia langsung ke kapal-kapal nelayan di tengah laut bersama warga desa untuk menyita seluruh alat tangkap yang dicurigai"], "k": "D", "e": "Bela negara sesuai peran profesi dilakukan berdasarkan kewenangan dan peraturan yang berlaku: penyuluh berperan dalam edukasi, pendampingan, dan koordinasi penegakan hukum laut."}, {"q": "Seorang aparatur di bidang ketahanan pangan mendapati bahwa alih fungsi lahan sawah produktif menjadi kawasan permukiman komersial berlangsung masif tanpa mengindahkan aturan Lahan Pertanian Pangan Berkelanjutan (LP2B). Mengapa pengendalian alih fungsi lahan tersebut termasuk wujud bela negara?", "a": ["Karena setiap warga negara diwajibkan oleh konstitusi untuk bekerja di sektor agraris guna mempertahankan identitas negara kepulauan", "Karena pembangunan kawasan permukiman komersial sepenuhnya menjadi kewenangan pemerintah pusat melalui badan usaha milik negara", "Karena sektor pertanian merupakan satu-satunya sumber pendapatan asli daerah yang diatur dalam undang-undang pemerintahan daerah", "Karena larangan pembangunan permukiman bertujuan membatasi pertumbuhan jumlah penduduk di wilayah perkotaan dan pinggiran", "Karena menjaga kedaulatan dan ketahanan pangan nasional merupakan bagian vital dari keselamatan bangsa dan kemandirian negara dari ketergantungan impor"], "k": "E", "e": "Kedaulatan pangan adalah pilar keselamatan bangsa dan ketahanan nasional; menjaganya sesuai regulasi LP2B adalah aktualisasi cinta tanah air dalam bela negara."}, {"q": "Ketika bertugas mendampingi delegasi perdagangan daerah di luar negeri, seorang ASN melihat bahwa komoditas rempah unggulan Indonesia dijual kembali oleh pedagang negara lain dengan label asal negara berbeda tanpa mencantumkan Indonesia. Langkah yang paling tepat sesuai peran dan ketentuan yang berlaku adalah...", "a": ["Mendokumentasikan temuan tersebut dan melaporkannya kepada Atase Perdagangan RI serta kementerian terkait untuk ditindaklanjuti melalui perlindungan indikasi geografis", "Menyampaikan keberatan keras secara terbuka di stan pameran dagang internasional agar pengunjung tidak membeli produk tersebut", "Mengabaikan hal tersebut karena mekanisme perdagangan bebas internasional memperbolehkan pengemasan ulang komoditas lintas negara", "Mengimbau eksportir dalam negeri menghentikan seluruh pengiriman komoditas rempah ke negara mitra tersebut secara sepihak", "Meminta pelaku usaha Indonesia menurunkan harga jual bahan mentah rempah agar tetap diminati oleh pembeli internasional"], "k": "A", "e": "Cinta tanah air dalam tugas kedinasan diwujudkan dengan melindungi kekayaan sumber daya dan reputasi produk Indonesia melalui jalur kelembagaan yang sah."}, {"q": "Mengapa pelestarian hutan lindung dan pencegahan kebakaran hutan serta lahan (karhutla) dikategorikan sebagai bagian penting dari upaya bela negara nonmiliter?", "a": ["Karena peraturan perundang-undangan melarang seluruh aktivitas ekonomi masyarakat di sekitar kawasan penyangga hutan", "Karena kerusakan ekologis mengancam keselamatan hidup warga negara, stabilitas ekonomi, serta kedaulatan lingkungan dan reputasi negara di tingkat global", "Karena pencegahan karhutla menjadi syarat utama bagi warga negara untuk memperoleh status sebagai komponen cadangan pertahanan negara", "Karena pengelolaan seluruh kawasan hutan di Indonesia secara konstitusional berada di bawah komando langsung Tentara Nasional Indonesia", "Karena hutan lindung berfungsi sebagai batas administratif fisik antara wilayah provinsi satu dengan provinsi lainnya"], "k": "B", "e": "Ancaman terhadap keselamatan bangsa mencakup ancaman ekologis dan bencana; menjaga kelestarian lingkungan hidup adalah wujud nyata cinta tanah air dalam bela negara."}, {"q": "Seorang insinyur muda Indonesia bekerja di perusahaan teknologi luar negeri dan memperoleh kesempatan pulang untuk memimpin pengembangan pusat riset energi terbarukan nasional meskipun kompensasi finansialnya lebih kecil. Keputusan pulang dan mengabdi tersebut mencerminkan nilai bela negara berupa...", "a": ["Kepatuhan terhadap kewajiban wajib militer bagi seluruh lulusan perguruan tinggi yang menempuh studi di luar negeri", "Upaya memenuhi syarat administratif kepegawaian agar dapat langsung menduduki jabatan pimpinan tinggi di kementerian", "Cinta tanah air dan pengabdian profesi untuk memperkuat kemandirian teknologi serta ketahanan energi nasional", "Penolakan terhadap kerja sama ilmu pengetahuan internasional yang dikembangkan oleh negara-negara industri maju", "Penerapan prinsip efisiensi anggaran negara dalam pengelolaan proyek penelitian skala laboratorium"], "k": "C", "e": "Mengabdikan keahlian dan ilmu pengetahuan demi kemajuan dan kemandirian bangsa merupakan aktualisasi cinta tanah air sesuai UU No. 23 Tahun 2019."}, {"q": "Dalam menghadapi masuknya produk budaya dan gaya hidup global yang menggeser minat generasi muda terhadap bahasa serta kesenian daerah, peran seorang guru atau pendidik dalam mengaktualisasikan nilai bela negara adalah...", "a": ["Mengganti seluruh mata pelajaran umum dengan pelatihan kesenian tradisional daerah agar karakter kebangsaan cepat terbentuk", "Melarang peserta didik menggunakan perangkat digital maupun mengakses karya seni dari luar negeri selama masa sekolah", "Menyerahkan pembinaan karakter kebangsaan sepenuhnya kepada lembaga adat dan orang tua di luar jam sekolah", "Mengintegrasikan muatan kearifan lokal, sejarah perjuangan bangsa, dan literasi budaya Nusantara secara kreatif dalam pembelajaran sesuai kurikulum", "Mewajibkan peserta didik menghafal seluruh pasal undang-undang kebudayaan sebagai syarat utama kenaikan kelas"], "k": "D", "e": "UU No. 23 Tahun 2019 menegaskan pembinaan kesadaran bela negara dilaksanakan melalui lingkup pendidikan sesuai peran pendidik."}, {"q": "Seorang pegawai yang bertugas di wilayah perbatasan negara mengetahui adanya jalur tidak resmi (*jalan tikus*) yang kerap digunakan untuk menyelundupkan barang kebutuhan pokok bersubsidi ke negara tetangga. Tindakan yang paling sesuai dengan peran dan ketentuan hukum dalam bela negara adalah...", "a": ["Mengunggah foto dan titik koordinat jalur tersebut secara terbuka di media sosial agar segera viral dan mendapat perhatian publik", "Melakukan penghadangan dan penyitaan barang bawaan pelintas batas seorang diri pada malam hari demi menyelamatkan subsidi negara", "Membiarkan aktivitas tersebut karena sebagian pelintas batas merupakan warga lokal yang mencari tambahan penghasilan harian", "Meminta warga sekitar menarik pungutan keamanan mandiri bagi setiap kendaraan yang melintasi jalur perbatasan tersebut", "Melaporkan informasi titik rawan tersebut secara rahasia dan terukur kepada aparat keamanan perbatasan, bea cukai, dan pimpinan berwenang untuk ditindak sesuai hukum"], "k": "E", "e": "Bela negara menuntut kepatuhan pada peraturan perundang-undangan: warga sipil/ASN berperan melaporkan potensi pelanggaran kedaulatan kepada otoritas berwenang, bukan main hakim sendiri."}, {"q": "Dalam perspektif ketahanan nasional, mengapa pemanfaatan ruang digital nasional oleh masyarakat untuk mempromosikan potensi wisata, produk lokal, dan capaian positif bangsa termasuk bentuk bela negara?", "a": ["Karena memperkuat daya saing ekonomi bangsa, membangun citra positif kedaulatan Indonesia, serta menangkal narasi yang melemahkan kepercayaan diri nasional", "Karena kegiatan tersebut memastikan tidak ada lagi wisatawan asing yang melanggar aturan keimigrasian di Indonesia", "Karena media sosial secara hukum telah ditetapkan sebagai komponen utama sistem pertahanan semesta Republik Indonesia", "Karena promosi digital menggantikan seluruh tugas diplomasi luar negeri yang dijalankan oleh perwakilan diplomatik Indonesia", "Karena setiap warga negara yang aktif mempromosikan pariwisata daerah berhak memperoleh insentif khusus dari anggaran pertahanan"], "k": "A", "e": "Setiap warga negara dapat membela negara sesuai profesi dan ruang aktivitasnya, termasuk menjaga kedaulatan dan reputasi bangsa di ruang digital."}, {"q": "Hubungan antara nilai 'cinta tanah air' pada subtes Nasionalisme dengan 'cinta tanah air' pada subtes Bela Negara terletak pada titik tekan bahwa dalam Bela Negara...", "a": ["Kecintaan terhadap tanah air mewajibkan setiap warga negara menolak seluruh investasi dan teknologi yang berasal dari luar negeri", "Kecintaan terhadap tanah air diwujudkan dalam kesiapsiagaan menjaga kedaulatan wilayah, kekayaan sumber daya, dan keselamatan bangsa dari berbagai ancaman", "Kecintaan terhadap tanah air hanya menjadi tanggung jawab aparatur sipil negara yang bertugas di instansi pertahanan dan keamanan", "Kecintaan terhadap tanah air hanya diwujudkan melalui keikutsertaan fisik dalam pelatihan kemiliteran di wilayah perbatasan", "Kecintaan terhadap tanah air berfokus pada penguasaan sejarah berdirinya kerajaan-kerajaan kuno di kepulauan Nusantara"], "k": "B", "e": "Dalam Bela Negara, cinta tanah air berorientasi pada perlindungan kedaulatan negara, keutuhan wilayah, dan keselamatan bangsa dari ancaman militer maupun nonmiliter."}, {"q": "Berdasarkan Pasal 27 ayat (3) dan Pasal 30 ayat (1) UUD Negara Republik Indonesia Tahun 1945 serta UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara, kedudukan warga negara dalam upaya bela negara adalah...", "a": ["Kewajiban khusus bagi aparatur sipil negara dan pegawai badan usaha milik negara untuk mengikuti wajib militer penuh waktu", "Hak sukarela bagi warga negara yang hanya berlaku apabila negara berada dalam status darurat perang yang diumumkan Presiden", "Hak dan kewajiban setiap warga negara yang diwujudkan sesuai profesi, peran, dan ketentuan peraturan perundang-undangan dalam sistem pertahanan semesta", "Kewajiban yang pelaksanaannya diserahkan sepenuhnya kepada Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia", "Tanggung jawab pemerintah pusat yang tidak melibatkan partisipasi masyarakat sipil maupun pemerintah daerah"], "k": "C", "e": "Pasal 27 ayat (3) dan Pasal 30 ayat (1) UUD 1945 menegaskan bela negara dan pertahanan negara adalah hak sekaligus kewajiban setiap warga negara dalam Sishankamrata."}, {"q": "Dalam Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata) yang diatur dalam Pasal 30 ayat (2) UUD 1945, pembagian peran komponen pertahanan negara yang tepat adalah...", "a": ["Rakyat sebagai kekuatan utama di garis depan, sedangkan TNI dan Polri sebagai kekuatan cadangan administratif", "Pemerintah daerah sebagai kekuatan utama pertahanan wilayah, sedangkan TNI sebagai kekuatan pendukung teknis", "TNI sebagai kekuatan utama keamanan ketertiban masyarakat, sedangkan Polri sebagai kekuatan utama pertahanan perang", "TNI dan Polri sebagai kekuatan utama, sedangkan rakyat sebagai kekuatan pendukung dalam menjaga pertahanan dan keamanan negara", "Organisasi kemasyarakatan sebagai kekuatan utama keamanan lingkungan, sedangkan Polri sebagai kekuatan cadangan"], "k": "D", "e": "Pasal 30 ayat (2) UUD 1945 menyatakan usaha pertahanan dan keamanan negara dilaksanakan melalui Sishankamrata oleh TNI dan Polri sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung."}, {"q": "Seorang karyawan perusahaan swasta nasional lulus seleksi sukarela menjadi anggota Komponen Cadangan (Komcad) dan mendapat panggilan mengikuti pelatihan dasar kemiliteran selama tiga bulan. Menurut ketentuan peraturan perundang-undangan, sikap perusahaan tempatnya bekerja yang sesuai semangat bela negara adalah...", "a": ["Memotong seluruh masa kerja yang telah dikumpulkan karyawan selama mengikuti panggilan pelatihan bela negara", "Menolak memberikan izin dengan alasan Komponen Cadangan hanya diperuntukkan bagi pegawai negeri sipil", "Mewajibkan karyawan mengundurkan diri secara sukarela apabila tetap memilih mengikuti pendidikan Komponen Cadangan", "Memberhentikan sementara hubungan kerja tanpa jaminan penerimaan kembali setelah masa pelatihan dasar selesai", "Memberikan izin selama masa pelatihan dan menjamin hak ketenagakerjaan serta status pekerjaannya tetap terlindungi hingga kembali bekerja"], "k": "E", "e": "Berdasarkan UU No. 23 Tahun 2019, warga negara dari unsur pekerja/buruh yang mengikuti pelatihan Komcad berhak memperoleh perlindungan status pekerjaan dari pemberi kerja."}, {"q": "Beredar pesan berantai di media sosial yang mengajak masyarakat melakukan aksi main hakim sendiri terhadap kelompok tertentu yang dituduh sebagai pelaku kejahatan lingkungan di sebuah daerah. Sebagai warga negara yang memiliki kesadaran berbangsa dan bernegara, sikap paling tepat adalah...", "a": ["Menolak ajakan tindakan anarkis, mengingatkan masyarakat agar tidak terprovokasi, dan menyerahkan proses penegakan hukum kepada aparat berwenang", "Ikut mendatangi lokasi kejadian bersama warga lain untuk memastikan kelompok tersebut segera meninggalkan wilayah desa", "Membiarkan warga bertindak secara spontan karena proses penegakan hukum formal sering kali membutuhkan waktu lama", "Membentuk kelompok pengamanan swasta bersenjata untuk menggantikan peran aparat kepolisian di wilayah tersebut", "Menyebarkan ulang pesan berantai tersebut ke grup lain agar masyarakat lebih waspada terhadap potensi kejahatan lingkungan"], "k": "A", "e": "Kesadaran berbangsa dan bernegara dalam bela negara menuntut penghormatan terhadap supremasi hukum (negara hukum Pasal 1 ayat 3 UUD 1945) dan mencegah anarkisme."}, {"q": "Seorang petugas kesehatan di puskesmas terpencil tetap melayani masyarakat yang membutuhkan pertolongan darurat pada malam hari di tengah cuaca ekstrem meskipun fasilitas sarana terbatas. Ditinjau dari konsep bela negara, pengabdian tersebut merupakan aktualisasi dari...", "a": ["Upaya menggantikan fungsi rumah sakit rujukan pusat dalam menangani seluruh penyakit menular", "Kesadaran berbangsa dan bernegara melalui pelaksanaan tugas profesi secara bertanggung jawab demi keselamatan warga negara", "Kepatuhan terhadap perintah mobilisasi umum dalam keadaan darurat sipil yang ditetapkan pemerintah", "Pemenuhan syarat administratif untuk memperoleh kenaikan pangkat istimewa di bidang kesehatan militer", "Pelaksanaan kewajiban bela negara yang hanya berlaku bagi tenaga medis berstatus pegawai negeri"], "k": "B", "e": "UU No. 23 Tahun 2019 menegaskan pengabdian sesuai profesi untuk memberikan layanan terbaik bagi keselamatan dan kesejahteraan bangsa adalah bentuk nyata bela negara."}, {"q": "Dalam sistem ketatanegaraan Indonesia, ancaman terhadap kedaulatan negara di era modern tidak lagi terbatas pada agresi militer konvensional, melainkan juga ancaman nonmiliter dan hibrida seperti serangan siber pada infrastruktur vital publik. Bentuk kesadaran bernegara yang tepat bagi aparatur pengelola sistem digital pemerintah adalah...", "a": ["Menyimpan cadangan data kependudukan strategis di layanan penyimpanan pribadi agar mudah diakses dari mana saja", "Mematikan seluruh layanan publik berbasis daring apabila terjadi peningkatan lalu lintas akses pengguna dari luar negeri", "Menerapkan standar keamanan siber secara disiplin, menjaga kerahasiaan akses sistem, dan segera melaporkan anomali keamanan kepada tim tanggap insiden siber", "Membagikan kata sandi akun administrator kepada seluruh staf unit kerja supaya proses pelayanan berjalan lebih cepat", "Menggunakan perangkat lunak tidak berlisensi untuk menghemat anggaran pemeliharaan sistem teknologi informasi instansi"], "k": "C", "e": "Menjaga ketahanan siber dan perlindungan data strategis negara adalah aktualisasi bela negara modern sesuai peran aparatur di era digital."}, {"q": "Ketika pemerintah menetapkan kebijakan karantina wilayah terbatas dan protokol kesehatan ketat guna memutus mata rantai wabah penyakit menular yang mengancam keselamatan jiwa warga negara, sikap warga negara yang mencerminkan kesadaran bernegara dalam bela negara adalah...", "a": ["Menolak ketentuan pembatasan kegiatan usaha dengan alasan hak mencari nafkah tidak boleh dibatasi dalam keadaan apa pun", "Tetap menjalankan aktivitas keramaian seperti biasa selama merasa kondisi fisik pribadi dalam keadaan sehat dan bugar", "Menyebarkan informasi pengobatan alternatif yang belum teruji klinis agar masyarakat tidak bergantung pada fasilitas kesehatan negara", "Mematuhi seluruh protokol kesehatan dan pembatasan mobilitas secara disiplin serta saling membantu warga terdampak di lingkungan sekitar", "Menunggu aparat keamanan melakukan penertiban langsung sebelum mematuhi aturan pembatasan aktivitas di ruang publik"], "k": "D", "e": "Keselamatan rakyat adalah hukum tertinggi; mematuhi regulasi negara saat menghadapi ancaman wabah nonmiliter merupakan wujud bela negara menjaga keselamatan bangsa."}, {"q": "Mengapa kepatuhan warga negara terhadap tata tertib administrasi kependudukan—seperti pelaporan perubahan domisili, kelahiran, dan kematian secara akurat—memiliki keterkaitan dengan upaya bela negara?", "a": ["Karena pencatatan sipil bertujuan membatasi perpindahan penduduk antarpulau demi menjaga keseimbangan demografi", "Karena keterlambatan pelaporan data kependudukan otomatis menggugurkan status kewarganegaraan seseorang menurut undang-undang", "Karena data kependudukan dikelola sepenuhnya oleh kementerian pertahanan untuk keperluan mobilisasi penduduk", "Karena dokumen kependudukan digunakan sebagai syarat utama untuk memperoleh izin kepemilikan senjata api bela diri", "Karena basis data kependudukan yang akurat menjadi fondasi perencanaan pertahanan negara, distribusi bantuan sosial, serta perlindungan hak warga negara"], "k": "E", "e": "Kesadaran berbangsa dan bernegara mencakup tertib hukum dan administrasi negara yang menopang ketahanan nasional dan keselamatan warga."}, {"q": "Seorang anggota badan permusyawaratan desa mengajak warga menyusun peraturan desa tentang sistem peringatan dini bencana banjir dan jalur evakuasi warga secara partisipatif. Langkah tersebut merupakan aktualisasi bela negara karena...", "a": ["Membangun kesiapsiagaan kolektif masyarakat dalam melindungi keselamatan jiwa warga negara sesuai kewenangan pemerintahan desa", "Mengambil alih seluruh kewenangan Badan Nasional Penanggulangan Bencana (BNPB) di tingkat kabupaten dan provinsi", "Membatasi hak kepemilikan tanah warga di sekitar bantaran sungai tanpa melalui mekanisme musyawarah desa", "Menggantikan anggaran pembangunan infrastruktur desa sepenuhnya dengan dana cadangan penanggulangan bencana", "Menjadikan perangkat desa sebagai komponen utama pertahanan negara yang bertugas di garis depan konflik bersenjata"], "k": "A", "e": "Perlindungan keselamatan bangsa dari ancaman bencana alam yang diorganisasi sesuai tata hukum desa merupakan wujud kesadaran bernegara."}, {"q": "Perbedaan mendasar antara konsep 'bela negara' di Indonesia dengan konsep 'wajib militer mutlak' di beberapa negara lain adalah...", "a": ["Bela negara di Indonesia hanya dilaksanakan apabila wilayah kedaulatan negara diserang oleh kekuatan militer asing", "Bela negara di Indonesia bersifat semesta dan fleksibel sesuai peran serta profesi warga negara, sedangkan Komponen Cadangan bersifat sukarela sesuai undang-undang", "Bela negara di Indonesia mewajibkan seluruh warga negara menjalani pendidikan militer selama dua tahun sebelum bekerja", "Bela negara di Indonesia hanya berlaku bagi warga negara laki-laki yang berusia di atas dua puluh satu tahun", "Bela negara di Indonesia melarang keterlibatan warga sipil dalam kegiatan pertahanan dan keamanan nonmiliter"], "k": "B", "e": "UU No. 23 Tahun 2019 menegaskan pembelaan negara diwujudkan melalui pendidikan kewarganegaraan, pelatihan dasar kemiliteran secara sukarela (Komcad), pengabdian sebagai prajurit TNI, dan pengabdian sesuai profesi."}, {"q": "Sebuah kelompok diskusi mahasiswa di kampus mengundang pembicara yang secara terbuka mempromosikan penggantian dasar negara Pancasila dengan ideologi transnasional karena dianggap lebih mampu menyelesaikan persoalan ekonomi. Sebagai dosen pembina kemahasiswaan yang mengaktualisasikan nilai bela negara, langkah paling tepat adalah...", "a": ["Membubarkan kegiatan mahasiswa secara sepihak dengan mengerahkan tenaga keamanan kampus tanpa membuka ruang klarifikasi", "Membiarkan penyebaran gagasan penggantian dasar negara tersebut atas nama kebebasan mimbar akademik yang mutlak", "Melakukan dialog akademik yang konstruktif, meluruskan pemahaman konstitusional tentang kedudukan final Pancasila, dan membina mahasiswa sesuai aturan kampus", "Mengeluarkan seluruh pengurus organisasi mahasiswa tersebut dari perguruan tinggi tanpa melalui proses pemeriksaan etik", "Mengalihkan kegiatan kemahasiswaan sepenuhnya ke kegiatan olahraga agar mahasiswa tidak membahas isu ideologi dan kebangsaan"], "k": "C", "e": "Kesetiaan pada Pancasila sebagai ideologi negara menuntut pembelaan ideologis yang tegas namun edukatif, konstitusional, dan bermartabat."}, {"q": "Mengapa penyebaran paham ekstremisme berbasis kekerasan dan intoleransi yang menolak tatanan konstitusi NKRI dikategorikan sebagai ancaman serius terhadap ketahanan nasional dalam perspektif bela negara?", "a": ["Karena bertentangan dengan standar tata kelola perusahaan multinasional yang beroperasi di wilayah Indonesia", "Karena mengurangi jumlah alokasi anggaran belanja pegawai di instansi pemerintah pusat maupun daerah", "Karena menyebabkan penurunan tingkat partisipasi masyarakat dalam kegiatan ekspor komoditas nonmigas ke luar negeri", "Karena merusak konsensus dasar Pancasila, memecah belah kohesi sosial bangsa, serta mengancam kedaulatan negara dan keselamatan warga negara", "Karena menghambat proses pemilihan pengurus organisasi profesi di tingkat kabupaten dan kota"], "k": "D", "e": "Ancaman ideologis menggerogoti fondasi negara dari dalam; kesetiaan pada Pancasila menjadi benteng utama keutuhan NKRI."}, {"q": "Seorang ASN di bidang pelayanan sosial mendapati adanya kelompok warga yang berusaha menghalangi penyaluran bantuan kesehatan pemerintah kepada keluarga tertentu karena perbedaan keyakinan. Tindakan ASN tersebut yang mencerminkan kesetiaan pada Pancasila dalam bela negara adalah...", "a": ["Mengalihkan kuota bantuan kesehatan tersebut ke desa lain agar tidak memicu ketegangan sosial di wilayah tersebut", "Meminta keluarga penerima bantuan mengambil jatahnya secara diam-diam pada malam hari di kantor kecamatan", "Menyerahkan seluruh penyelesaian hambatan tersebut kepada keluarga penerima tanpa keterlibatan petugas pemerintah", "Menunda penyaluran bantuan kepada keluarga tersebut hingga kelompok warga yang menolak memberikan persetujuan tertulis", "Tetap menyalurkan bantuan kesehatan secara adil sesuai hak warga negara sambil berkoordinasi dengan tokoh masyarakat dan aparat keamanan setempat untuk edukasi toleransi"], "k": "E", "e": "Kesetiaan pada Pancasila (Sila ke-2 dan ke-5) menuntut negara hadir melindungi hak dasar setiap warga negara tanpa diskriminasi."}, {"q": "Dalam merancang kebijakan pengelolaan sumber daya air di sebuah daerah yang mengalami kekeringan, pejabat daerah dihadapkan pada usulan privatisasi penuh sumber mata air oleh korporasi besar dengan imbalan peningkatan pendapatan daerah secara instan. Sikap yang selaras dengan kesetiaan pada ideologi Pancasila adalah...", "a": ["Menjamin penguasaan negara atas sumber mata air dan memprioritaskan pemenuhan kebutuhan air bersih rakyat banyak sesuai amanat keadilan sosial", "Memberikan hak pengelolaan eksklusif kepada kelompok masyarakat di sekitar hulu sungai tanpa mengatur distribusi ke wilayah hilir", "Menunda pengambilan keputusan pengelolaan air hingga musim hujan tiba agar tidak terjadi konflik kepentingan", "Menyerahkan hak pengelolaan penuh sumber mata air kepada korporasi agar distribusi air mengikuti mekanisme harga pasar", "Membagi akses sumber mata air hanya bagi warga yang mampu membayar iuran pemeliharaan infrastruktur perpipaan"], "k": "A", "e": "Kesetiaan pada Pancasila dan Pasal 33 UUD 1945 menempatkan bumi, air, dan kekayaan alam untuk sebesar-besar kemakmuran rakyat."}, {"q": "Seorang kreator edukasi digital melihat maraknya konten di media sosial yang membenturkan nilai-nilai agama dengan semangat kebangsaan seolah keduanya saling bertentangan. Kontribusi bela negara yang paling efektif sesuai perannya adalah...", "a": ["Melaporkan seluruh akun yang membahas topik agama dan negara agar diblokir permanen oleh penyedia platform digital", "Memproduksi konten edukatif berbasis literasi sejarah dan Pancasila yang menunjukkan harmoni antara nilai ketuhanan dengan cinta tanah air", "Membalas setiap komentar provokatif dengan perdebatan emosional untuk menunjukkan pembelaan terhadap ideologi negara", "Menghindari pembahasan tema kebangsaan di media sosial agar kanal digitalnya tetap aman dari perdebatan warganet", "Membuat konten hiburan murni tanpa pesan nilai kebangsaan agar jumlah penonton tetap tinggi dari berbagai kalangan"], "k": "B", "e": "Aktualisasi kesetiaan pada Pancasila di ruang digital dilakukan melalui kontra-narasi yang cerdas, menyejukkan, dan mencerdaskan publik."}, {"q": "Dalam musyawarah penentuan lokasi pembangunan tempat pembuangan sampah terpadu (TPST) tingkat kabupaten, beberapa perwakilan kecamatan saling menolak wilayahnya dijadikan lokasi meskipun kajian teknis lingkungan telah menjamin keamanan pengolahan. Sikap pemimpin rapat yang mencerminkan kesetiaan pada Pancasila adalah...", "a": ["Menetapkan lokasi secara sepihak di kecamatan yang memiliki jumlah penduduk paling sedikit tanpa forum musyawarah lanjutan", "Membatalkan rencana pembangunan TPST kabupaten dan menyerahkan pengelolaan sampah sepenuhnya kepada masing-masing rumah tangga", "Memfasilitasi musyawarah mufakat berbasis data kajian lingkungan, menawarkan skema kompensasi dan pengelolaan ramah lingkungan yang adil, serta mengajak mengutamakan kepentingan bersama", "Melakukan pemungutan suara tertutup agar kecamatan mayoritas dapat menentukan lokasi di kecamatan minoritas", "Menunda pembangunan TPST hingga masa jabatan kepala daerah berakhir agar tidak menimbulkan penolakan warga"], "k": "C", "e": "Sila ke-4 dan ke-5 Pancasila memadukan musyawarah mufakat yang rasional dengan keadilan sosial bagi seluruh masyarakat."}, {"q": "Sumpah atau janji Aparatur Sipil Negara untuk setia dan taat sepenuhnya kepada Pancasila, UUD 1945, Negara, dan Pemerintah mengandung konsekuensi moral dan hukum dalam bela negara berupa...", "a": ["Kewajiban mendukung setiap kebijakan politik partai pemenang pemilihan umum dalam kegiatan kampanye daerah", "Kewenangan khusus bagi ASN untuk menindak langsung warga negara yang memiliki perbedaan pandangan politik", "Larangan bagi aparatur negara untuk menyampaikan saran perbaikan kebijakan di dalam forum rapat internal instansi", "Kesiapan menjadi garda terdepan dalam menjaga keutuhan ideologi negara, menolak segala bentuk radikalisme, serta melayani publik tanpa diskriminasi", "Pembatasan hak ASN untuk berpartisipasi dalam organisasi profesi dan kegiatan sosial kemasyarakatan"], "k": "D", "e": "Kesetiaan ASN pada Pancasila adalah komitmen ideologis dan konstitusional untuk menjaga persatuan, keadilan, dan keutuhan NKRI."}, {"q": "Ketika seorang aparatur negara dihadapkan pada kelompok masyarakat yang menolak program imunisasi dasar anak karena terpengaruh hoaks yang bertentangan dengan nalar kesehatan dan kemanusiaan, pendekatan yang paling mencerminkan nilai Pancasila adalah...", "a": ["Mengumumkan daftar nama keluarga yang menolak imunisasi di papan pengumuman desa sebagai bentuk sanksi sosial", "Membiarkan warga menolak imunisasi sepenuhnya atas dasar kebebasan pribadi tanpa upaya edukasi lanjutan", "Memaksa pelaksanaan imunisasi di rumah warga tanpa penjelasan agar target cakupan kesehatan daerah segera tercapai", "Mencabut seluruh hak layanan administrasi kependudukan warga yang menolak program imunisasi sebagai sanksi tegas", "Melakukan pendekatan persuasif dengan menggandeng tokoh agama, tokoh masyarakat, dan tenaga medis untuk mengedukasi pentingnya perlindungan hak hidup anak"], "k": "E", "e": "Kemanusiaan yang adil dan beradab serta kerakyatan yang dipimpin oleh hikmat kebijaksanaan menuntut edukasi persuasif yang menghormati martabat manusia demi keselamatan generasi bangsa."}, {"q": "Kedudukan Pancasila sebagai ideologi terbuka memperkuat ketahanan nasional bangsa Indonesia dalam menghadapi tantangan zaman karena...", "a": ["Nilai-nilai dasarnya bersifat tetap dan kokoh, sementara nilai instrumental dan praksisnya mampu beradaptasi secara dinamis dengan perkembangan ilmu dan teknologi", "Pancasila menolak seluruh perkembangan pemikiran modern demi mempertahankan struktur masyarakat tradisional", "Pancasila hanya berfungsi sebagai pedoman etika pribadi tanpa memiliki kekuatan mengikat dalam pembentukan peraturan perundang-undangan", "Pancasila membebaskan setiap warga negara menafsirkan dasar negara secara bebas tanpa terikat pada UUD 1945", "Seluruh sila di dalam Pancasila dapat diubah dan disesuaikan dengan ideologi negara lain melalui kesepakatan perdagangan internasional"], "k": "A", "e": "Sebagai ideologi terbuka, Pancasila memiliki ketahanan adaptif: nilai dasarnya tetap, namun operasionalisasinya relevan menjawab ancaman modern."}, {"q": "Dalam sistem ketatanegaraan Indonesia, apabila terdapat aspirasi kelompok tertentu yang hendak mengubah pembukaan UUD 1945 yang memuat Pancasila sebagai dasar negara, sikap konstitusional dalam kerangka bela negara adalah...", "a": ["Mengakomodasi perubahan sebagian sila Pancasila apabila diusulkan oleh mayoritas organisasi kemasyarakatan", "Menolaknya secara tegas berdasarkan ketetapan hukum dan kesepakatan kebangsaan bahwa Pembukaan UUD 1945 beserta Pancasila bersifat final dan tidak dapat diubah", "Menyerahkan perubahan dasar negara kepada keputusan masing-masing pemerintah provinsi sesuai kekhususan daerah", "Menunda pembahasan usulan tersebut hingga seluruh rancangan undang-undang prioritas selesai disahkan", "Membuka referendum nasional setiap lima tahun sekali untuk menguji kembali relevansi sila-sila dalam Pancasila"], "k": "B", "e": "Kesetiaan pada Pancasila berarti menjaga eksistensi Pembukaan UUD 1945 sebagai kaidah fundamental negara yang tidak dapat diubah."}, {"q": "Ketika terjadi bencana banjir bandang yang memutus akses jembatan utama menuju beberapa desa terisolasi, seorang petugas BPBD dan relawan menunda rencana libur akhir tahun bersama keluarganya untuk memimpin operasi distribusi logistik dan evakuasi warga. Tindakan tersebut merupakan wujud nyata nilai bela negara berupa...", "a": ["Pelaksanaan kewajiban wajib militer bagi seluruh pegawai pemerintah daerah yang bertugas di bidang sosial", "Upaya menggantikan tugas utama prajurit TNI dalam operasi militer selain perang di wilayah bencana", "Rela berkorban waktu, tenaga, dan kenyamanan pribadi demi keselamatan sesama warga bangsa di saat darurat", "Pemenuhan syarat administratif untuk mendapatkan tunjangan risiko bahaya dari anggaran penanggulangan bencana", "Kepatuhan terhadap larangan mengambil cuti tahunan bagi seluruh aparatur sipil negara pada akhir tahun"], "k": "C", "e": "Rela berkorban untuk bangsa dan negara diwujudkan dengan kesediaan mendahulukan keselamatan rakyat dan tugas kemanusiaan di atas kepentingan serta kenyamanan pribadi."}, {"q": "Seorang atlet nasional mengalami cedera ringan menjelang pertandingan final kejuaraan internasional, namun setelah berkonsultasi dengan tim dokter dan dinyatakan aman bertanding dengan penanganan medis terukur, ia tetap berjuang penuh hingga mengumandangkan lagu Indonesia Raya di podium tertinggi. Semangat yang ditunjukkan atlet tersebut adalah...", "a": ["Memenuhi kewajiban kontrak kerja sama komersial dengan penyelenggara kejuaraan tingkat regional", "Menunjukkan bahwa prestasi olahraga merupakan satu-satunya indikator keberhasilan pembinaan bela negara", "Melaksanakan tugas pengganti diplomasi pertahanan negara melalui cabang olahraga prestasi", "Rela berkorban tenaga dan berjuang maksimal mengharumkan martabat bangsa di kancah internasional secara bertanggung jawab", "Mengabaikan saran keselamatan medis demi memperoleh bonus penghargaan finansial dari sponsor kejuaraan"], "k": "D", "e": "Berjuang sekuat tenaga mengharumkan nama bangsa dan negara sesuai bidang pengabdiannya merupakan bentuk nyata rela berkorban dalam bela negara."}, {"q": "Dalam sebuah proyek pembangunan jaringan telekomunikasi di daerah pegunungan terpencil, seorang teknisi lapangan bersedia bertugas selama beberapa bulan di lokasi dengan fasilitas minimal agar masyarakat setempat dapat mengakses layanan pendidikan dan kesehatan daring. Sikap teknisi tersebut mencerminkan...", "a": ["Kepatuhan terhadap peraturan perusahaan yang melarang karyawan mengajukan perpindahan lokasi proyek", "Ketidakmampuan teknisi tersebut bersaing mendapatkan penempatan kerja di wilayah perkotaan yang lebih maju", "Upaya mengumpulkan pengalaman lapangan sebagai syarat mutlak mengikuti seleksi aparatur sipil negara", "Penerapan prinsip efisiensi biaya operasional perusahaan dalam pembangunan infrastruktur pedesaan", "Kerelaan berkorban kenyamanan pribadi demi pemerataan akses pembangunan dan keutuhan konektivitas wilayah NKRI"], "k": "E", "e": "Rela berkorban dalam profesi terwujud ketika seseorang bersedia menanggalkan kenyamanan pribadi demi menghadirkan manfaat nyata bagi masyarakat di wilayah terpencil."}, {"q": "Pada masa krisis ekonomi akibat pandemi global, sejumlah pelaku usaha mikro dan warga masyarakat menyisihkan sebagian pendapatan serta bahan pangan mereka untuk mendirikan dapur umum bagi tetangga yang kehilangan mata pencaharian. Tindakan kolektif tersebut merupakan aktualisasi bela negara karena...", "a": ["Menunjukkan kerelaan berkorban harta dan tenaga secara gotong royong untuk memperkuat ketahanan sosial dan keselamatan sesama anak bangsa", "Merupakan kewajiban pajak tambahan yang dipungut oleh pengurus lingkungan selama masa darurat kesehatan", "Bertujuan meningkatkan reputasi sosial pelaku usaha agar memperoleh keringanan perizinan dari pemerintah daerah", "Menjadi syarat utama bagi warga masyarakat untuk mendapatkan bantuan modal usaha dari lembaga perbankan", "Menggantikan sepenuhnya tanggung jawab konstitusional negara dalam memelihara fakir miskin dan anak terlantar"], "k": "A", "e": "Kerelaan berbagi dan berkorban untuk meringankan beban sesama warga negara saat krisis memperkuat ketahanan sosial bangsa."}, {"q": "Seorang guru yang bertugas di sekolah daerah tertinggal menyisihkan sebagian gajinya untuk menyediakan buku bacaan dan alat tulis bagi siswa dari keluarga prasejahtera agar mereka tidak putus sekolah. Tindakan tersebut mencerminkan nilai bela negara pada aspek...", "a": ["Pengalihan tanggung jawab pengadaan sarana pendidikan dari anggaran negara kepada dana pribadi pendidik", "Rela berkorban secara tulus demi mencerdaskan kehidupan generasi penerus bangsa sebagai investasi pertahanan negara jangka panjang", "Pemenuhan standar penilaian kinerja guru yang mewajibkan pemberian bantuan materiil kepada peserta didik", "Penerapan metode pembelajaran berbasis kemandirian ekonomi di lingkungan sekolah dasar dan menengah", "Upaya memperoleh penghargaan khusus dari pemerintah daerah sebagai pelopor pendidikan di wilayah perbatasan"], "k": "B", "e": "Rela berkorban demi kemajuan pendidikan anak bangsa merupakan wujud nyata bela negara dalam membangun sumber daya manusia unggul."}, {"q": "Mengapa sikap rela berkorban untuk bangsa dan negara tidak selalu identik dengan pengorbanan nyawa di medan perang, melainkan sangat relevan dalam kehidupan bernegara sehari-hari?", "a": ["Karena pengorbanan nyawa di medan perang hanya diatur dalam hukum adat dan tidak tercantum dalam undang-undang nasional", "Karena setiap warga negara yang membayar pajak penghasilan otomatis telah memenuhi seluruh bentuk pengorbanan kepada negara", "Karena tantangan kebangsaan masa kini menuntut kerelaan mengorbankan ego pribadi, waktu, kenyamanan, maupun kepentingan golongan demi kemaslahatan publik", "Karena tugas menjaga kedaulatan wilayah sepenuhnya telah dialihkan kepada teknologi pertahanan otomatis tanpa keterlibatan manusia", "Karena ancaman militer terhadap kedaulatan negara sudah sepenuhnya tidak mungkin terjadi di era kerja sama global"], "k": "C", "e": "Rela berkorban dalam bela negara bersifat kontekstual: siap berkorban jiwa raga saat negara terancam, dan siap berkorban ego, waktu, serta kepentingan pribadi dalam pengabdian sehari-hari."}, {"q": "Dalam proses mediasi sengketa batas lahan fasilitas umum desa, seorang warga bersedia mundur satu meter dari batas klaim pribadinya demi kelancaran pelebaran jalan penghubung menuju puskesmas desa. Sikap warga tersebut menunjukkan...", "a": ["Ketidakpahaman warga terhadap prosedur pendaftaran sertifikat hak milik tanah di badan pertanahan", "Kelemahan posisi hukum kepemilikan tanah warga tersebut di hadapan peraturan pemerintahan desa", "Upaya menghindari proses persidangan perdata yang membutuhkan biaya administrasi tinggi di pengadilan", "Kerelaan berkorban kepentingan pribadi demi kepentingan umum dan keselamatan layanan kesehatan masyarakat luas", "Kewajiban warga menyerahkan sebagian tanah pribadinya tanpa ganti rugi setiap kali desa membangun fasilitas umum"], "k": "D", "e": "Mendahulukan kepentingan bersama di atas kepentingan pribadi secara tulus adalah esensi rela berkorban dalam kehidupan bermasyarakat dan bernegara."}, {"q": "Seorang ilmuwan kesehatan Indonesia menolak tawaran hak paten eksklusif berbayar mahal dari industri farmasi asing atas formula vaksin penyakit tropis yang ditemukannya, dan memilih menyerahkan lisensi pemanfaatannya kepada lembaga riset nasional agar dapat diproduksi terjangkau bagi rakyat Indonesia. Sikap ini merupakan cerminan...", "a": ["Upaya mengalihkan biaya uji klinis lanjutan sepenuhnya kepada anggaran belanja kementerian kesehatan", "Ketidaksiapan ilmuwan tersebut mengelola hak kekayaan intelektual dalam skema perdagangan internasional", "Pemenuhan syarat administratif kepegawaian bagi peneliti yang menerima dana hibah riset perguruan tinggi", "Kepatuhan terhadap larangan bekerja sama dengan lembaga penelitian luar negeri dalam bidang kesehatan masyarakat", "Rela berkorban keuntungan finansial pribadi demi kedaulatan kesehatan dan keselamatan bangsa Indonesia"], "k": "E", "e": "Mengorbankan potensi keuntungan finansial pribadi demi kemandirian dan keselamatan rakyat Indonesia adalah wujud luhur rela berkorban."}, {"q": "Ketika terjadi pemadaman listrik massal akibat kerusakan gardu induk saat cuaca badai, tim teknisi perusahaan listrik negara bekerja bergantian tanpa henti sepanjang malam di tengah hujan lebat hingga pasokan listrik rumah sakit dan permukiman pulih kembali. Tindakan tersebut mencerminkan...", "a": ["Pengabdian penuh dan kerelaan berkorban kenyamanan demi menjaga keberlangsungan layanan vital dan keselamatan masyarakat", "Pengambilalihan tugas penanggulangan bencana alam dari pemerintah daerah kepada badan usaha milik negara", "Pelaksanaan kewajiban lembur rutin yang sepenuhnya didorong oleh perhitungan insentif jam kerja malam", "Upaya menghindari sanksi pemotongan anggaran operasional dari kementerian terkait", "Kepatuhan terhadap instruksi darurat militer yang membatasi hak istirahat pekerja sektor energi"], "k": "A", "e": "Dedikasi dan kerelaan berkorban tenaga di lapangan demi memulihkan layanan publik vital merupakan aktualisasi bela negara sesuai profesi."}, {"q": "Batas rasional dan konstitusional dari sikap 'rela berkorban' dalam upaya bela negara yang membedakannya dari tindakan nekat tanpa perhitungan adalah...", "a": ["Diutamakan bagi kepentingan daerah asal atau kelompok profesi yang memiliki kontribusi ekonomi terbesar", "Dilakukan secara sadar, terukur, taat pada hukum serta komando yang sah, dan berorientasi pada keselamatan bangsa serta kemaslahatan umum", "Dilakukan dengan mengabaikan seluruh prosedur keselamatan kerja demi menunjukkan keberanian pribadi", "Hanya dilakukan apabila terdapat jaminan kompensasi materiil yang setara dari anggaran belanja negara", "Dilaksanakan berdasarkan inisiatif kelompok masing-masing tanpa perlu berkoordinasi dengan otoritas berwenang"], "k": "B", "e": "Rela berkorban dalam bela negara adalah pengorbanan yang cerdas, terorganisasi, sah secara hukum, dan bermakna bagi keselamatan bangsa."}, {"q": "Dalam kurikulum pembinaan kesadaran bela negara menurut UU No. 23 Tahun 2019, nilai 'memiliki kemampuan awal bela negara' mencakup dua dimensi utama yang saling melengkapi, yaitu...", "a": ["Kemampuan bela diri profesional tingkat nasional dan kemampuan mengoperasikan kendaraan taktis lapis baja", "Kemampuan penguasaan persenjataan berat militer dan kemampuan taktik tempur lintas medan perbatasan", "Kemampuan psikis (kecerdasan emosional, spiritual, intelektual, disiplin, ulet, pantang menyerah) dan kemampuan fisik (kesehatan, kebugaran, serta keterampilan kesiapsiagaan)", "Kemampuan menghafal seluruh dokumen sejarah kemerdekaan dan kemampuan berpidato dalam forum internasional", "Kemampuan mengelola anggaran pertahanan negara dan kemampuan menyusun rancangan undang-undang keamanan"], "k": "C", "e": "Kemampuan awal bela negara meliputi kesiapan psikis (mental, intelektual, moral, ketangguhan) dan fisik (kesehatan jasmani dan keterampilan dasar kesiapsiagaan)."}, {"q": "Seorang pegawai aparatur negara rutin menjaga kesehatan fisik melalui olahraga teratur, tidak mengonsumsi narkotika maupun zat adiktif, serta terus meningkatkan literasi digital dan kompetensi analisis kebijakan sesuai perkembangan zaman. Upaya tersebut merupakan aktualisasi dari...", "a": ["Pemenuhan kewajiban pelatihan dasar kemiliteran bagi seluruh anggota komponen cadangan", "Penerapan standar prosedur keselamatan kerja khusus bagi petugas lapangan di wilayah konflik", "Upaya memperoleh tunjangan kinerja tambahan di bidang pembinaan jasmani dan rohani pegawai", "Kemampuan awal bela negara secara fisik dan psikis agar senantiasa prima dan kompeten menjalankan pengabdian kepada negara", "Persiapan administratif untuk mengikuti seleksi mutasi jabatan ke instansi pertahanan dan keamanan"], "k": "D", "e": "Menjaga kebugaran jasmani, menjauhi narkoba, dan terus belajar meningkatkan kompetensi merupakan wujud konkret kemampuan awal bela negara."}, {"q": "Mengapa ketahanan mental, kecerdasan emosional, dan kemampuan berpikir kritis dalam menyaring informasi (literasi digital) menjadi bagian krusial dari kemampuan awal bela negara secara psikis di era informasi?", "a": ["Karena memastikan setiap warga negara mampu meretas kembali situs-situs asing yang menyebarkan berita bohong", "Karena menggantikan peran lembaga penegak hukum dalam menindak pelaku kejahatan siber di ruang digital", "Karena mewajibkan setiap pengguna media sosial mendaftarkan akunnya ke kementerian pertahanan", "Karena membatasi penggunaan teknologi informasi hanya pada perangkat komunikasi produksi dalam negeri", "Karena melindungi warga negara dari serangan disinformasi, adu domba, dan manipulasi psikologis yang bertujuan melemahkan persatuan serta kepercayaan publik terhadap negara"], "k": "E", "e": "Di era perang informasi dan ancaman siber, ketangguhan psikis dan literasi kritis adalah pertahanan awal setiap warga negara."}, {"q": "Sebuah unit kerja perkantoran pemerintah secara berkala mengadakan pelatihan pertolongan pertama pada kecelakaan (P3K), simulasi evakuasi darurat gempa bumi dan kebakaran, serta penggunaan alat pemadam api ringan bagi seluruh pegawainya. Kegiatan tersebut merupakan pembinaan...", "a": ["Kemampuan awal bela negara dalam aspek keterampilan kesiapsiagaan menghadapi situasi darurat dan penyelamatan jiwa", "Pengalihan tugas pokok pemadam kebakaran dan tenaga medis darurat kepada seluruh pegawai administrasi", "Pemenuhan syarat sertifikasi standar internasional untuk memperoleh keringanan premi asuransi gedung", "Pendidikan dasar kemiliteran wajib guna mempersiapkan pegawai sipil menjadi pasukan tempur garis depan", "Latihan kedisiplinan fisik guna menyeleksi pegawai yang akan ditempatkan di daerah rawan konflik"], "k": "A", "e": "Keterampilan dasar kesiapsiagaan bencana, P3K, dan penyelamatan darurat merupakan manifestasi nyata kemampuan awal bela negara."}, {"q": "Seorang pemuda aktif mengikuti kegiatan kepramukaan dan palang merah remaja di sekolahnya, melatih kedisiplinan diri, kerja sama tim, serta keterampilan pertolongan pertama di lingkungan masyarakat. Aktivitas tersebut selaras dengan nilai bela negara karena...", "a": ["Memfokuskan pembinaan generasi muda hanya pada aspek ketahanan fisik tanpa pengembangan intelektual", "Membentuk karakter tangguh, jiwa kepemimpinan, kepedulian sosial, dan keterampilan awal kesiapsiagaan bela negara sejak dini", "Menggantikan seluruh fungsi pendidikan kewarganegaraan formal di dalam kelas pembelajaran", "Membatasi partisipasi pelajar pada kegiatan ekstrakurikuler yang bersifat seragam dan baris-berbaris", "Menjadikan peserta didik secara otomatis berstatus sebagai anggota tetap komponen cadangan pertahanan negara"], "k": "B", "e": "Gerakan Pramuka, PMR, dan organisasi kepemudaan merupakan wadah strategis pembinaan kemampuan awal bela negara di lingkup pendidikan dan masyarakat."}, {"q": "Dalam menghadapi tekanan beban kerja pelayanan publik yang tinggi dan kritik keras dari masyarakat di media sosial, sikap aparatur negara yang mencerminkan kemampuan awal bela negara pada aspek kecerdasan emosional dan ketangguhan psikis adalah...", "a": ["Membalas komentar kritik masyarakat dengan nada defensif untuk mempertahankan citra pribadi dan instansi", "Melimpahkan seluruh penanganan keluhan masyarakat kepada staf junior agar pimpinan dapat fokus pada urusan administratif", "Tetap tenang, tidak terpancing emosi, mendengarkan substansi masukan secara objektif, dan menjadikannya bahan perbaikan kualitas layanan publik", "Menutup seluruh kolom komentar serta kanal pengaduan publik daring agar ketenangan kerja pegawai tetap terjaga", "Mengabaikan seluruh masukan masyarakat di media sosial karena dianggap tidak disampaikan melalui surat resmi"], "k": "C", "e": "Kecerdasan emosional, ketenangan batin, dan ketangguhan menghadapi tekanan merupakan wujud kemampuan awal bela negara secara psikis."}, {"q": "Penyalahgunaan narkotika dan zat psikotropika di kalangan generasi muda dipandang sebagai ancaman serius terhadap ketahanan nasional dalam perspektif bela negara karena...", "a": ["Menyebabkan berkurangnya jumlah pendaftar seleksi sekolah kedinasan di bidang administrasi pemerintahan", "Menghambat proses pertukaran pelajar antara Indonesia dengan negara-negara di kawasan Asia Tenggara", "Mengalihkan anggaran pembangunan infrastruktur jalan raya menjadi anggaran pembangunan pusat rehabilitasi", "Merusak kesehatan fisik, daya nalar intelektual, dan ketahanan moral generasi penerus yang menjadi modal utama masa depan bangsa", "Menurunkan minat pelaku usaha asing untuk menanamkan modal di sektor industri farmasi nasional"], "k": "D", "e": "Narkoba menghancurkan kemampuan fisik dan psikis warga negara secara sistematis; menjauhi dan memeranginya adalah wujud kemampuan awal bela negara."}, {"q": "Seorang aparatur sipil negara secara mandiri mengikuti pelatihan analisis data, manajemen risiko, dan komunikasi krisis agar unit kerjanya lebih siap menghadapi potensi gangguan pelayanan publik. Tindakan tersebut termasuk kemampuan awal bela negara karena...", "a": ["Menunjukkan bahwa pelatihan mandiri di luar kantor lebih efektif daripada program pengembangan SDM instansi", "Memenuhi persyaratan wajib untuk memperoleh kenaikan pangkat fungsional tanpa melalui uji kompetensi", "Menggantikan seluruh sistem pengambilan keputusan pimpinan dengan analisis perangkat lunak otomatis", "Mempersiapkan diri untuk pindah ke sektor swasta setelah masa ikatan dinas pemerintahan berakhir", "Meningkatkan kapasitas intelektual dan kesiapsiagaan profesional guna memastikan negara tetap hadir melayani rakyat dalam berbagai situasi"], "k": "E", "e": "Penguasaan ilmu pengetahuan, keterampilan profesional, dan kesiapsiagaan menghadapi krisis merupakan bagian dari kemampuan awal bela negara."}, {"q": "Dalam konteks kesiapsiagaan nasional, mengapa sifat ulet, disiplin, kerja keras, dan pantang menyerah dalam menghadapi kegagalan dikategorikan sebagai bagian dari kemampuan awal bela negara?", "a": ["Karena ketangguhan karakter individu membentuk daya tahan kolektif bangsa agar tidak mudah goyah menghadapi krisis ekonomi, bencana, maupun tekanan global", "Karena sifat-sifat tersebut merupakan kriteria utama dalam penilaian kelulusan ujian kesamaptaan jasmani militer", "Karena sifat kerja keras memastikan setiap warga negara memperoleh penghasilan di atas rata-rata nasional", "Karena warga negara yang memiliki sifat disiplin dibebaskan dari kewajiban mengikuti pembinaan kesadaran bela negara", "Karena kedisiplinan individu menghilangkan kebutuhan akan peraturan perundang-undangan dan pengawasan publik"], "k": "A", "e": "Ketahanan nasional berawal dari ketangguhan mental dan karakter setiap warga negara dalam menghadapi tantangan kehidupan berbangsa."}, {"q": "Apabila kelima nilai dasar bela negara disintesiskan ke dalam perilaku utuh seorang warga negara dan aparatur publik, wujud aktualisasi yang paling komprehensif adalah...", "a": ["Menyerahkan seluruh tanggung jawab pertahanan, keamanan, dan ketahanan sosial bangsa kepada institusi TNI dan Polri", "Mencintai tanah air dan menjaga kedaulatan ruang hidupnya, sadar berbangsa serta taat hukum dalam Sishankamrata, setia mengamalkan Pancasila, rela berkorban sesuai peran dan profesi, serta memelihara kesiapsiagaan fisik dan psikis", "Mengutamakan penyelesaian masalah keamanan lingkungan melalui tindakan spontan kelompok masyarakat agar ancaman cepat teratasi", "Mengikuti seluruh kegiatan latihan baris-berbaris dan memakai atribut bernuansa kebangsaan setiap hari kerja di lingkungan kantor", "Menolak segala bentuk kerja sama global dan perkembangan teknologi asing demi melindungi kemurnian identitas dan kedaulatan negara"], "k": "B", "e": "Sintesis nilai Bela Negara mencakup lima nilai dasar (cinta tanah air, kesadaran berbangsa & bernegara, kesetiaan pada Pancasila, rela berkorban, dan kemampuan awal bela negara) yang diaktualisasikan sesuai peran, tanggung jawab, dan ketentuan hukum yang berlaku."}];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let doubts = Array(questions.length).fill(false);
+let remaining = 50 * 60; // 50 menit untuk 50 soal
+let tick = null;
+let participant = '';
+
+function startTest() {
+  participant = document.getElementById('participant').value.trim() || 'Peserta Simulasi';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  document.getElementById('who').textContent = 'Peserta: ' + participant;
+  render();
+  tick = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    document.getElementById('clock').textContent = m + ':' + s;
+    if (remaining <= 300) {
+      document.getElementById('timerBox').classList.add('danger');
+    }
+    if (remaining <= 0) finishTest(true);
+  }, 1000);
+}
+
+function render() {
+  const total = questions.length;
+  const q = questions[current];
+  document.getElementById('counter').textContent = 'SOAL NOMOR ' + (current + 1);
+  document.getElementById('qBadge').textContent = 'Nomor ' + (current + 1) + ' / ' + total;
+  document.getElementById('question').textContent = q.q;
+
+  document.getElementById('answers').innerHTML = q.a.map((opt, i) => `
+    <div class="answer ${answers[current] === i ? 'selected' : ''}" onclick="choose(${i})">
+      <span class="letter">${'ABCDE'[i]}</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const doneCount = answers.filter(x => x !== null).length;
+  document.getElementById('answered').textContent = `Terjawab: ${doneCount} dari ${total} soal`;
+  document.getElementById('sideCount').textContent = `${doneCount}/${total}`;
+  document.getElementById('bar').style.width = (doneCount / total * 100) + '%';
+
+  const doubtBtn = document.getElementById('doubtBtn');
+  doubtBtn.textContent = doubts[current] ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+  document.getElementById('numbers').innerHTML = questions.map((_, i) => {
+    let cls = 'num';
+    if (doubts[i]) cls += ' doubt';
+    else if (answers[i] !== null) cls += ' done';
+    if (i === current) cls += ' active';
+    return `<button class="${cls}" onclick="jump(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function choose(i) {
+  answers[current] = i;
+  render();
+}
+
+function toggleDoubt() {
+  doubts[current] = !doubts[current];
+  render();
+}
+
+function jump(i) {
+  current = i;
+  render();
+}
+
+function move(d) {
+  current = Math.max(0, Math.min(questions.length - 1, current + d));
+  render();
+}
+
+function finishTest(timeout = false) {
+  const unanswered = answers.filter(x => x === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri simulasi?`
+    : 'Semua soal sudah terjawab. Yakin ingin mengakhiri simulasi dan melihat hasil?';
+  if (!timeout && !confirm(msg)) return;
+
+  clearInterval(tick);
+  let c = 0, w = 0, b = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === null) b++;
+    else if ('ABCDE'[answers[i]] === q.k) c++;
+    else w++;
+  });
+
+  const catScore = c * 5;
+  const passed = catScore >= 175;
+
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('resultName').textContent = 'Peserta: ' + participant;
+  document.getElementById('score').textContent = catScore;
+  document.getElementById('statCorrect').textContent = c;
+  document.getElementById('statWrong').textContent = w;
+  document.getElementById('statBlank').textContent = b;
+  document.getElementById('statPct').textContent = Math.round((c / questions.length) * 100) + '%';
+
+  const pgEl = document.getElementById('pgStatus');
+  pgEl.textContent = passed ? '✓ MEMENUHI TARGET SKOR (≥ 175 POIN)' : '✕ BELUM MEMENUHI TARGET SKOR (< 175 POIN)';
+  pgEl.className = 'pg-badge ' + (passed ? 'pg-pass' : 'pg-fail');
+
+  document.getElementById('reviews').innerHTML = questions.map((q, i) => {
+    const isBlank = answers[i] === null;
+    const isOk = !isBlank && 'ABCDE'[answers[i]] === q.k;
+    const userText = isBlank ? 'Tidak dijawab' : `${'ABCDE'[answers[i]]}. ${q.a[answers[i]]}`;
+    const keyIdx = 'ABCDE'.indexOf(q.k);
+    const statusClass = isOk ? 'correct' : (isBlank ? 'empty' : '');
+    const statusBadge = isOk
+      ? '<span class="status-pill status-ok">✓ Benar (+5)</span>'
+      : (isBlank ? '<span class="status-pill status-blank">Kosong (0)</span>' : '<span class="status-pill status-no">✕ Salah (0)</span>');
+
+    return `
+      <article class="review ${statusClass}" data-status="${isOk ? 'correct' : 'wrong'}">
+        <div class="review-head">
+          <b>Soal Nomor ${i + 1}</b>
+          ${statusBadge}
+        </div>
+        <p style="white-space:pre-line;margin:8px 0 12px">${q.q}</p>
+        <p style="margin:4px 0"><b>Jawabanmu:</b> ${userText}</p>
+        <p class="key" style="margin:4px 0">Kunci Jawaban: ${q.k}. ${q.a[keyIdx]}</p>
+        <div class="explain"><b>Pembahasan:</b> ${q.e}</div>
+      </article>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#reviews .review').forEach(card => {
+    if (type === 'all') card.classList.remove('hidden');
+    else card.classList.toggle('hidden', card.dataset.status !== type);
+  });
+}
+</script>
+</body>
+</html>
