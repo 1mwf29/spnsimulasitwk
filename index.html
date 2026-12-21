@@ -171,9 +171,7 @@
       padding: 28px 32px;
     }
 
-    /* ==========================================
-       HERO BANNER YANG SUDAH DIPOLES + LOGO
-       ========================================== */
+    /* HERO BANNER */
     .hero-banner {
       background: linear-gradient(135deg, #14498c 0%, #1d63b8 55%, #2c82e8 100%);
       border-radius: 18px;
@@ -264,7 +262,7 @@
       display: none;
     }
 
-    /* GRID 6 MENU UTAMA DI DASHBOARD */
+    /* GRID 6 MENU UTAMA */
     .section-heading {
       font-size: 1.05rem;
       font-weight: 700;
@@ -298,15 +296,14 @@
       box-shadow: 0 8px 20px rgba(29, 99, 184, 0.08);
     }
 
-    .menu-card.disabled-card {
-      cursor: default;
-      opacity: 0.85;
+    .menu-card.exclusive-card {
+      border-color: #fde68a;
+      background: #fffdf7;
     }
 
-    .menu-card.disabled-card:hover {
-      border-color: var(--border);
-      transform: none;
-      box-shadow: none;
+    .menu-card.exclusive-card:hover {
+      border-color: #d97706;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.12);
     }
 
     .card-top-row {
@@ -327,13 +324,21 @@
       justify-content: center;
     }
 
-    .badge-soon {
+    .exclusive-card .card-icon {
       background: #fef3c7;
       color: #b45309;
+    }
+
+    .badge-pro {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px 10px;
-      border-radius: 20px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
 
     .menu-card h3 {
@@ -356,6 +361,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .exclusive-card .card-action {
+      color: #b45309;
     }
 
     /* HALAMAN DETAIL SIMULASI CAT */
@@ -591,6 +600,9 @@
     <a href="https://sociabuzz.com/wibyfernanda/tribe" target="_blank" class="nav-item">
       <i data-lucide="heart-handshake" size="18"></i> Beri Dukungan
     </a>
+    <a href="eksklusif.html" class="nav-item">
+      <i data-lucide="lock" size="18"></i> Paket Materi Eksklusif
+    </a>
     <a href="https://wa.me/6289601259820" target="_blank" class="nav-item">
       <i data-lucide="message-circle" size="18"></i> Kontak Person
     </a>
@@ -618,9 +630,7 @@
 
     <main class="content-container">
 
-      <!-- ==========================================
-           TAMPILAN 1: DASHBOARD UTAMA
-           ========================================== -->
+      <!-- TAMPILAN 1: DASHBOARD UTAMA -->
       <section id="page-dashboard" class="detail-view active">
         <div class="hero-banner">
           <div class="hero-content">
@@ -700,23 +710,22 @@
             <div class="card-action">Dukung via SociaBuzz <i data-lucide="external-link" size="15"></i></div>
           </a>
 
-          <!-- Menu 6: Kontak Person -->
-          <a href="https://wa.me/6289601259820" target="_blank" class="menu-card">
+          <!-- Menu 6 (Ganti Kontak Person): Paket Materi Eksklusif -->
+          <a href="eksklusif.html" class="menu-card exclusive-card">
             <div>
               <div class="card-top-row">
-                <div class="card-icon"><i data-lucide="message-circle" size="24"></i></div>
+                <div class="card-icon"><i data-lucide="lock" size="24"></i></div>
+                <span class="badge-pro">Eksklusif</span>
               </div>
-              <h3>Kontak Person</h3>
-              <p>Hubungi admin via WhatsApp (0896-0125-9820) untuk tanya materi atau saran.</p>
+              <h3>Paket Materi Eksklusif</h3>
+              <p>Akses Video pembahasan khusus, Modul tambahan, dan Latihan Soal baru dengan satu kode akses.</p>
             </div>
-            <div class="card-action">Chat WhatsApp <i data-lucide="external-link" size="15"></i></div>
+            <div class="card-action">Buka Paket <i data-lucide="arrow-right" size="16"></i></div>
           </a>
         </div>
       </section>
 
-      <!-- ==========================================
-           TAMPILAN 2: DETAIL SIMULASI CAT TWK
-           ========================================== -->
+      <!-- TAMPILAN 2: DETAIL SIMULASI CAT TWK -->
       <section id="page-simulasi" class="detail-view">
         <button class="btn-back" onclick="openPage('dashboard')">
           <i data-lucide="arrow-left" size="16"></i> Kembali ke Dashboard
