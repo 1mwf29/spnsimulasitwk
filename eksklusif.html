@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paket Materi Eksklusif — Seputar PPKn</title>
+  <title>Daftar Latihan Soal Eksklusif — Seputar PPKn</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
@@ -40,6 +40,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
+      gap: 12px;
     }
 
     .brand {
@@ -63,11 +64,10 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
+      white-space: nowrap;
     }
 
-    .back-btn:hover {
-      background: #f1f5f9;
-    }
+    .back-btn:hover { background: #f1f5f9; }
 
     .container {
       max-width: 980px;
@@ -79,7 +79,7 @@
       background: linear-gradient(135deg, #14498c 0%, #1d63b8 60%, #2c82e8 100%);
       color: #fff;
       border-radius: 18px;
-      padding: 28px 32px;
+      padding: 26px 30px;
       margin-bottom: 24px;
       display: flex;
       align-items: center;
@@ -87,34 +87,31 @@
       gap: 16px;
     }
 
-    .hero h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+    .hero h1 { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; }
     .hero p { font-size: 0.9rem; color: #dbeafe; line-height: 1.55; }
 
-    .badge-unlocked {
+    .badge-info {
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.3);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       white-space: nowrap;
     }
 
-    .menu-grid {
+    .pack-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
 
-    @media (max-width: 820px) {
-      .menu-grid { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .pack-grid { grid-template-columns: 1fr; }
       .hero { flex-direction: column; align-items: flex-start; }
     }
 
-    .menu-card {
+    .pack-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -128,7 +125,7 @@
       transition: all 0.2s ease;
     }
 
-    .menu-card:hover {
+    .pack-card:hover {
       border-color: var(--primary);
       transform: translateY(-3px);
       box-shadow: 0 8px 20px rgba(29, 99, 184, 0.08);
@@ -138,12 +135,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .card-icon {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       background: #e8f1fb;
       color: var(--primary);
@@ -153,19 +150,36 @@
     }
 
     .pill {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: #fef3c7;
       color: #92400e;
       border: 1px solid #fcd34d;
     }
 
-    .menu-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
-    .menu-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+    .pack-card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; }
+    .pack-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .meta span {
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
     .card-action {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--primary);
       display: inline-flex;
@@ -215,7 +229,7 @@
       justify-content: center;
     }
 
-    .modal h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; }
+    .modal h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
     .modal p.desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 18px; }
 
     .modal input {
@@ -270,73 +284,102 @@
 </head>
 <body>
 
-  <!-- Overlay Kunci Kode Akses -->
   <div id="accessOverlay" class="overlay">
     <div class="modal">
       <div class="lock-icon"><i data-lucide="lock" size="24"></i></div>
-      <h2>Paket Materi Eksklusif</h2>
-      <p class="desc">Masukkan kode akses untuk membuka Video, Modul, dan Latihan Soal tambahan.</p>
+      <h2>Akses Latihan Eksklusif</h2>
+      <p class="desc">Masukkan kode akses untuk membuka 4 paket simulasi 25 soal HOTS.</p>
       <input type="password" id="codeInput" placeholder="KETIK KODE AKSES..." autocomplete="off" />
-      <button class="btn-submit" onclick="checkCode()">Buka Paket Materi</button>
+      <button class="btn-submit" onclick="checkCode()">Buka Daftar Latihan</button>
       <div id="errorMsg" class="error-msg"></div>
       <div class="modal-footer">
-        Belum punya kode akses?<br />
-        <a href="https://sociabuzz.com/wibyfernanda/tribe" target="_blank">Dapatkan Akses Eksklusif di Sini &rarr;</a>
+        <a href="eksklusif.html">&larr; Kembali ke Paket Eksklusif</a>
       </div>
     </div>
   </div>
 
-  <!-- Isi Halaman (3 Menu) -->
   <div id="mainContent" class="locked-blur">
     <header class="topbar">
-      <div class="brand"><i data-lucide="shield-check" size="20"></i> Seputar PPKn</div>
-      <a href="index.html" class="back-btn"><i data-lucide="arrow-left" size="16"></i> Kembali ke Dashboard</a>
+      <div class="brand"><i data-lucide="file-check-2" size="20"></i> Latihan Soal Eksklusif</div>
+      <a href="eksklusif.html" class="back-btn"><i data-lucide="arrow-left" size="16"></i> Kembali ke Eksklusif</a>
     </header>
 
     <main class="container">
       <div class="hero">
         <div>
-          <h1>Paket Materi Eksklusif</h1>
-          <p>Satu akses untuk membuka koleksi Video pembahasan khusus, Modul tambahan, dan Latihan Soal baru.</p>
+          <h1>Daftar Latihan Soal TWK (Paket 1)</h1>
+          <p>Pilih topik simulasi CAT 25 soal penalaran &amp; studi kasus HOTS dengan timer 30 menit dan pembahasan lengkap.</p>
         </div>
-        <div class="badge-unlocked"><i data-lucide="unlock" size="15"></i> Akses Terbuka</div>
+        <div class="badge-info">4 Paket • 100 Soal</div>
       </div>
 
-      <div class="menu-grid">
-        <a href="LINK_VIDEO_UNLISTED" target="_blank" class="menu-card">
+      <div class="pack-grid">
+        <a href="soal-empat-konsensus-1.html" class="pack-card">
           <div>
             <div class="card-top">
-              <div class="card-icon"><i data-lucide="play-circle" size="24"></i></div>
-              <span class="pill">Video</span>
+              <div class="card-icon"><i data-lucide="landmark" size="22"></i></div>
+              <span class="pill">Paket 1</span>
             </div>
-            <h3>Video</h3>
-            <p>Pembahasan soal dan bedah materi khusus di luar konten publik.</p>
+            <h3>Soal Empat Konsensus 1</h3>
+            <p>Pancasila, UUD NRI 1945 (Pembukaan &amp; Pasal), NKRI, dan Bhinneka Tunggal Ika.</p>
+            <div class="meta">
+              <span>25 Soal</span>
+              <span>30 Menit</span>
+              <span>Passing 75%</span>
+            </div>
           </div>
-          <div class="card-action">Tonton Video <i data-lucide="external-link" size="15"></i></div>
+          <div class="card-action">Mulai Simulasi <i data-lucide="arrow-right" size="15"></i></div>
         </a>
 
-        <a href="LINK_MODUL_BARU" target="_blank" class="menu-card">
+        <a href="soal-bela-negara-1.html" class="pack-card">
           <div>
             <div class="card-top">
-              <div class="card-icon"><i data-lucide="book-open" size="24"></i></div>
-              <span class="pill">Modul</span>
+              <div class="card-icon"><i data-lucide="shield" size="22"></i></div>
+              <span class="pill">Paket 2</span>
             </div>
-            <h3>Modul</h3>
-            <p>Tambahan ringkasan materi dan e-book pelengkap persiapan CPNS.</p>
+            <h3>Soal Bela Negara 1</h3>
+            <p>Dasar hukum, nilai dasar bela negara, sishankamrata, dan penerapan nonfisik.</p>
+            <div class="meta">
+              <span>25 Soal</span>
+              <span>30 Menit</span>
+              <span>Passing 75%</span>
+            </div>
           </div>
-          <div class="card-action">Buka Modul <i data-lucide="external-link" size="15"></i></div>
+          <div class="card-action">Mulai Simulasi <i data-lucide="arrow-right" size="15"></i></div>
         </a>
 
-        <a href="LINK_LATIHAN_SOAL_BARU" target="_blank" class="menu-card">
+        <a href="soal-integritas-1.html" class="pack-card">
           <div>
             <div class="card-top">
-              <div class="card-icon"><i data-lucide="file-check-2" size="24"></i></div>
-              <span class="pill">Latihan Soal</span>
+              <div class="card-icon"><i data-lucide="scale" size="22"></i></div>
+              <span class="pill">Paket 3</span>
             </div>
-            <h3>Latihan Soal</h3>
-            <p>Set latihan soal baru di luar 15 paket simulasi reguler.</p>
+            <h3>Soal Integritas 1</h3>
+            <p>9 nilai integritas KPK, konflik kepentingan, gratifikasi, dan etika pelayanan publik.</p>
+            <div class="meta">
+              <span>25 Soal</span>
+              <span>30 Menit</span>
+              <span>Passing 75%</span>
+            </div>
           </div>
-          <div class="card-action">Mulai Latihan <i data-lucide="external-link" size="15"></i></div>
+          <div class="card-action">Mulai Simulasi <i data-lucide="arrow-right" size="15"></i></div>
+        </a>
+
+        <a href="soal-nasionalisme-1.html" class="pack-card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i data-lucide="flag" size="22"></i></div>
+              <span class="pill">Paket 4</span>
+            </div>
+            <h3>Soal Nasionalisme 1</h3>
+            <p>Nasionalisme inklusif, patriotisme, ekonomi kerakyatan, budaya, dan ketahanan digital.</p>
+            <div class="meta">
+              <span>25 Soal</span>
+              <span>30 Menit</span>
+              <span>Passing 75%</span>
+            </div>
+          </div>
+          <div class="card-action">Mulai Simulasi <i data-lucide="arrow-right" size="15"></i></div>
         </a>
       </div>
     </main>
@@ -374,11 +417,5 @@
       unlockPage();
     }
   </script>
-
-  <!-- Vercel Web Analytics -->
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
