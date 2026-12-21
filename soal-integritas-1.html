@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soal Integritas 1 (25 Soal) | Seputar PPKn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F2B5B',
+              light: '#1B3F7C',
+              dark: '#0A1E40'
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F0D57A',
+              dark: '#B28F20'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .option-card {
+      transition: all 0.15s ease-in-out;
+    }
+    .option-card:active {
+      transform: scale(0.995);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- MODAL KONFIRMASI / PESAN -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="bg-[#0F2B5B] px-5 py-4 flex items-center gap-3 border-b-4 border-[#D4AF37]">
+        <div class="w-8 h-8 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center font-bold">!</div>
+        <h3 id="modalTitle" class="text-white font-bold text-lg">Konfirmasi</h3>
+      </div>
+      <div class="p-5">
+        <p id="modalMessage" class="text-slate-700 text-sm leading-relaxed"></p>
+      </div>
+      <div id="modalActions" class="px-5 py-4 bg-slate-50 flex justify-end gap-2 border-t border-slate-200"></div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 1: BERANDA -->
+  <main id="screenHome" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-2xl bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+      <div class="bg-[#0F2B5B] px-6 sm:px-10 py-10 text-center relative border-b-4 border-[#D4AF37]">
+        <span class="inline-block px-4 py-1 rounded-full bg-[#D4AF37]/20 text-[#F0D57A] text-xs font-bold tracking-widest uppercase mb-4 border border-[#D4AF37]/40">
+          Ruang Eksklusif Seputar PPKn
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+          Soal Integritas 1
+        </h1>
+        <p class="text-[#F0D57A] font-semibold mt-2 text-sm sm:text-base">
+          Integritas • 25 Soal Penalaran &amp; Studi Kasus HOTS
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-10 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Jumlah Soal</p>
+            <p class="text-xl font-extrabold text-[#0F2B5B] mt-1">25 Soal</p>
+            <p class="text-[11px] text-slate-500">Pilihan Ganda (A–E)</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Durasi Ujian</p>
+            <p class="text-xl font-extrabold text-[#0F2B5B] mt-1">30 Menit</p>
+            <p class="text-[11px] text-slate-500">Hitung Mundur Otomatis</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Ambang Batas</p>
+            <p class="text-xl font-extrabold text-[#B28F20] mt-1">75%</p>
+            <p class="text-[11px] text-slate-500">Min. 19 Benar (95/125)</p>
+          </div>
+        </div>
+
+        <div class="bg-[#0F2B5B]/5 border-l-4 border-[#0F2B5B] rounded-r-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p class="font-bold text-[#0F2B5B] mb-1">Ketentuan Penilaian &amp; Kisi-Kisi:</p>
+          <p>Setiap jawaban benar bernilai <strong>5 poin</strong>, sedangkan salah atau kosong bernilai <strong>0 poin</strong>. Materi mencakup 9 nilai integritas KPK (Jujur, Peduli, Mandiri, Disiplin, Tanggung Jawab, Kerja Keras, Sederhana, Berani, Adil), konflik kepentingan, gratifikasi, dan etika pelayanan publik.</p>
+        </div>
+
+        <div class="space-y-2">
+          <label for="participantName" class="block text-sm font-bold text-[#0F2B5B]">
+            Nama Peserta
+          </label>
+          <input
+            type="text"
+            id="participantName"
+            placeholder="Masukkan nama lengkap..."
+            class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:border-[#0F2B5B] text-sm sm:text-base transition"
+            autocomplete="off"
+          />
+          <p id="nameError" class="text-xs text-red-600 font-medium hidden">
+            Silakan masukkan nama peserta terlebih dahulu sebelum memulai simulasi.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href="latihan-eksklusif.html"
+            class="sm:w-auto px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm text-center transition"
+          >
+            &larr; Daftar Latihan
+          </a>
+          <button
+            id="btnStart"
+            type="button"
+            class="flex-1 py-4 rounded-xl bg-[#0F2B5B] hover:bg-[#1B3F7C] text-white font-bold text-base shadow-lg border-b-4 border-[#D4AF37] transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Mulai Simulasi</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- HALAMAN 2: UJIAN CAT -->
+  <section id="screenExam" class="hidden flex-1 flex flex-col">
+    <header class="sticky top-0 z-30 bg-[#0F2B5B] text-white shadow-md border-b-4 border-[#D4AF37]">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#F0D57A] truncate">
+            Seputar PPKn &bull; Soal Integritas 1
+          </p>
+          <h2 class="text-sm sm:text-lg font-extrabold truncate">
+            Integritas &mdash; <span id="displayParticipantName" class="font-semibold text-slate-200"></span>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2 bg-[#0A1E40] px-3 sm:px-4 py-2 rounded-xl border border-[#D4AF37]/50 shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerDisplay" class="font-mono font-bold text-base sm:text-xl tracking-wider text-white">30:00</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-8 flex flex-col">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex-1 flex flex-col">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="questionNumberBadge" class="px-3 py-1 rounded-lg bg-[#0F2B5B] text-white text-xs sm:text-sm font-bold">
+                Soal 1 dari 25
+              </span>
+              <span id="questionAspectBadge" class="px-2.5 py-1 rounded-lg bg-[#D4AF37]/20 text-[#8A6D12] text-[11px] font-bold uppercase tracking-wide">
+                Kejujuran
+              </span>
+            </div>
+            <span id="answeredCounterText" class="text-xs font-semibold text-slate-500">
+              Terjawab: 0/25
+            </span>
+          </div>
+
+          <div class="p-5 sm:p-7 flex-1 space-y-6">
+            <p id="questionStem" class="text-slate-800 text-sm sm:text-base leading-relaxed font-medium text-justify"></p>
+            <div id="optionsContainer" class="space-y-3"></div>
+          </div>
+
+          <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <button
+              id="btnPrev"
+              type="button"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              &larr; Sebelumnya
+            </button>
+
+            <button
+              id="btnDoubt"
+              type="button"
+              class="px-4 py-2.5 rounded-xl border-2 border-[#D4AF37] bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#92400E] font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-2"
+            >
+              <span id="doubtIcon" class="w-3 h-3 rounded-sm border border-[#B28F20] inline-block"></span>
+              <span>Ragu-Ragu</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="btnNext"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-[#0F2B5B] hover:bg-[#1B3F7C] text-white font-semibold text-xs sm:text-sm transition cursor-pointer"
+              >
+                Selanjutnya &rarr;
+              </button>
+              <button
+                id="btnFinish"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#B28F20] text-[#0F2B5B] font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-sm"
+              >
+                Selesai Ujian
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <h3 class="font-bold text-[#0F2B5B] text-sm sm:text-base">Navigasi Nomor Soal</h3>
+            <span class="text-xs font-semibold text-slate-500">1–25</span>
+          </div>
+
+          <div id="questionGrid" class="grid grid-cols-5 gap-2.5"></div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5 text-[11px] font-medium text-slate-600">
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded bg-slate-200 border border-slate-300 inline-block"></span>
+              <span>Belum Dijawab</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded bg-[#0F2B5B] inline-block"></span>
+              <span>Sudah Dijawab</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded bg-[#D4AF37] inline-block"></span>
+              <span>Ragu-Ragu</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded bg-white ring-2 ring-[#0F2B5B] border border-[#0F2B5B] inline-block"></span>
+              <span>Sedang Aktif</span>
+            </div>
+          </div>
+
+          <button
+            id="btnFinishSidebar"
+            type="button"
+            class="mt-5 w-full py-3 rounded-xl bg-[#0F2B5B] hover:bg-[#1B3F7C] text-white font-bold text-sm border-b-4 border-[#D4AF37] transition cursor-pointer"
+          >
+            Kumpulkan &amp; Lihat Hasil
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- HALAMAN 3: HASIL & PEMBAHASAN -->
+  <section id="screenResult" class="hidden flex-1 py-6 px-4">
+    <div class="max-w-4xl mx-auto space-y-6">
+      <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+        <div class="bg-[#0F2B5B] px-6 py-8 text-center border-b-4 border-[#D4AF37]">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#F0D57A] mb-2">
+            Hasil Evaluasi Soal Integritas 1
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+            Materi: Integritas
+          </h2>
+          <p class="text-slate-200 text-sm mt-1">
+            Peserta: <span id="resultName" class="font-bold text-white"></span>
+          </p>
+
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div class="bg-[#0A1E40] rounded-2xl px-8 py-4 border border-[#D4AF37]/50">
+              <p class="text-xs text-slate-300 uppercase tracking-wider font-semibold">Skor Akhir</p>
+              <p class="text-4xl sm:text-5xl font-black text-[#D4AF37] mt-1">
+                <span id="resultScore">0</span><span class="text-xl text-slate-400 font-bold"> / 125</span>
+              </p>
+              <p id="resultPercent" class="text-xs text-slate-300 mt-1 font-semibold">0%</p>
+            </div>
+
+            <div class="text-center sm:text-left">
+              <span id="resultStatusBadge" class="inline-block px-5 py-2 rounded-full text-sm font-extrabold uppercase tracking-wider">
+                LULUS
+              </span>
+              <p class="text-xs text-slate-300 mt-2 max-w-xs">
+                Ambang batas kelulusan: <strong>75%</strong> (minimal 19 benar atau skor 95 dari 125 poin).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6">
+          <div class="grid grid-cols-3 gap-3 text-center mb-6">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+              <p class="text-xs font-semibold text-emerald-700 uppercase">Benar</p>
+              <p id="countCorrect" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+            </div>
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-3.5">
+              <p class="text-xs font-semibold text-red-700 uppercase">Salah</p>
+              <p id="countWrong" class="text-2xl font-extrabold text-red-700 mt-1">0</p>
+            </div>
+            <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3.5">
+              <p class="text-xs font-semibold text-slate-600 uppercase">Kosong</p>
+              <p id="countEmpty" class="text-2xl font-extrabold text-slate-700 mt-1">0</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <button
+              id="btnRestart"
+              type="button"
+              class="px-6 py-3 rounded-xl bg-[#0F2B5B] hover:bg-[#1B3F7C] text-white font-bold text-sm border-b-4 border-[#D4AF37] transition cursor-pointer"
+            >
+              Ulangi Simulasi
+            </button>
+            <a
+              href="latihan-eksklusif.html"
+              class="px-6 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm text-center transition"
+            >
+              Kembali ke Daftar Latihan
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-lg sm:text-xl font-extrabold text-[#0F2B5B]">
+            Pembahasan Lengkap (25 Soal)
+          </h3>
+          <span class="text-xs font-semibold text-slate-500">Seputar PPKn</span>
+        </div>
+        <div id="reviewContainer" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 text-center text-xs text-slate-500">
+    &copy; 2026 <strong class="text-[#0F2B5B]">Seputar PPKn</strong> &bull; Ruang Belajar Eksklusif Pelanggan
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        aspect: "Kejujuran",
+        stem: "Saat menyusun laporan pertanggungjawaban kegiatan seminar, bendahara menemukan selisih lebih uang kembali dari percetakan sebesar Rp150.000 yang belum tercatat di kuitansi awal. Tindakan paling berintegritas yang harus dilakukan bendahara adalah...",
+        options: [
+          "Menyimpannya sementara sebagai kas cadangan pribadi untuk menutup biaya mendadak panitia.",
+          "Mengembalikan dana tersebut ke kas resmi kegiatan serta melampirkan bukti revisi pencatatan secara transparan.",
+          "Menggunakannya untuk membeli konsumsi tambahan panitia tanpa perlu melapor ke ketua kegiatan.",
+          "Membiarkannya karena nominalnya dianggap terlalu kecil untuk memengaruhi total anggaran.",
+          "Membagikannya secara merata kepada anggota panitia sebagai bentuk apresiasi kerja keras."
+        ],
+        answer: 1,
+        explanation: "<strong>Mengapa B benar:</strong> Kejujuran dan akuntabilitas tidak ditentukan oleh besar kecilnya nominal. Pengembalian ke kas resmi disertai bukti revisi menjaga transparansi laporan."
+      },
+      {
+        id: 2,
+        aspect: "Gratifikasi",
+        stem: "Seorang analis kebijakan menerima bingkisan hari raya bernilai tinggi dari perusahaan konsultan yang kebetulan sedang mengikuti proses evaluasi tender di unit kerjanya. Sikap paling tepat sesuai prinsip pencegahan korupsi adalah...",
+        options: [
+          "Menerimanya secara diam-diam agar tidak menyinggung hubungan baik dengan rekanan.",
+          "Menolaknya secara sopan dan melaporkannya kepada Unit Pengendalian Gratifikasi (UPG) atau KPK sesuai ketentuan.",
+          "Menerima bingkisan lalu membagikannya kepada staf lain di kantor supaya tidak dinikmati sendiri.",
+          "Menyimpan bingkisan di rumah hingga proses tender selesai agar tidak dianggap konflik kepentingan.",
+          "Mengembalikan sebagian isi bingkisan saja sebagai bentuk kompromi etika."
+        ],
+        answer: 1,
+        explanation: "<strong>Mengapa B benar:</strong> Pemberian yang berkaitan dengan jabatan dan berpotensi memengaruhi objektivitas wajib ditolak dan dilaporkan melalui UPG/KPK."
+      },
+      {
+        id: 3,
+        aspect: "Konflik Kepentingan",
+        stem: "Anda ditunjuk menjadi ketua panitia seleksi penyedia jasa katering kantor, dan ternyata salah satu peserta seleksi adalah usaha milik saudara kandung Anda. Langkah profesional yang paling tepat adalah...",
+        options: [
+          "Tetap memimpin seleksi namun berjanji memberi nilai objektif sesuai dokumen penawaran.",
+          "Melaporkan adanya potensi konflik kepentingan kepada atasan dan mengundurkan diri dari proses penilaian peserta tersebut.",
+          "Meminta saudara kandung menggunakan nama rekan bisnisnya pada dokumen penawaran.",
+          "Memberi tahu peserta lain bahwa usaha tersebut memiliki kualitas layanan yang sangat baik.",
+          "Menunda proses seleksi tanpa alasan tertulis hingga masa jabatan panitia berakhir."
+        ],
+        answer: 1,
+        explanation: "<strong>Mengapa B benar:</strong> Menghindari konflik kepentingan (conflict of interest) wajib dilakukan secara proaktif dengan deklarasi terbuka dan penarikan diri dari pengambilan keputusan."
+      },
+      {
+        id: 4,
+        aspect: "Tanggung Jawab",
+        stem: "Akibat kesalahan input jadwal yang Anda lakukan, pengumuman penting untuk masyarakat terlambat tayang dua jam dari waktu yang dijanjikan. Sikap yang mencerminkan tanggung jawab adalah...",
+        options: [
+          "Menyalahkan sistem jaringan kantor agar publik tidak menyalahkan tim Anda.",
+          "Mengakui kesalahan secara jujur, segera menayangkan koreksi, dan membuat prosedur pengecekan ganda.",
+          "Meminta staf junior menanggung kesalahan tersebut karena ia yang mengunggah dokumen.",
+          "Menghapus unggahan lama tanpa memberikan penjelasan kepada masyarakat.",
+          "Menunggu apakah ada komplain masuk sebelum mengambil tindakan perbaikan."
+        ],
+        answer: 1,
+        explanation: "<strong>Mengapa B benar:</strong> Tanggung jawab berarti mengakui kekeliruan, memperbaiki dampak secepatnya, dan melakukan pencegahan agar tidak terulang."
+      },
+      {
+        id: 5,
+        aspect: "Disiplin",
+        stem: "Seorang pegawai pelayanan publik selalu hadir tepat waktu, menyelesaikan berkas sesuai standar operasional prosedur (SOP), dan menolak mempercepat antrean meski diminta oleh kenalannya. Nilai integritas yang paling menonjol adalah...",
+        options: [
+          "Disiplin dan adil.",
+          "Peduli dan sederhana.",
+          "Berani dan kerja keras.",
+          "Mandiri dan jujur.",
+          "Kerja keras dan peduli."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Taat waktu dan SOP mencerminkan nilai <em>disiplin</em>, sedangkan memperlakukan seluruh pemohon secara setara tanpa pilih kasih mencerminkan nilai <em>adil</em>."
+      },
+      {
+        id: 6,
+        aspect: "Berani",
+        stem: "Dalam rapat evaluasi anggaran, Anda melihat adanya pos pengeluaran fiktif yang disisipkan oleh atasan langsung. Rekan kerja menyarankan Anda diam demi keamanan karier. Sikap berintegritas yang paling tepat adalah...",
+        options: [
+          "Menyetujui dokumen tersebut asalkan bagian Anda tidak ikut ditandatangani.",
+          "Menyampaikan keberatan secara objektif berbasis data dan melaporkannya melalui saluran pengawasan/whistleblowing resmi jika diabaikan.",
+          "Menyebarkan foto dokumen rapat ke media sosial publik tanpa verifikasi lebih lanjut.",
+          "Mengancam atasan secara pribadi agar menghapus pos pengeluaran tersebut.",
+          "Meminta pindah divisi tanpa melaporkan temuan agar tidak terlibat masalah."
+        ],
+        answer: 1,
+        explanation: "<strong>Mengapa B benar:</strong> Nilai <em>berani</em> dalam integritas adalah keberanian membela kebenaran melalui jalur resmi dan berbasis bukti yang dapat dipertanggungjawabkan."
+      },
+      {
+        id: 7,
+        aspect: "Sederhana",
+        stem: "Meskipun memiliki penghasilan cukup tinggi dari jabatan strategis, seorang pejabat publik memilih menggunakan kendaraan seperlunya, tidak memamerkan gaya hidup mewah di media sosial, dan membelanjakan anggaran dinas sesuai kebutuhan riil. Perilaku tersebut mencerminkan nilai...",
+        options: [
+          "Sederhana.",
+          "Mandiri.",
+          "Kerja keras.",
+          "Peduli.",
+          "Tanggung jawab."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Pola hidup bersahaja, tidak berlebihan, dan proporsional terhadap kebutuhan adalah inti dari nilai <em>sederhana</em>."
+      },
+      {
+        id: 8,
+        aspect: "Mandiri",
+        stem: "Ketika mendapat penugasan baru menggunakan perangkat lunak administrasi yang belum pernah dipakai sebelumnya, seorang pegawai segera mempelajari panduan resmi dan berlatih sendiri sebelum bertanya bagian teknis yang benar-benar sulit kepada mentor. Ini mencerminkan nilai...",
+        options: [
+          "Mandiri.",
+          "Adil.",
+          "Berani.",
+          "Sederhana.",
+          "Peduli."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Tidak bergantung secara berlebihan pada orang lain dan proaktif mencari solusi mencerminkan nilai <em>mandiri</em>."
+      },
+      {
+        id: 9,
+        aspect: "Kerja Keras",
+        stem: "Menjelang akhir tahun anggaran, tumpukan dokumen verifikasi meningkat tajam. Seorang verifikator tetap meneliti setiap berkas secara cermat dan menuntaskan target harian tanpa mengambil jalan pintas meloloskan berkas tak lengkap. Nilai integritas yang tampak adalah...",
+        options: [
+          "Kerja keras dan bertanggung jawab.",
+          "Sederhana dan peduli.",
+          "Berani dan mandiri.",
+          "Jujur dan sederhana.",
+          "Peduli dan disiplin."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Ketekunan menghadapi beban kerja tinggi tanpa mengorbankan ketelitian adalah wujud <em>kerja keras</em> dan <em>tanggung jawab</em>."
+      },
+      {
+        id: 10,
+        aspect: "Peduli",
+        stem: "Saat melihat seorang warga lanjut usia kesulitan mengisi formulir layanan digital di ruang tunggu kantor, petugas loket segera membantu menjelaskan langkahnya dengan sabar tanpa meminta imbalan. Perilaku ini paling tepat dikaitkan dengan nilai...",
+        options: [
+          "Peduli.",
+          "Mandiri.",
+          "Berani.",
+          "Sederhana.",
+          "Kerja keras."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Kepekaan terhadap kesulitan orang lain dan kesediaan membantu secara tulus mencerminkan nilai <em>peduli</em>."
+      },
+      {
+        id: 11,
+        aspect: "Adil",
+        stem: "Seorang kepala unit harus membagikan bonus kinerja tim. Meski salah satu staf adalah teman dekatnya, ia tetap menggunakan indikator capaian kerja yang terukur dan terbuka untuk semua anggota. Sikap tersebut menjunjung tinggi nilai...",
+        options: [
+          "Adil.",
+          "Sederhana.",
+          "Mandiri.",
+          "Peduli.",
+          "Kerja keras."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Menempatkan penghargaan berdasarkan ukuran objektif tanpa pilih kasih adalah inti dari nilai <em>adil</em>."
+      },
+      {
+        id: 12,
+        aspect: "Penyalahgunaan Wewenang",
+        stem: "Seorang pegawai menggunakan mobil operasional dinas untuk mengantar keluarganya berlibur di akhir pekan dengan alasan mobil tersebut sedang tidak dipakai kantor. Penilaian etis paling tepat atas tindakan itu adalah...",
+        options: [
+          "Wajar selama bahan bakar diisi menggunakan uang pribadi pegawai.",
+          "Melanggar integritas karena menyalahgunakan aset negara di luar peruntukan tugas kedinasan.",
+          "Diperbolehkan jika sudah mendapat izin lisan dari sesama rekan kerja.",
+          "Tidak masalah selama tidak menimbulkan kecelakaan di jalan raya.",
+          "Termasuk hak tambahan bagi pegawai yang bekerja lembur pada hari kerja."
+        ],
+        answer: 1,
+        explanation: "<strong>Mengapa B benar:</strong> Fasilitas dinas dibiayai uang publik dan hanya boleh digunakan untuk tugas kedinasan."
+      },
+      {
+        id: 13,
+        aspect: "Konsistensi",
+        stem: "Definisi inti integritas dalam penyelenggaraan negara adalah...",
+        options: [
+          "Keselarasan antara pikiran, perkataan, dan perbuatan dengan nilai moral, etika, serta hukum yang berlaku.",
+          "Kemampuan menyelesaikan pekerjaan secepat mungkin meski harus melanggar prosedur resmi.",
+          "Kepatuhan penuh kepada atasan tanpa pernah mempertanyakan kebenaran aturan.",
+          "Sikap menjaga rahasia seluruh masalah internal kantor agar citra instansi tetap sempurna.",
+          "Kesediaan mengikuti arus budaya kerja yang sedang populer di lingkungan sekitar."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Integritas berarti utuh/selaras antara nilai yang diyakini, ucapan, dan tindakan nyata."
+      },
+      {
+        id: 14,
+        aspect: "Transparansi",
+        stem: "Sebuah sekolah negeri memajang rincian rencana dan realisasi penggunaan dana bantuan operasional di papan informasi publik dan situs web resmi. Praktik ini memperkuat integritas karena...",
+        options: [
+          "Mewujudkan transparansi dan membuka ruang pengawasan sosial dari orang tua serta masyarakat.",
+          "Menunjukkan kepada publik bahwa sekolah memiliki anggaran yang lebih besar dari sekolah lain.",
+          "Menghilangkan kewajiban kepala sekolah untuk melapor ke dinas pendidikan.",
+          "Membatasi hak komite sekolah dalam memberikan masukan program.",
+          "Mempermudah pengalihan pos anggaran tanpa prosedur rapat."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Keterbukaan informasi anggaran mencegah penyimpangan dan membangun kepercayaan publik."
+      },
+      {
+        id: 15,
+        aspect: "Whistleblowing",
+        stem: "Keberadaan sistem pelaporan pelanggaran (whistleblowing system) yang menjamin kerahasiaan identitas pelapor sangat penting dalam instansi karena...",
+        options: [
+          "Mendorong pegawai berani melaporkan dugaan kecurangan tanpa rasa takut terhadap intimidasi atau pembalasan.",
+          "Memudahkan pegawai saling menjatuhkan rekan kerja yang tidak disukai secara anonim.",
+          "Menggantikan sepenuhnya fungsi pemeriksaan rutin oleh inspektorat internal.",
+          "Memungkinkan laporan palsu diproses langsung menjadi sanksi pemecatan.",
+          "Menghapus kewajiban atasan dalam mengawasi disiplin kerja harian."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Perlindungan pelapor adalah syarat penting agar keberanian moral di lingkungan kerja dapat tumbuh secara sehat."
+      },
+      {
+        id: 16,
+        aspect: "Kejujuran Akademik",
+        stem: "Dalam menyusun makalah kebijakan, seorang peserta diklat mencantumkan sumber kutipan secara lengkap dan menolak menyalin laporan rekan dari angkatan sebelumnya. Perilaku tersebut mencerminkan...",
+        options: [
+          "Integritas akademik yang menghargai orisinalitas karya dan kejujuran ilmiah.",
+          "Kurangnya kerja sama dengan sesama peserta pelatihan.",
+          "Sikap terlalu kaku terhadap aturan teknis penulisan.",
+          "Upaya memperlambat penyelesaian tugas akhir diklat.",
+          "Ketidakmampuan memanfaatkan referensi yang sudah tersedia."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Anti-plagiarisme dan sitasi jujur adalah wujud integritas dalam dunia akademik dan profesional."
+      },
+      {
+        id: 17,
+        aspect: "Kepatuhan Aturan",
+        stem: "Seorang pegawai tetap menolak memanipulasi data kehadiran rekan kerjanya yang terlambat, meskipun rekan tersebut memohon dengan alasan urusan keluarga. Sikap tegas ini menjaga integritas karena...",
+        options: [
+          "Kejujuran dan keadilan terhadap sesama pegawai tidak boleh dikorbankan atas nama pertemanan.",
+          "Menunjukkan sikap tidak punya empati terhadap kesulitan pribadi orang lain.",
+          "Memastikan pegawai lain tidak pernah berani meminta izin cuti resmi.",
+          "Menggantikan peran bagian kepegawaian dalam menjatuhkan sanksi.",
+          "Menghindari kewajiban membantu pekerjaan rekan yang sedang berhalangan."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Empati yang sehat adalah mendorong rekan melapor resmi, bukan ikut memalsukan data kehadiran."
+      },
+      {
+        id: 18,
+        aspect: "Anti-Suap",
+        stem: "Seorang pemohon izin usaha menawarkan sejumlah uang tambahan agar berkasnya yang masih kurang dapat langsung diterbitkan hari itu juga. Tindakan paling berintegritas petugas adalah...",
+        options: [
+          "Menolak uang tersebut dengan tegas, menjelaskan kekurangan berkas sesuai ketentuan, dan meminta pemohon melengkapinya.",
+          "Menerima uang sebagai biaya percepatan layanan di luar jam kantor.",
+          "Menerbitkan izin sementara terlebih dahulu asalkan pemohon berjanji melengkapi berkas besok.",
+          "Meminta pemohon menitipkan uang tersebut kepada petugas keamanan kantor.",
+          "Memarahi pemohon di depan umum sehingga menimbulkan keributan di ruang pelayanan."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Menolak suap dengan tenang, profesional, dan tetap memberi solusi sesuai prosedur adalah standar pelayanan berintegritas."
+      },
+      {
+        id: 19,
+        aspect: "Pengelolaan Waktu",
+        stem: "Pegawai yang menggunakan jam kerja efektif untuk menjalankan bisnis sampingan pribadi meskipun tugas utamanya sedang menumpuk telah mencederai nilai integritas terutama...",
+        options: [
+          "Disiplin dan tanggung jawab terhadap amanah pekerjaan.",
+          "Mandiri dalam mencari penghasilan tambahan.",
+          "Sederhana dalam mengatur pengeluaran bulanan.",
+          "Peduli terhadap pengembangan ekonomi keluarga.",
+          "Berani mengambil risiko bisnis di luar kantor."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Jam kerja yang dibayar oleh instansi/negara wajib difokuskan untuk menunaikan tanggung jawab utama."
+      },
+      {
+        id: 20,
+        aspect: "Etika Digital",
+        stem: "Seorang staf administrasi secara tidak sengaja menerima akses ke dokumen data pribadi warga yang bukan menjadi kewenangannya. Langkah paling berintegritas adalah...",
+        options: [
+          "Tidak menyebarluaskan atau memanfaatkannya, lalu segera melapor kepada atasan atau pengelola sistem agar hak akses diperbaiki.",
+          "Menyimpan salinan dokumen tersebut di perangkat pribadi untuk berjaga-jaga.",
+          "Membagikannya ke grup obrolan rekan kerja sekadar untuk menunjukkan celah keamanan sistem.",
+          "Menggunakan data tersebut untuk menghubungi warga terkait penawaran produk pribadi.",
+          "Membiarkannya terbuka di komputer kantor tanpa memberi tahu siapa pun."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Menjaga kerahasiaan data pribadi dan melapor perbaikan akses adalah wujud amanah dan integritas digital."
+      },
+      {
+        id: 21,
+        aspect: "Keteladanan",
+        stem: "Seorang pimpinan unit selalu datang lebih awal, mengikuti apel pagi, dan menaati aturan parkir yang sama seperti stafnya tanpa menuntut perlakuan khusus. Dampak paling kuat dari keteladanan tersebut adalah...",
+        options: [
+          "Menumbuhkan budaya integritas secara nyata karena pegawai meniru tindakan, bukan sekadar instruksi lisan.",
+          "Mengurangi kewibawaan pimpinan di hadapan staf yang lebih senior.",
+          "Membuat aturan tertulis tidak lagi diperlukan di lingkungan unit kerja.",
+          "Membebani pimpinan dengan urusan teknis yang seharusnya dikerjakan staf.",
+          "Menghambat pengambilan keputusan strategis yang mendesak."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Keteladanan pimpinan (tone at the top) adalah faktor paling menentukan dalam membangun budaya integritas."
+      },
+      {
+        id: 22,
+        aspect: "Evaluasi Diri",
+        stem: "Manakah pernyataan yang paling tepat mengenai hubungan antara 9 nilai integritas KPK dan pencegahan korupsi?",
+        options: [
+          "Kesembilan nilai tersebut (jujur, peduli, mandiri, disiplin, tanggung jawab, kerja keras, sederhana, berani, adil) saling menguatkan sebagai benteng moral dari dalam diri.",
+          "Cukup menerapkan nilai jujur saja karena delapan nilai lainnya tidak berkaitan dengan korupsi.",
+          "Nilai sederhana tidak relevan bagi pejabat publik yang memiliki harta warisan besar.",
+          "Nilai berani hanya diperlukan oleh penyidik hukum, bukan pegawai administrasi biasa.",
+          "Kesembilan nilai tersebut bersifat opsional selama instansi belum pernah diaudit."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Kesembilan nilai integritas KPK bekerja sebagai satu kesatuan karakter yang mencegah perilaku koruptif sejak dini."
+      },
+      {
+        id: 23,
+        aspect: "Netralitas",
+        stem: "Seorang aparatur sipil negara diajak ikut serta dalam tim kampanye salah satu kandidat pada pemilihan umum menggunakan atribut dinas. Tindakan yang mencerminkan integritas profesi adalah...",
+        options: [
+          "Menolak secara tegas dan menjaga netralitas penuh sesuai ketentuan perundang-undangan.",
+          "Ikut berpartisipasi secara diam-diam di luar jam kerja sambil tetap memakai fasilitas dinas.",
+          "Membagikan pesan dukungan melalui akun media sosial resmi milik instansi.",
+          "Memaksa bawahan memilih kandidat tertentu agar anggaran unit kerja aman.",
+          "Menunggu instruksi lisan dari rekan kerja senior sebelum memutuskan sikap."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Netralitas ASN adalah bagian tak terpisahkan dari integritas untuk memastikan pelayanan publik tidak berpihak."
+      },
+      {
+        id: 24,
+        aspect: "Kualitas Layanan",
+        stem: "Ketika menemukan prosedur lama yang menyulitkan warga dan rawan pungutan liar, seorang pegawai mengusulkan digitalisasi antrean yang transparan serta bebas biaya tambahan. Tindakan ini memadukan nilai...",
+        options: [
+          "Peduli, jujur, dan tanggung jawab untuk memperbaiki sistem.",
+          "Sederhana dan pasif mengikuti kebiasaan lama.",
+          "Berani mengambil keputusan tanpa berkoordinasi dengan pimpinan.",
+          "Mandiri dengan mengabaikan masukan pengguna layanan.",
+          "Disiplin semata tanpa berupaya melakukan inovasi."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Perbaikan sistem yang menutup celah pungli menunjukkan kepedulian pada warga, kejujuran, dan tanggung jawab perbaikan berkelanjutan."
+      },
+      {
+        id: 25,
+        aspect: "Evaluasi Komprehensif",
+        stem: "Dalam menghadapi dilema etis antara memenuhi target cepat dengan tetap menjaga kebenaran data laporan, keputusan berintegritas yang harus dipilih adalah...",
+        options: [
+          "Tetap menjaga kebenaran data laporan serta mengomunikasikan kendala waktu secara jujur kepada pimpinan.",
+          "Memodifikasi sementara angka laporan agar target terlihat tercapai lalu diperbaiki bulan depan.",
+          "Mengosongkan bagian data yang sulit diverifikasi tanpa memberi catatan resmi.",
+          "Menyerahkan laporan yang belum diperiksa agar tanggung jawab berpindah ke penerima.",
+          "Menunda pekerjaan secara diam-diam hingga pimpinan lupa dengan tenggat waktu."
+        ],
+        answer: 0,
+        explanation: "<strong>Mengapa A benar:</strong> Data yang akurat dan komunikasi jujur jauh lebih berharga bagi integritas organisasi dibandingkan pencapaian target semu."
+      }
+    ];
+
+    const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E'];
+    const TOTAL_DURATION_SECONDS = 30 * 60;
+    const POINTS_PER_CORRECT = 5;
+    const PASSING_SCORE = 95;
+
+    let state = {
+      name: '',
+      currentIndex: 0,
+      answers: new Array(QUESTIONS.length).fill(null),
+      doubts: new Array(QUESTIONS.length).fill(false),
+      timeLeft: TOTAL_DURATION_SECONDS,
+      timerInterval: null
+    };
+
+    const screenHome = document.getElementById('screenHome');
+    const screenExam = document.getElementById('screenExam');
+    const screenResult = document.getElementById('screenResult');
+    const inputName = document.getElementById('participantName');
+    const nameError = document.getElementById('nameError');
+    const displayParticipantName = document.getElementById('displayParticipantName');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const questionNumberBadge = document.getElementById('questionNumberBadge');
+    const questionAspectBadge = document.getElementById('questionAspectBadge');
+    const answeredCounterText = document.getElementById('answeredCounterText');
+    const questionStem = document.getElementById('questionStem');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const questionGrid = document.getElementById('questionGrid');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnDoubt = document.getElementById('btnDoubt');
+    const doubtIcon = document.getElementById('doubtIcon');
+
+    const customModal = document.getElementById('customModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMessage = document.getElementById('modalMessage');
+    const modalActions = document.getElementById('modalActions');
+
+    function showModal(title, message, buttons) {
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      modalActions.innerHTML = '';
+      buttons.forEach(btn => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.textContent = btn.label;
+        el.className = btn.className;
+        el.addEventListener('click', () => {
+          closeModal();
+          if (btn.onClick) btn.onClick();
+        });
+        modalActions.appendChild(el);
+      });
+      customModal.classList.remove('hidden');
+      customModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      customModal.classList.add('hidden');
+      customModal.classList.remove('flex');
+    }
+
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      timerDisplay.textContent = formatTime(state.timeLeft);
+      state.timerInterval = setInterval(() => {
+        state.timeLeft--;
+        timerDisplay.textContent = formatTime(Math.max(0, state.timeLeft));
+
+        if (state.timeLeft <= 300) {
+          timerDisplay.classList.add('text-red-400');
+        } else {
+          timerDisplay.classList.remove('text-red-400');
+        }
+
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          finishExam(true);
+        }
+      }, 1000);
+    }
+
+    function renderGrid() {
+      questionGrid.innerHTML = '';
+      QUESTIONS.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = state.answers[idx] !== null;
+        const isDoubt = state.doubts[idx];
+
+        let classes = 'h-10 rounded-lg font-bold text-sm transition cursor-pointer flex items-center justify-center ';
+        if (isDoubt) {
+          classes += 'bg-[#D4AF37] text-[#0F2B5B] border border-[#B28F20] ';
+        } else if (isAnswered) {
+          classes += 'bg-[#0F2B5B] text-white border border-[#0F2B5B] ';
+        } else {
+          classes += 'bg-slate-100 text-slate-600 border border-slate-300 hover:bg-slate-200 ';
+        }
+        if (isCurrent) {
+          classes += 'ring-2 ring-offset-2 ring-[#0F2B5B] scale-105 ';
+        }
+
+        btn.className = classes;
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderQuestion();
+        });
+        questionGrid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const answeredCount = state.answers.filter(a => a !== null).length;
+
+      questionNumberBadge.textContent = `Soal ${state.currentIndex + 1} dari ${QUESTIONS.length}`;
+      questionAspectBadge.textContent = q.aspect;
+      answeredCounterText.textContent = `Terjawab: ${answeredCount}/${QUESTIONS.length}`;
+      questionStem.textContent = `${state.currentIndex + 1}. ${q.stem}`;
+
+      doubtIcon.className = state.doubts[state.currentIndex]
+        ? 'w-3 h-3 rounded-sm bg-[#B28F20] border border-[#B28F20] inline-block'
+        : 'w-3 h-3 rounded-sm border border-[#B28F20] inline-block';
+
+      optionsContainer.innerHTML = '';
+      q.options.forEach((optText, optIdx) => {
+        const isSelected = state.answers[state.currentIndex] === optIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `option-card w-full text-left p-4 rounded-xl border-2 flex items-start gap-3.5 cursor-pointer ${
+          isSelected
+            ? 'border-[#0F2B5B] bg-[#0F2B5B]/5 shadow-sm'
+            : 'border-slate-200 bg-white hover:border-[#D4AF37] hover:bg-slate-50'
+        }`;
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center font-extrabold text-sm ${
+            isSelected
+              ? 'bg-[#0F2B5B] text-[#F0D57A]'
+              : 'bg-slate-100 text-slate-700 border border-slate-300'
+          }">${OPTION_LABELS[optIdx]}</span>
+          <span class="text-sm sm:text-base text-slate-800 leading-relaxed pt-0.5">${optText}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          state.answers[state.currentIndex] = optIdx;
+          renderQuestion();
+        });
+        optionsContainer.appendChild(btn);
+      });
+
+      btnPrev.disabled = state.currentIndex === 0;
+      btnNext.classList.toggle('hidden', state.currentIndex === QUESTIONS.length - 1);
+      renderGrid();
+    }
+
+    function confirmFinish() {
+      const emptyCount = state.answers.filter(a => a === null).length;
+      const doubtCount = state.doubts.filter(Boolean).length;
+      let msg = 'Apakah Anda yakin ingin mengakhiri simulasi dan melihat skor akhir?';
+      if (emptyCount > 0 || doubtCount > 0) {
+        msg = `Masih terdapat ${emptyCount} soal belum dijawab dan ${doubtCount} soal ditandai ragu-ragu. Yakin ingin menyelesaikan ujian sekarang?`;
+      }
+
+      showModal('Selesaikan Ujian', msg, [
+        {
+          label: 'Batal',
+          className: 'px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-100 cursor-pointer'
+        },
+        {
+          label: 'Ya, Selesai',
+          className: 'px-4 py-2 rounded-lg bg-[#0F2B5B] text-white text-sm font-bold hover:bg-[#1B3F7C] cursor-pointer',
+          onClick: () => finishExam(false)
+        }
+      ]);
+    }
+
+    function finishExam(isAuto = false) {
+      clearInterval(state.timerInterval);
+
+      let correct = 0;
+      let wrong = 0;
+      let empty = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const userAns = state.answers[idx];
+        if (userAns === null) empty++;
+        else if (userAns === q.answer) correct++;
+        else wrong++;
+      });
+
+      const score = correct * POINTS_PER_CORRECT;
+      const percent = Math.round((correct / QUESTIONS.length) * 100);
+      const isPassed = score >= PASSING_SCORE;
+
+      document.getElementById('resultName').textContent = state.name;
+      document.getElementById('resultScore').textContent = score;
+      document.getElementById('resultPercent').textContent = `${percent}% Benar (${correct} dari ${QUESTIONS.length})`;
+      document.getElementById('countCorrect').textContent = correct;
+      document.getElementById('countWrong').textContent = wrong;
+      document.getElementById('countEmpty').textContent = empty;
+
+      const statusBadge = document.getElementById('resultStatusBadge');
+      if (isPassed) {
+        statusBadge.textContent = 'LULUS AMBANG BATAS';
+        statusBadge.className = 'inline-block px-5 py-2 rounded-full text-sm font-extrabold uppercase tracking-wider bg-emerald-500 text-white shadow';
+      } else {
+        statusBadge.textContent = 'BELUM LULUS';
+        statusBadge.className = 'inline-block px-5 py-2 rounded-full text-sm font-extrabold uppercase tracking-wider bg-red-500 text-white shadow';
+      }
+
+      const reviewContainer = document.getElementById('reviewContainer');
+      reviewContainer.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        const userAns = state.answers[idx];
+        const isCorrect = userAns === q.answer;
+        const isEmpty = userAns === null;
+
+        let badgeClass = 'bg-slate-200 text-slate-700';
+        let badgeText = 'KOSONG';
+        if (!isEmpty) {
+          badgeClass = isCorrect ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-red-100 text-red-800 border border-red-300';
+          badgeText = isCorrect ? 'BENAR (+5)' : 'SALAH (0)';
+        }
+
+        const userAnsText = isEmpty ? '<span class="italic text-slate-500">Tidak dijawab</span>' : `<strong>${OPTION_LABELS[userAns]}.</strong> ${q.options[userAns]}`;
+        const keyAnsText = `<strong>${OPTION_LABELS[q.answer]}.</strong> ${q.options[q.answer]}`;
+
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden';
+        card.innerHTML = `
+          <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-[#0F2B5B] text-sm">Soal ${idx + 1}</span>
+              <span class="text-[11px] font-semibold text-[#8A6D12] bg-[#D4AF37]/20 px-2.5 py-0.5 rounded-full">${q.aspect}</span>
+            </div>
+            <span class="px-3 py-0.5 rounded-full text-xs font-extrabold ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed text-justify">${q.stem}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl border ${isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-red-50/60 border-red-200'}">
+                <p class="font-bold text-slate-500 uppercase text-[10px] mb-1">Jawaban Anda</p>
+                <p class="text-slate-800">${userAnsText}</p>
+              </div>
+              <div class="p-3 rounded-xl border bg-[#0F2B5B]/5 border-[#0F2B5B]/20">
+                <p class="font-bold text-[#0F2B5B] uppercase text-[10px] mb-1">Kunci Jawaban Benar</p>
+                <p class="text-slate-900">${keyAnsText}</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/70 border-l-4 border-[#D4AF37] text-xs sm:text-sm text-slate-700 leading-relaxed text-justify">
+              ${q.explanation}
+            </div>
+          </div>
+        `;
+        reviewContainer.appendChild(card);
+      });
+
+      screenExam.classList.add('hidden');
+      screenResult.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (isAuto) {
+        showModal('Waktu Habis', 'Durasi ujian 30 menit telah berakhir. Jawaban Anda otomatis dikumpulkan dan dinilai.', [
+          {
+            label: 'Lihat Hasil',
+            className: 'px-4 py-2 rounded-lg bg-[#0F2B5B] text-white text-sm font-bold hover:bg-[#1B3F7C] cursor-pointer'
+          }
+        ]);
+      }
+    }
+
+    document.getElementById('btnStart').addEventListener('click', () => {
+      const nameVal = inputName.value.trim();
+      if (!nameVal) {
+        nameError.classList.remove('hidden');
+        inputName.focus();
+        return;
+      }
+      nameError.classList.add('hidden');
+      state.name = nameVal;
+      state.currentIndex = 0;
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      state.doubts = new Array(QUESTIONS.length).fill(false);
+      state.timeLeft = TOTAL_DURATION_SECONDS;
+
+      displayParticipantName.textContent = state.name;
+      screenHome.classList.add('hidden');
+      screenExam.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      renderQuestion();
+      startTimer();
+    });
+
+    inputName.addEventListener('input', () => {
+      if (inputName.value.trim()) nameError.classList.add('hidden');
+    });
+
+    btnPrev.addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    btnDoubt.addEventListener('click', () => {
+      state.doubts[state.currentIndex] = !state.doubts[state.currentIndex];
+      renderQuestion();
+    });
+
+    document.getElementById('btnFinish').addEventListener('click', confirmFinish);
+    document.getElementById('btnFinishSidebar').addEventListener('click', confirmFinish);
+
+    document.getElementById('btnRestart').addEventListener('click', () => {
+      screenResult.classList.add('hidden');
+      screenHome.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
