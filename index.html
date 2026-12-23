@@ -23,36 +23,34 @@
 <body class="text-slate-800 min-h-screen flex flex-col justify-between max-w-md mx-auto bg-slate-50 border-x border-slate-200 shadow-xl">
 
     <!-- TOP HEADER -->
-    <header class="p-4 flex justify-between items-center bg-white sticky top-0 z-40 border-b border-slate-100">
-        <div class="flex items-center gap-3">
-            <img src="Seputar PPKn.jpg" alt="Logo Seputar PPKn" class="w-9 h-9 rounded-xl object-cover shadow-md" onerror="this.style.display='none'">
-            <div>
-                <h1 class="font-bold text-base text-slate-800 leading-tight">Seputar PPKn</h1>
-                <p class="text-[10px] text-slate-400">Ruang Belajar CPNS</p>
-            </div>
+    <header class="p-4 grid grid-cols-[40px_1fr_40px] items-center bg-white sticky top-0 z-40 border-b border-slate-100">
+        <img src="logo.jpeg" alt="Logo Seputar PPKn" class="w-9 h-9 rounded-full object-cover border border-slate-200 shadow-sm" onerror="this.style.display='none'">
+        <div class="text-center leading-tight">
+            <h1 class="font-bold text-base text-slate-800">Seputar PPKn</h1>
+            <p class="text-[10px] text-slate-400">Ruang Belajar CPNS</p>
         </div>
-        <a href="eksklusif.html" class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 text-sm" title="Paket Eksklusif">
+        <a href="eksklusif.html" class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 text-sm justify-self-end" title="Paket Eksklusif">
             <i class="fa-solid fa-bell"></i>
         </a>
     </header>
 
     <main class="p-4 space-y-4 mb-auto">
 
-        <!-- PROFILE BANNER -->
+        <!-- BANNER BIRU -->
         <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-4 text-white shadow-lg shadow-blue-500/20 relative overflow-hidden">
             <div class="flex flex-row items-center gap-3.5 relative z-10">
-                <img src="nando.jpeg" alt="I Made Wibi Fernanda" class="w-14 h-14 rounded-full object-cover border-2 border-white/40 shadow-md shrink-0" onerror="this.style.display='none'">
+                <img src="logo.jpeg" alt="Logo Seputar PPKn" class="w-14 h-14 rounded-full object-cover bg-white p-0.5 border-2 border-white/50 shadow-md shrink-0" onerror="this.style.display='none'">
                 <div class="flex flex-col justify-center min-w-0">
                     <div>
-                        <span class="inline-block text-[9px] uppercase font-bold tracking-wider text-blue-200 bg-blue-500/30 px-2 py-0.5 rounded-md border border-blue-400/20">
-                            Educator &amp; Creator
+                        <span class="inline-block text-[9px] uppercase font-bold tracking-wider text-blue-100 bg-white/15 px-2 py-0.5 rounded-md border border-white/20">
+                            Portal Belajar Mandiri CPNS
                         </span>
                     </div>
                     <h2 class="font-extrabold text-sm md:text-base leading-tight mt-1 text-white truncate">
-                        I Made Wibi Fernanda, S.Pd.
+                        Seputar PPKn
                     </h2>
                     <p class="text-[10.5px] text-blue-100 mt-0.5 leading-snug">
-                        Guru Pendidikan Pancasila — SMPN 17 Denpasar
+                        Ringkasan materi TWK, e-book, dan simulasi CAT mandiri.
                     </p>
                 </div>
             </div>
@@ -283,15 +281,15 @@
             const title = document.getElementById('modal-title');
             const body = document.getElementById('modal-body');
             modal.classList.remove('hidden');
-            title.innerHTML = `<i class="fa-solid fa-user-tie text-blue-600"></i> Profil Pendidik`;
+            title.innerHTML = `<i class="fa-solid fa-circle-info text-blue-600"></i> Tentang Portal`;
             body.innerHTML = `
                 <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
                     <div>
-                        <h5 class="font-bold text-xs text-slate-800">I Made Wibi Fernanda, S.Pd.</h5>
-                        <p class="text-[10px] text-blue-600 font-medium">Guru Pendidikan Pancasila — SMPN 17 Denpasar</p>
+                        <h5 class="font-bold text-xs text-slate-800">Seputar PPKn</h5>
+                        <p class="text-[10px] text-blue-600 font-medium">Ruang Belajar Mandiri CPNS</p>
                     </div>
                     <p class="text-[11px] text-slate-600 leading-relaxed border-t border-slate-200/60 pt-2">
-                        Ruang Belajar Seputar PPKn untuk persiapan TWK CPNS, materi ajar, dan simulasi mandiri.
+                        Ringkasan materi TWK, e-book, flipbook referensi, dan simulasi CAT mandiri untuk persiapan seleksi CPNS.
                     </p>
                 </div>
             `;
