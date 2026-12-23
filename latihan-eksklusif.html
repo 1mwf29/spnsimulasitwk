@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Latihan Soal Eksklusif — Seputar PPKn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --primary: #1d63b8;
+      --primary-hover: #154d91;
+      --bg-main: #f4f7fb;
+      --bg-card: #ffffff;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding-bottom: 72px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #3b38c4 0%, #1d63b8 65%, #2c82e8 100%);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #3b38c4 0%, #1d63b8 60%, #2c82e8 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(29, 99, 184, 0.16);
+    }
+
+    .banner h1 { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
+    .banner p { font-size: 0.86rem; color: #dbeafe; line-height: 1.5; }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+      .banner { flex-direction: column; align-items: flex-start; border-radius: 20px; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .card:nth-child(1) { background: linear-gradient(160deg, #eff6ff 0%, #ffffff 70%); }
+    .card:nth-child(2) { background: linear-gradient(160deg, #ecfdf5 0%, #ffffff 70%); }
+    .card:nth-child(3) { background: linear-gradient(160deg, #fffbeb 0%, #ffffff 70%); }
+    .card:nth-child(4) { background: linear-gradient(160deg, #eef2ff 0%, #ffffff 70%); }
+
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: #e8f1fb;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .paket-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+    .card p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .meta span {
+      background: #f1f5f9;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .action {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 62px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 40;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .bottom-nav a.active { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand"><i data-lucide="file-check-2" size="19"></i> Latihan Soal Eksklusif</div>
+    <a href="eksklusif.html" class="back-btn"><i data-lucide="arrow-left" size="16"></i> Kembali ke Eksklusif</a>
+  </header>
+
+  <main class="container">
+    <div class="banner">
+      <div>
+        <h1>Daftar Latihan Soal (Paket 1)</h1>
+        <p>Pilih topik simulasi CAT 25 soal penalaran &amp; studi kasus HOTS dengan timer 30 menit dan pembahasan lengkap.</p>
+      </div>
+      <div class="stat-pill">4 Paket &bull; 100 Soal</div>
+    </div>
+
+    <div class="grid">
+      <a href="soal-empat-konsensus-1.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box"><i data-lucide="landmark" size="21"></i></div>
+            <span class="paket-tag">Paket 1</span>
+          </div>
+          <h3>Soal Empat Konsensus 1</h3>
+          <p>Pancasila, UUD NRI 1945 (Pembukaan &amp; Pasal), NKRI, dan Bhinneka Tunggal Ika.</p>
+        </div>
+        <div class="meta">
+          <span>25 Soal</span>
+          <span>30 Menit</span>
+          <span>Passing 75%</span>
+        </div>
+        <div class="action">Mulai Simulasi <i data-lucide="arrow-right" size="16"></i></div>
+      </a>
+
+      <a href="soal-bela-negara-1.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box"><i data-lucide="shield" size="21"></i></div>
+            <span class="paket-tag">Paket 2</span>
+          </div>
+          <h3>Soal Bela Negara 1</h3>
+          <p>Dasar hukum, nilai dasar bela negara, sishankamrata, dan penerapan nonfisik.</p>
+        </div>
+        <div class="meta">
+          <span>25 Soal</span>
+          <span>30 Menit</span>
+          <span>Passing 75%</span>
+        </div>
+        <div class="action">Mulai Simulasi <i data-lucide="arrow-right" size="16"></i></div>
+      </a>
+
+      <a href="soal-integritas-1.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box"><i data-lucide="scale" size="21"></i></div>
+            <span class="paket-tag">Paket 3</span>
+          </div>
+          <h3>Soal Integritas 1</h3>
+          <p>9 nilai integritas KPK, konflik kepentingan, gratifikasi, dan etika pelayanan publik.</p>
+        </div>
+        <div class="meta">
+          <span>25 Soal</span>
+          <span>30 Menit</span>
+          <span>Passing 75%</span>
+        </div>
+        <div class="action">Mulai Simulasi <i data-lucide="arrow-right" size="16"></i></div>
+      </a>
+
+      <a href="soal-nasionalisme-1.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box"><i data-lucide="flag" size="21"></i></div>
+            <span class="paket-tag">Paket 4</span>
+          </div>
+          <h3>Soal Nasionalisme 1</h3>
+          <p>Nasionalisme inklusif, patriotisme, ekonomi kerakyatan, budaya, dan ketahanan digital.</p>
+        </div>
+        <div class="meta">
+          <span>25 Soal</span>
+          <span>30 Menit</span>
+          <span>Passing 75%</span>
+        </div>
+        <div class="action">Mulai Simulasi <i data-lucide="arrow-right" size="16"></i></div>
+      </a>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi Latihan">
+    <a href="index.html">
+      <i data-lucide="home" size="18"></i>
+      <span>Dashboard</span>
+    </a>
+    <a href="video-eksklusif.html">
+      <i data-lucide="play-circle" size="18"></i>
+      <span>Video</span>
+    </a>
+    <a href="latihan-eksklusif.html" class="active">
+      <i data-lucide="file-check-2" size="18"></i>
+      <span>Latihan</span>
+    </a>
+    <a href="eksklusif.html">
+      <i data-lucide="lock" size="18"></i>
+      <span>Eksklusif</span>
+    </a>
+  </nav>
+
+  <script>
+    lucide.createIcons();
+
+    const STORAGE_KEY = "sppn_eksklusif_unlocked_2026";
+    if (sessionStorage.getItem(STORAGE_KEY) !== "1") {
+      window.location.replace("eksklusif.html");
+    }
+  </script>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
