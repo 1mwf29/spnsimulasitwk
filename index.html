@@ -32,7 +32,7 @@
       min-height: 100vh;
     }
 
-    /* SIDEBAR KIRI */
+    /* SIDEBAR DESKTOP */
     .sidebar {
       width: 250px;
       background: var(--bg-card);
@@ -173,7 +173,7 @@
 
     /* HERO BANNER */
     .hero-banner {
-      background: linear-gradient(135deg, #14498c 0%, #1d63b8 55%, #2c82e8 100%);
+      background: linear-gradient(135deg, #3b38c4 0%, #1d63b8 55%, #2c82e8 100%);
       border-radius: 18px;
       padding: 32px 36px;
       color: white;
@@ -316,7 +316,7 @@
     .card-icon {
       width: 48px;
       height: 48px;
-      border-radius: 12px;
+      border-radius: 999px;
       background: var(--primary-light);
       color: var(--primary);
       display: flex;
@@ -524,7 +524,12 @@
       background: #b45309;
     }
 
-    /* RESPONSIF */
+    /* BOTTOM NAV HP */
+    .bottom-nav {
+      display: none;
+    }
+
+    /* RESPONSIF MOBILE-APP */
     @media (max-width: 900px) {
       .menu-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -543,29 +548,95 @@
       }
       .main-wrapper {
         margin-left: 0;
+        padding-bottom: 76px;
       }
       .menu-toggle {
         display: block;
       }
-      .content-container {
-        padding: 20px 16px;
+      .topbar {
+        background: linear-gradient(135deg, #3b38c4 0%, #1d63b8 65%, #2c82e8 100%);
+        color: #fff;
+        border-bottom: none;
+        padding: 0 18px;
       }
-      .menu-grid {
-        grid-template-columns: 1fr;
+      .topbar .menu-toggle,
+      .topbar .page-title,
+      .topbar .profile-badge {
+        color: #fff;
+      }
+      .topbar .profile-badge div div:last-child {
+        color: #dbeafe !important;
+      }
+      .content-container {
+        padding: 16px 14px 20px;
       }
       .hero-banner {
-        flex-direction: column-reverse;
-        align-items: flex-start;
-        padding: 24px;
+        flex-direction: row;
+        align-items: center;
+        padding: 20px 18px;
+        border-radius: 24px;
+        margin-bottom: 18px;
+        gap: 14px;
       }
       .hero-logo-box {
-        width: 76px;
-        height: 76px;
-        border-radius: 16px;
-        padding: 8px;
+        width: 68px;
+        height: 68px;
+        border-radius: 18px;
+        padding: 7px;
       }
       .hero-content h2 {
-        font-size: 1.35rem;
+        font-size: 1.2rem;
+      }
+      .hero-content p {
+        font-size: 0.82rem;
+        margin-bottom: 0;
+      }
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .menu-card {
+        border-radius: 20px;
+        padding: 16px;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+      }
+      .menu-card:nth-child(1) { background: linear-gradient(160deg, #eff6ff 0%, #ffffff 70%); }
+      .menu-card:nth-child(2) { background: linear-gradient(160deg, #ecfdf5 0%, #ffffff 70%); }
+      .menu-card:nth-child(3) { background: linear-gradient(160deg, #eef2ff 0%, #ffffff 70%); }
+      .menu-card:nth-child(4) { background: linear-gradient(160deg, #f0f9ff 0%, #ffffff 70%); }
+      .menu-card:nth-child(5) { background: linear-gradient(160deg, #fdf2f8 0%, #ffffff 70%); }
+      .menu-card.exclusive-card { background: linear-gradient(160deg, #fffbeb 0%, #fffdf7 70%); }
+
+      .bottom-nav {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 64px;
+        background: #ffffff;
+        border-top: 1px solid var(--border);
+        justify-content: space-around;
+        align-items: center;
+        z-index: 95;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .bottom-nav a,
+      .bottom-nav button {
+        background: none;
+        border: none;
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 0.7rem;
+        font-weight: 700;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        cursor: pointer;
+      }
+      .bottom-nav .active {
+        color: var(--primary);
       }
     }
   </style>
@@ -650,7 +721,6 @@
         <div class="section-heading">Pilih Menu Belajar</div>
 
         <div class="menu-grid">
-          <!-- Menu 1: E-Book TWK CPNS -->
           <a href="https://drive.google.com/drive/folders/1pLJZv0LZEXtzogMwqytXyVuQMY2AdNJU?usp=drive_link" target="_blank" class="menu-card">
             <div>
               <div class="card-top-row">
@@ -662,7 +732,6 @@
             <div class="card-action">Buka E-Book <i data-lucide="external-link" size="15"></i></div>
           </a>
 
-          <!-- Menu 2: Butir Pancasila -->
           <a href="https://online.fliphtml5.com/spbyc/Butir-Pancasila/" target="_blank" class="menu-card">
             <div>
               <div class="card-top-row">
@@ -674,7 +743,6 @@
             <div class="card-action">Buka Flipbook <i data-lucide="external-link" size="15"></i></div>
           </a>
 
-          <!-- Menu 3: UUD 1945 -->
           <a href="https://online.fliphtml5.com/xfxci/kmwh/#p=1" target="_blank" class="menu-card">
             <div>
               <div class="card-top-row">
@@ -686,7 +754,6 @@
             <div class="card-action">Buka Flipbook <i data-lucide="external-link" size="15"></i></div>
           </a>
 
-          <!-- Menu 4: Simulasi CAT TWK -->
           <div class="menu-card" onclick="openPage('simulasi')">
             <div>
               <div class="card-top-row">
@@ -698,7 +765,6 @@
             <div class="card-action">Lihat Paket <i data-lucide="arrow-right" size="16"></i></div>
           </div>
 
-          <!-- Menu 5: Beri Dukungan -->
           <a href="https://sociabuzz.com/wibyfernanda/tribe" target="_blank" class="menu-card">
             <div>
               <div class="card-top-row">
@@ -710,7 +776,6 @@
             <div class="card-action">Dukung via SociaBuzz <i data-lucide="external-link" size="15"></i></div>
           </a>
 
-          <!-- Menu 6 (Ganti Kontak Person): Paket Materi Eksklusif -->
           <a href="eksklusif.html" class="menu-card exclusive-card">
             <div>
               <div class="card-top-row">
@@ -747,6 +812,26 @@
 
     </main>
   </div>
+
+  <!-- BOTTOM NAV HP -->
+  <nav class="bottom-nav" aria-label="Navigasi HP">
+    <button class="active" id="bnav-dashboard" onclick="openPage('dashboard')">
+      <i data-lucide="home" size="19"></i>
+      <span>Home</span>
+    </button>
+    <button id="bnav-simulasi" onclick="openPage('simulasi')">
+      <i data-lucide="file-check-2" size="19"></i>
+      <span>Simulasi</span>
+    </button>
+    <a href="eksklusif.html">
+      <i data-lucide="lock" size="19"></i>
+      <span>Eksklusif</span>
+    </a>
+    <a href="https://wa.me/6289601259820" target="_blank">
+      <i data-lucide="message-circle" size="19"></i>
+      <span>Kontak</span>
+    </a>
+  </nav>
 
   <script>
     lucide.createIcons();
@@ -803,6 +888,10 @@
       document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
       const activeNav = document.getElementById("nav-" + pageId);
       if (activeNav) activeNav.classList.add("active");
+
+      document.querySelectorAll(".bottom-nav button").forEach(el => el.classList.remove("active"));
+      const activeBNav = document.getElementById("bnav-" + pageId);
+      if (activeBNav) activeBNav.classList.add("active");
 
       document.getElementById("topbar-title").innerText = pageTitles[pageId] || "Dashboard";
       window.scrollTo({ top: 0, behavior: "smooth" });
