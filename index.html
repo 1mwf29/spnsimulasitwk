@@ -1,623 +1,321 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruang Belajar Seputar PPKn — Portal CPNS</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --bg-app: #f4f6fb;
-      --bg-card: #ffffff;
-      --text-dark: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: var(--bg-app);
-      color: var(--text-dark);
-      min-height: 100vh;
-      padding-bottom: 84px;
-    }
-
-    .app-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: var(--bg-app);
-      position: relative;
-    }
-
-    @media (min-width: 768px) {
-      body {
-        background: #e9eef6;
-      }
-      .app-shell {
-        max-width: 960px;
-        background: var(--bg-app);
-        box-shadow: 0 0 40px rgba(15, 23, 42, 0.06);
-      }
-    }
-
-    /* TOPBAR BERSIH */
-    .topbar {
-      background: #ffffff;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #f1f5f9;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.9rem;
-      flex-shrink: 0;
-    }
-
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .brand-text h1 {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--text-dark);
-      line-height: 1.2;
-    }
-
-    .brand-text p {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .notif-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #f1f5f9;
-      border: none;
-      color: #475569;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    /* CONTENT */
-    .content {
-      padding: 16px 16px 24px;
-    }
-
-    .detail-view {
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .detail-view.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* BANNER PROFIL BIRU */
-    .profile-banner {
-      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 60%, #1d4ed8 100%);
-      border-radius: 22px;
-      padding: 18px 20px;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 20px;
-      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .profile-banner::after {
-      content: "";
-      position: absolute;
-      width: 140px;
-      height: 140px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 50%;
-      right: -30px;
-      bottom: -50px;
-      pointer-events: none;
-    }
-
-    .banner-avatar {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      overflow: hidden;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 1.2rem;
-    }
-
-    .banner-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .banner-info {
-      min-width: 0;
-      z-index: 1;
-    }
-
-    .banner-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-    }
-
-    .banner-info h2 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 2px;
-    }
-
-    .banner-info p {
-      font-size: 0.76rem;
-      color: #dbeafe;
-      font-weight: 500;
-    }
-
-    /* GRID 3 KOLOM ALA APP */
-    .icon-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .grid-tile {
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 18px 10px 15px;
-      text-decoration: none;
-      color: var(--text-dark);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      border: 1px solid #f1f5f9;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .grid-tile:active {
-      transform: scale(0.96);
-    }
-
-    .grid-tile:hover {
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
-      border-color: #dbeafe;
-    }
-
-    .tile-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tile-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #1e293b;
-      line-height: 1.25;
-    }
-
-    /* WARNA PASTEL IKON */
-    .bg-emerald { background: #e6f9f0; color: #059669; }
-    .bg-amber   { background: #fef3c7; color: #d97706; }
-    .bg-blue    { background: #e0edff; color: #2563eb; }
-    .bg-rose    { background: #ffe4e6; color: #e11d48; }
-    .bg-purple  { background: #f3e8ff; color: #9333ea; }
-    .bg-cyan    { background: #e0f2fe; color: #0284c7; }
-    .bg-teal    { background: #ccfbf1; color: #0d9488; }
-
-    /* SIMULASI CAT DETAIL */
-    .btn-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text-dark);
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 14px;
-    }
-
-    .detail-box {
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 18px 16px;
-      border: 1px solid #f1f5f9;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    }
-
-    .detail-header {
-      border-bottom: 1px solid #f1f5f9;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-    }
-
-    .detail-header h2 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .detail-header p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .tier-note {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .item-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 768px) {
-      .item-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .sub-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: #fff;
-    }
-
-    .sub-card.is-exclusive {
-      border-color: #fde68a;
-      background: #fffdf7;
-    }
-
-    .sub-title-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 3px;
-    }
-
-    .sub-card h4 {
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .sub-tema {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      display: block;
-    }
-
-    .tier-badge {
-      font-size: 0.62rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .tier-free {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .tier-pro {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .btn-blue {
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .btn-pro {
-      background: #d97706;
-    }
-
-    /* BOTTOM NAV BAR */
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 66px;
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      z-index: 50;
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-
-    .bottom-nav a,
-    .bottom-nav button {
-      background: none;
-      border: none;
-      text-decoration: none;
-      color: #94a3b8;
-      font-size: 0.72rem;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-    }
-
-    .bottom-nav .active {
-      color: var(--primary);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seputar PPKn - Media Pembelajaran Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        .card-menu {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-menu:active {
+            transform: scale(0.96);
+        }
+    </style>
 </head>
-<body>
-  <div class="app-shell">
+<body class="text-slate-800 min-h-screen flex flex-col justify-between max-w-md mx-auto bg-slate-50 border-x border-slate-200 shadow-xl">
 
-    <!-- HEADER PUTIH BERSIH -->
-    <header class="topbar">
-      <div class="topbar-left" onclick="openPage('dashboard')">
-        <div class="brand-logo">
-          <img src="logo.png" alt="Logo" onerror="this.style.display='none'; this.parentElement.innerText='SP';">
+    <!-- TOP HEADER -->
+    <header class="p-4 flex justify-between items-center bg-white sticky top-0 z-40 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+            <img src="Seputar PPKn.jpg" alt="Logo Seputar PPKn" class="w-9 h-9 rounded-xl object-cover shadow-md" onerror="this.style.display='none'">
+            <div>
+                <h1 class="font-bold text-base text-slate-800 leading-tight">Seputar PPKn</h1>
+                <p class="text-[10px] text-slate-400">Ruang Belajar CPNS</p>
+            </div>
         </div>
-        <div class="brand-text">
-          <h1>Seputar PPKn</h1>
-          <p>Ruang Belajar CPNS</p>
-        </div>
-      </div>
-      <a href="eksklusif.html" class="notif-btn" title="Paket Eksklusif">
-        <i data-lucide="bell" size="18"></i>
-      </a>
+        <a href="eksklusif.html" class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 text-sm" title="Paket Eksklusif">
+            <i class="fa-solid fa-bell"></i>
+        </a>
     </header>
 
-    <main class="content">
+    <main class="p-4 space-y-4 mb-auto">
 
-      <!-- BERANDA -->
-      <section id="page-dashboard" class="detail-view active">
-
-        <!-- BANNER PROFIL -->
-        <div class="profile-banner">
-          <div class="banner-avatar">
-            <img src="logo.jpeg" alt="SP" onerror="this.style.display='none'; this.parentElement.innerText='SP';">
-          </div>
-          <div class="banner-info">
-            <span class="banner-pill">Portal Belajar Mandiri CPNS</span>
-            <h2>Seputar PPKn</h2>
-            <p>@seputarppkn &bull; Persiapan TWK CPNS</p>
-          </div>
-        </div>
-
-        <!-- GRID 3 KOLOM BERSIH (IKON + JUDUL SAJA) -->
-        <div class="icon-grid">
-          <a href="https://drive.google.com/drive/folders/1pLJZv0LZEXtzogMwqytXyVuQMY2AdNJU?usp=drive_link" target="_blank" class="grid-tile">
-            <div class="tile-icon bg-emerald"><i data-lucide="book-open" size="24"></i></div>
-            <span class="tile-label">E-Book TWK</span>
-          </a>
-
-          <a href="https://online.fliphtml5.com/spbyc/Butir-Pancasila/" target="_blank" class="grid-tile">
-            <div class="tile-icon bg-amber"><i data-lucide="shield-check" size="24"></i></div>
-            <span class="tile-label">Butir Pancasila</span>
-          </a>
-
-          <a href="https://online.fliphtml5.com/xfxci/kmwh/#p=1" target="_blank" class="grid-tile">
-            <div class="tile-icon bg-blue"><i data-lucide="scale" size="24"></i></div>
-            <span class="tile-label">UUD 1945</span>
-          </a>
-
-          <div class="grid-tile" onclick="openPage('simulasi')">
-            <div class="tile-icon bg-rose"><i data-lucide="file-check-2" size="24"></i></div>
-            <span class="tile-label">Simulasi CAT</span>
-          </div>
-
-          <a href="eksklusif.html" class="grid-tile">
-            <div class="tile-icon bg-purple"><i data-lucide="lock" size="24"></i></div>
-            <span class="tile-label">Eksklusif</span>
-          </a>
-
-          <a href="https://sociabuzz.com/wibyfernanda/tribe" target="_blank" class="grid-tile">
-            <div class="tile-icon bg-cyan"><i data-lucide="heart-handshake" size="24"></i></div>
-            <span class="tile-label">Dukungan</span>
-          </a>
-
-          <a href="https://wa.me/6289601259820" target="_blank" class="grid-tile">
-            <div class="tile-icon bg-teal"><i data-lucide="message-circle" size="24"></i></div>
-            <span class="tile-label">Kontak</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- DETAIL SIMULASI CAT TWK -->
-      <section id="page-simulasi" class="detail-view">
-        <button class="btn-back" onclick="openPage('dashboard')">
-          <i data-lucide="arrow-left" size="16"></i> Kembali ke Beranda
-        </button>
-        <div class="detail-box">
-          <div class="detail-header">
-            <h2>Simulasi CAT TWK</h2>
-            <p>Pilih salah satu paket simulasi di bawah ini untuk langsung memulai ujian CAT.</p>
-            <div class="tier-note">
-              <span class="tier-badge tier-free">Gratis</span>
-              <span>Paket 01–05</span>
-              <span class="tier-badge tier-pro" style="margin-left: 6px;">Eksklusif</span>
-              <span>Paket 06–15</span>
+        <!-- PROFILE BANNER -->
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-4 text-white shadow-lg shadow-blue-500/20 relative overflow-hidden">
+            <div class="flex flex-row items-center gap-3.5 relative z-10">
+                <img src="nando.jpeg" alt="I Made Wibi Fernanda" class="w-14 h-14 rounded-full object-cover border-2 border-white/40 shadow-md shrink-0" onerror="this.style.display='none'">
+                <div class="flex flex-col justify-center min-w-0">
+                    <div>
+                        <span class="inline-block text-[9px] uppercase font-bold tracking-wider text-blue-200 bg-blue-500/30 px-2 py-0.5 rounded-md border border-blue-400/20">
+                            Educator &amp; Creator
+                        </span>
+                    </div>
+                    <h2 class="font-extrabold text-sm md:text-base leading-tight mt-1 text-white truncate">
+                        I Made Wibi Fernanda, S.Pd.
+                    </h2>
+                    <p class="text-[10.5px] text-blue-100 mt-0.5 leading-snug">
+                        Guru Pendidikan Pancasila — SMPN 17 Denpasar
+                    </p>
+                </div>
             </div>
-          </div>
-          <div class="item-grid" id="simulasi-list"></div>
+            <div class="absolute -right-4 -bottom-6 text-7xl opacity-10 select-none">
+                🏛️
+            </div>
         </div>
-      </section>
+
+        <!-- GRID 9 MENU -->
+        <div class="grid grid-cols-3 gap-3">
+            <div onclick="openTab('ebook')" class="card-menu bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-center cursor-pointer flex flex-col items-center justify-center gap-2">
+                <div class="w-11 h-11 bg-emerald-50 text-emerald-500 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                </div>
+                <span class="text-xs font-semibold text-slate-700">E-Book TWK</span>
+            </div>
+
+            <div onclick="openTab('pancasila')" class="card-menu bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-center cursor-pointer flex flex-col items-center justify-center gap-2">
+                <div class="w-11 h-11 bg-amber-50 text-amber-500 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <span class="text-xs font-semibold text-slate-700">Butir Pancasila</span>
+            </div>
+
+            <div onclick="openTab('uud')" class="card-menu bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-center cursor-pointer flex flex-col items-center justify-center gap-2">
+                <div class="w-11 h-11 bg-indigo-50 text-indigo-500 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <span class="text-xs font-semibold text-slate-700">UUD 1945</span>
+            </div>
+
+            <div onclick="openTab('simulasi')" class="card-menu bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-center cursor-pointer flex flex-col items-center justify-center gap-2">
+                <div class="w-11 h-11 bg-rose-50 text-rose-500 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                </div>
+                <span class="text-xs font-semibold text-slate-700">Simulasi CAT</span>
+            </div>
+
+            <a href="eksklusif.html" class="card-menu bg-amber-50/60 p-3.5 rounded-2xl border border-amber-200 shadow-sm text-center cursor-pointer flex flex-col items-center justify-center gap-2">
+                <div class="w-11 h-11 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <span class="text-xs font-semibold text-amber-900">Eksklusif</span>
+            </a>
+
+            <div onclick="openTab('dukungan')" class="card-menu bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-center cursor-pointer flex flex-col items-center justify-center gap-2">
+                <div class="w-11 h-11 bg-sky-50 text-sky-500 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <span class="text-xs font-semibold text-slate-700">Dukungan</span>
+            </div>
+
+            <div onclick="openTab('kontak')" class="card-menu bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-center cursor-pointer flex flex-col items-center justify-center gap-2">
+                <div class="w-11 h-11 bg-teal-50 text-teal-500 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-address-book"></i>
+                </div>
+                <span class="text-xs font-semibold text-slate-700">Kontak</span>
+            </div>
+
+            <div onclick="openTab('video')" class="card-menu bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-center cursor-pointer flex flex-col items-center justify-center gap-2">
+                <div class="w-11 h-11 bg-red-50 text-red-500 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-play"></i>
+                </div>
+                <span class="text-xs font-semibold text-slate-700">Video</span>
+            </div>
+
+            <div onclick="openTab('perpus')" class="card-menu bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-center cursor-pointer flex flex-col items-center justify-center gap-2">
+                <div class="w-11 h-11 bg-blue-50 text-blue-500 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-landmark"></i>
+                </div>
+                <span class="text-xs font-semibold text-slate-700">Perpus</span>
+            </div>
+        </div>
+
+        <!-- PANEL / MODAL ISI CONTENT -->
+        <div id="content-modal" class="hidden bg-white p-4 rounded-2xl border border-slate-200 shadow-md">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-100 mb-3">
+                <h4 id="modal-title" class="font-bold text-sm text-slate-800 flex items-center gap-2"></h4>
+                <button onclick="closeModal()" class="text-slate-400 text-sm">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="space-y-2"></div>
+        </div>
 
     </main>
 
-    <!-- BOTTOM NAV -->
-    <nav class="bottom-nav" aria-label="Navigasi Utama">
-      <button class="active" id="bnav-dashboard" onclick="openPage('dashboard')">
-        <i data-lucide="home" size="20"></i>
-        <span>Beranda</span>
-      </button>
-      <button id="bnav-simulasi" onclick="openPage('simulasi')">
-        <i data-lucide="file-text" size="20"></i>
-        <span>Simulasi</span>
-      </button>
-      <a href="eksklusif.html">
-        <i data-lucide="lock" size="20"></i>
-        <span>Eksklusif</span>
-      </a>
-    </nav>
+    <!-- BOTTOM NAVBAR -->
+    <footer class="bg-white border-t border-slate-200 p-2 flex justify-around items-center sticky bottom-0 z-40 text-[11px] w-full">
+        <button onclick="closeModal(); window.scrollTo({top: 0, behavior: 'smooth'});" class="flex flex-col items-center text-blue-600 font-semibold gap-1">
+            <i class="fa-solid fa-house text-base"></i>
+            <span>Beranda</span>
+        </button>
+        <button onclick="scrollToProfile()" class="flex flex-col items-center text-slate-400 hover:text-blue-600 gap-1">
+            <i class="fa-solid fa-user text-base"></i>
+            <span>Profil</span>
+        </button>
+        <button onclick="shareApp()" class="flex flex-col items-center text-slate-400 hover:text-blue-600 gap-1">
+            <i class="fa-solid fa-share-nodes text-base"></i>
+            <span>Bagikan</span>
+        </button>
+    </footer>
 
-  </div>
+    <script>
+        const paketCAT = [
+            { judul: "Paket 01", tema: "Bhinneka Tunggal Ika 1 (50 Soal)", link: "paket1.html", eksklusif: false },
+            { judul: "Paket 02", tema: "Demokrasi Indonesia (30 Soal)", link: "paket2.html", eksklusif: false },
+            { judul: "Paket 03", tema: "Sejarah Indonesia dan Dunia (30 Soal)", link: "paket3.html", eksklusif: false },
+            { judul: "Paket 04", tema: "UUD NRI Tahun 1945 (50 Soal)", link: "paket4.html", eksklusif: false },
+            { judul: "Paket 05", tema: "NKRI 1 (50 Soal)", link: "paket5.html", eksklusif: false },
+            { judul: "Paket 06", tema: "Butir Pengamalan Pancasila (50 Soal)", link: "paket6.html", eksklusif: true },
+            { judul: "Paket 07", tema: "NKRI 2 (50 Soal)", link: "paket7.html", eksklusif: true },
+            { judul: "Paket 08", tema: "Bhinneka Tunggal Ika 2 (50 Soal)", link: "paket8.html", eksklusif: true },
+            { judul: "Paket 09", tema: "Konstitusi dan UUD NRI Tahun 1945 (50 Soal)", link: "paket9.html", eksklusif: true },
+            { judul: "Paket 10", tema: "Tata Negara (50 Soal)", link: "paket10.html", eksklusif: true },
+            { judul: "Paket 11", tema: "Pancasila (50 Soal)", link: "paket11.html", eksklusif: true },
+            { judul: "Paket 12", tema: "Empat Konsensus Kebangsaan (50 Soal)", link: "paket12.html", eksklusif: true },
+            { judul: "Paket 13", tema: "Bela Negara (50 Soal)", link: "paket13.html", eksklusif: true },
+            { judul: "Paket 14", tema: "Integritas (50 Soal)", link: "paket14.html", eksklusif: true },
+            { judul: "Paket 15", tema: "Nasionalisme (50 Soal)", link: "paket15.html", eksklusif: true }
+        ];
 
-  <script>
-    lucide.createIcons();
+        function openTab(menu) {
+            const modal = document.getElementById('content-modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+            modal.classList.remove('hidden');
 
-    const paketCAT = [
-      { no: "01", judul: "Simulasi CAT TWK — Paket 01", tema: "Bhinneka Tunggal Ika 1 (50 Soal)", link: "paket1.html", eksklusif: false },
-      { no: "02", judul: "Simulasi CAT TWK — Paket 02", tema: "Demokrasi Indonesia (30 Soal)", link: "paket2.html", eksklusif: false },
-      { no: "03", judul: "Simulasi CAT TWK — Paket 03", tema: "Sejarah Indonesia dan Dunia (30 Soal)", link: "paket3.html", eksklusif: false },
-      { no: "04", judul: "Simulasi CAT TWK — Paket 04", tema: "UUD NRI Tahun 1945 (50 Soal)", link: "paket4.html", eksklusif: false },
-      { no: "05", judul: "Simulasi CAT TWK — Paket 05", tema: "NKRI 1 (50 Soal)", link: "paket5.html", eksklusif: false },
-      { no: "06", judul: "Simulasi CAT TWK — Paket 06", tema: "Butir Pengamalan Pancasila (50 Soal)", link: "paket6.html", eksklusif: true },
-      { no: "07", judul: "Simulasi CAT TWK — Paket 07", tema: "NKRI 2 (50 Soal)", link: "paket7.html", eksklusif: true },
-      { no: "08", judul: "Simulasi CAT TWK — Paket 08", tema: "Bhinneka Tunggal Ika 2 (50 Soal)", link: "paket8.html", eksklusif: true },
-      { no: "09", judul: "Simulasi CAT TWK — Paket 09", tema: "Konstitusi dan UUD NRI Tahun 1945 (50 Soal)", link: "paket9.html", eksklusif: true },
-      { no: "10", judul: "Simulasi CAT TWK — Paket 10", tema: "Tata Negara (50 Soal)", link: "paket10.html", eksklusif: true },
-      { no: "11", judul: "Simulasi CAT TWK — Paket 11", tema: "Pancasila (50 Soal)", link: "paket11.html", eksklusif: true },
-      { no: "12", judul: "Simulasi CAT TWK — Paket 12", tema: "Empat Konsensus Kebangsaan / Pilar Negara (50 Soal)", link: "paket12.html", eksklusif: true },
-      { no: "13", judul: "Simulasi CAT TWK — Paket 13", tema: "Bela Negara (50 Soal)", link: "paket13.html", eksklusif: true },
-      { no: "14", judul: "Simulasi CAT TWK — Paket 14", tema: "Integritas (50 Soal)", link: "paket14.html", eksklusif: true },
-      { no: "15", judul: "Simulasi CAT TWK — Paket 15", tema: "Nasionalisme (50 Soal)", link: "paket15.html", eksklusif: true }
-    ];
+            if (menu === 'ebook') {
+                title.innerHTML = `<i class="fa-solid fa-book-bookmark text-emerald-500"></i> E-Book TWK CPNS`;
+                body.innerHTML = `
+                    <div class="p-3 bg-slate-50 rounded-xl flex justify-between items-center border border-slate-100">
+                        <div>
+                            <p class="font-bold text-xs text-slate-800">Folder Modul TWK</p>
+                            <span class="text-[10px] text-slate-400">Google Drive</span>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/1pLJZv0LZEXtzogMwqytXyVuQMY2AdNJU?usp=drive_link" target="_blank" class="bg-blue-600 text-white text-[11px] px-3 py-1.5 rounded-lg font-semibold">Buka</a>
+                    </div>
+                `;
+            } else if (menu === 'pancasila') {
+                title.innerHTML = `<i class="fa-solid fa-shield-halved text-amber-500"></i> Butir-Butir Pancasila`;
+                body.innerHTML = `
+                    <div class="p-3 bg-slate-50 rounded-xl flex justify-between items-center border border-slate-100">
+                        <div>
+                            <p class="font-bold text-xs text-slate-800">45 Butir Pengamalan</p>
+                            <span class="text-[10px] text-slate-400">FlipHTML5</span>
+                        </div>
+                        <a href="https://online.fliphtml5.com/spbyc/Butir-Pancasila/" target="_blank" class="bg-amber-600 text-white text-[11px] px-3 py-1.5 rounded-lg font-semibold">Buka</a>
+                    </div>
+                `;
+            } else if (menu === 'uud') {
+                title.innerHTML = `<i class="fa-solid fa-scale-balanced text-indigo-500"></i> UUD NRI Tahun 1945`;
+                body.innerHTML = `
+                    <div class="p-3 bg-slate-50 rounded-xl flex justify-between items-center border border-slate-100">
+                        <div>
+                            <p class="font-bold text-xs text-slate-800">Naskah UUD 1945 Digital</p>
+                            <span class="text-[10px] text-slate-400">FlipHTML5</span>
+                        </div>
+                        <a href="https://online.fliphtml5.com/xfxci/kmwh/#p=1" target="_blank" class="bg-indigo-600 text-white text-[11px] px-3 py-1.5 rounded-lg font-semibold">Baca</a>
+                    </div>
+                `;
+            } else if (menu === 'simulasi') {
+                title.innerHTML = `<i class="fa-solid fa-file-circle-check text-rose-500"></i> Simulasi CAT TWK (15 Paket)`;
+                body.innerHTML = paketCAT.map(p => `
+                    <div class="p-3 bg-slate-50 rounded-xl flex justify-between items-center border border-slate-100 gap-2">
+                        <div class="min-w-0">
+                            <p class="font-bold text-xs text-slate-800">${p.judul} <span class="ml-1 px-1.5 py-0.5 rounded text-[9px] ${p.eksklusif ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${p.eksklusif ? 'Eksklusif' : 'Gratis'}</span></p>
+                            <span class="text-[10px] text-slate-400 block truncate">${p.tema}</span>
+                        </div>
+                        <a href="${p.link}" target="_blank" class="${p.eksklusif ? 'bg-amber-600' : 'bg-blue-600'} text-white text-[11px] px-3 py-1.5 rounded-lg font-semibold shrink-0">${p.eksklusif ? 'Buka' : 'Mulai'}</a>
+                    </div>
+                `).join('');
+            } else if (menu === 'dukungan') {
+                title.innerHTML = `<i class="fa-solid fa-hand-holding-heart text-sky-500"></i> Beri Dukungan`;
+                body.innerHTML = `
+                    <div class="p-3 bg-slate-50 rounded-xl flex justify-between items-center border border-slate-100">
+                        <div>
+                            <p class="font-bold text-xs text-slate-800">SociaBuzz Tribe</p>
+                            <span class="text-[10px] text-slate-400">Dukung konten Seputar PPKn</span>
+                        </div>
+                        <a href="https://sociabuzz.com/wibyfernanda/tribe" target="_blank" class="bg-sky-600 text-white text-[11px] px-3 py-1.5 rounded-lg font-semibold">Dukung</a>
+                    </div>
+                `;
+            } else if (menu === 'kontak') {
+                title.innerHTML = `<i class="fa-solid fa-address-book text-teal-500"></i> Kontak Person`;
+                body.innerHTML = `
+                    <div class="p-3 bg-slate-50 rounded-xl flex justify-between items-center border border-slate-100">
+                        <div>
+                            <p class="font-bold text-xs text-slate-800">WhatsApp Admin</p>
+                            <span class="text-[10px] text-slate-400">+62 896-0125-9820</span>
+                        </div>
+                        <a href="https://wa.me/6289601259820" target="_blank" class="bg-teal-600 text-white text-[11px] px-3 py-1.5 rounded-lg font-semibold">Chat</a>
+                    </div>
+                `;
+            } else if (menu === 'video') {
+                title.innerHTML = `<i class="fa-solid fa-play text-red-500"></i> Video Pembelajaran`;
+                body.innerHTML = `
+                    <div class="p-3 bg-slate-50 rounded-xl flex justify-between items-center border border-slate-100">
+                        <div>
+                            <p class="font-bold text-xs text-slate-800">YouTube @seputarppkn</p>
+                            <span class="text-[10px] text-slate-400">Pembahasan &amp; materi TWK</span>
+                        </div>
+                        <a href="https://www.youtube.com/@seputarppkn" target="_blank" class="bg-red-600 text-white text-[11px] px-3 py-1.5 rounded-lg font-semibold">Tonton</a>
+                    </div>
+                `;
+            } else if (menu === 'perpus') {
+                title.innerHTML = `<i class="fa-solid fa-landmark text-blue-500"></i> Perpustakaan Digital`;
+                body.innerHTML = `
+                    <div class="p-3 bg-slate-50 rounded-xl flex justify-between items-center border border-slate-100">
+                        <div>
+                            <p class="font-bold text-xs text-slate-800">FlipHTML5 Bookcase</p>
+                            <span class="text-[10px] text-slate-400">Koleksi bacaan tambahan</span>
+                        </div>
+                        <a href="https://fliphtml5.com/bookcase/exswo/" target="_blank" class="bg-blue-600 text-white text-[11px] px-3 py-1.5 rounded-lg font-semibold">Akses</a>
+                    </div>
+                `;
+            }
 
-    const simulasiList = document.getElementById("simulasi-list");
-    paketCAT.forEach(p => {
-      const badgeHtml = p.eksklusif
-        ? `<span class="tier-badge tier-pro">Eksklusif</span>`
-        : `<span class="tier-badge tier-free">Gratis</span>`;
-      const btnClass = p.eksklusif ? "btn-blue btn-pro" : "btn-blue";
-      const btnText = p.eksklusif ? "Buka Paket" : "Mulai Tes";
+            modal.scrollIntoView({ behavior: 'smooth' });
+        }
 
-      simulasiList.innerHTML += `
-        <div class="sub-card ${p.eksklusif ? 'is-exclusive' : ''}">
-          <div>
-            <div class="sub-title-row">
-              <h4>${p.judul}</h4>
-              ${badgeHtml}
-            </div>
-            <span class="sub-tema">${p.tema}</span>
-          </div>
-          <a href="${p.link}" target="_blank" class="${btnClass}">${btnText}</a>
-        </div>
-      `;
-    });
+        function closeModal() {
+            document.getElementById('content-modal').classList.add('hidden');
+        }
 
-    function openPage(pageId) {
-      document.querySelectorAll(".detail-view").forEach(el => el.classList.remove("active"));
-      document.getElementById("page-" + pageId).classList.add("active");
+        function scrollToProfile() {
+            const modal = document.getElementById('content-modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+            modal.classList.remove('hidden');
+            title.innerHTML = `<i class="fa-solid fa-user-tie text-blue-600"></i> Profil Pendidik`;
+            body.innerHTML = `
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+                    <div>
+                        <h5 class="font-bold text-xs text-slate-800">I Made Wibi Fernanda, S.Pd.</h5>
+                        <p class="text-[10px] text-blue-600 font-medium">Guru Pendidikan Pancasila — SMPN 17 Denpasar</p>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed border-t border-slate-200/60 pt-2">
+                        Ruang Belajar Seputar PPKn untuk persiapan TWK CPNS, materi ajar, dan simulasi mandiri.
+                    </p>
+                </div>
+            `;
+            modal.scrollIntoView({ behavior: 'smooth' });
+        }
 
-      document.querySelectorAll(".bottom-nav button").forEach(el => el.classList.remove("active"));
-      const activeBNav = document.getElementById("bnav-" + pageId);
-      if (activeBNav) activeBNav.classList.add("active");
+        function shareApp() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Seputar PPKn - Ruang Belajar CPNS',
+                    text: 'Belajar TWK CPNS & simulasi CAT di Seputar PPKn!',
+                    url: window.location.href,
+                }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Link portal Seputar PPKn berhasil disalin!');
+            }
+        }
+    </script>
 
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  </script>
-
-  <!-- Vercel Web Analytics -->
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
+    <!-- Vercel Web Analytics -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
