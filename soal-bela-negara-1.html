@@ -3,1046 +3,303 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soal Bela Negara 1 (25 Soal) | Seputar PPKn</title>
+  <title>Simulasi CAT TWK — Bela Negara (25 Soal) | Seputar PPKn</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            navy: {
-              DEFAULT: '#0F2B5B',
-              light: '#1B3F7C',
-              dark: '#0A1E40'
-            },
-            gold: {
-              DEFAULT: '#D4AF37',
-              light: '#F0D57A',
-              dark: '#B28F20'
-            }
+            navy: { DEFAULT: '#0F2B5B', light: '#1B3F7C', dark: '#0A1E40' },
+            gold: { DEFAULT: '#D4AF37', light: '#F0D57A', dark: '#B28F20' }
           },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
-          }
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] }
         }
       }
     };
   </script>
   <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .option-card {
-      transition: all 0.15s ease-in-out;
-    }
-    .option-card:active {
-      transform: scale(0.995);
-    }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #e2e8f0;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #94a3b8;
-      border-radius: 9999px;
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background-color: #f1f5f9; color: #0f172a; margin: 0; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .min-h-screen { min-height: 100vh; }
+    .max-w-4xl { max-width: 56rem; margin-left: auto; margin-right: auto; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .font-bold { font-weight: 700; }
+    .option-card { transition: all 0.15s ease-in-out; }
+    .option-card:active { transform: scale(0.995); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
-  <!-- MODAL KONFIRMASI / PESAN -->
   <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
       <div class="bg-[#0F2B5B] px-5 py-4 flex items-center gap-3 border-b-4 border-[#D4AF37]">
         <div class="w-8 h-8 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center font-bold">!</div>
         <h3 id="modalTitle" class="text-white font-bold text-lg">Konfirmasi</h3>
       </div>
-      <div class="p-5">
-        <p id="modalMessage" class="text-slate-700 text-sm leading-relaxed"></p>
-      </div>
+      <div class="p-5"><p id="modalMessage" class="text-slate-700 text-sm leading-relaxed"></p></div>
       <div id="modalActions" class="px-5 py-4 bg-slate-50 flex justify-end gap-2 border-t border-slate-200"></div>
     </div>
   </div>
 
-  <!-- HALAMAN 1: BERANDA -->
   <main id="screenHome" class="flex-1 flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-2xl bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
-      <div class="bg-[#0F2B5B] px-6 sm:px-10 py-10 text-center relative border-b-4 border-[#D4AF37]">
-        <span class="inline-block px-4 py-1 rounded-full bg-[#D4AF37]/20 text-[#F0D57A] text-xs font-bold tracking-widest uppercase mb-4 border border-[#D4AF37]/40">
-          Ruang Eksklusif Seputar PPKn
-        </span>
-        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-          Soal Bela Negara 1
-        </h1>
-        <p class="text-[#F0D57A] font-semibold mt-2 text-sm sm:text-base">
-          Bela Negara • 25 Soal Penalaran &amp; Studi Kasus HOTS
-        </p>
+      <div class="bg-[#0F2B5B] px-6 sm:px-10 py-10 text-center border-b-4 border-[#D4AF37]">
+        <span class="inline-block px-4 py-1 rounded-full bg-[#D4AF37]/20 text-[#F0D57A] text-xs font-bold tracking-widest uppercase mb-4 border border-[#D4AF37]/40">Ruang Eksklusif Seputar PPKn</span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white">Simulasi CAT TWK — Bela Negara</h1>
+        <p class="text-[#F0D57A] font-semibold mt-2 text-sm sm:text-base">Paket Latihan Mandiri • 25 Soal Penalaran &amp; Studi Kasus HOTS</p>
       </div>
-
       <div class="p-6 sm:p-10 space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Jumlah Soal</p>
-            <p class="text-xl font-extrabold text-[#0F2B5B] mt-1">25 Soal</p>
-            <p class="text-[11px] text-slate-500">Pilihan Ganda (A–E)</p>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Durasi Ujian</p>
-            <p class="text-xl font-extrabold text-[#0F2B5B] mt-1">30 Menit</p>
-            <p class="text-[11px] text-slate-500">Hitung Mundur Otomatis</p>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Ambang Batas</p>
-            <p class="text-xl font-extrabold text-[#B28F20] mt-1">75%</p>
-            <p class="text-[11px] text-slate-500">Min. 19 Benar (95/125)</p>
-          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><p class="text-xs font-semibold text-slate-500 uppercase">Jumlah Soal</p><p class="text-xl font-extrabold text-[#0F2B5B] mt-1">25 Soal</p></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><p class="text-xs font-semibold text-slate-500 uppercase">Durasi Ujian</p><p class="text-xl font-extrabold text-[#0F2B5B] mt-1">30 Menit</p></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><p class="text-xs font-semibold text-slate-500 uppercase">Ambang Batas</p><p class="text-xl font-extrabold text-[#B28F20] mt-1">75%</p></div>
         </div>
-
-        <div class="bg-[#0F2B5B]/5 border-l-4 border-[#0F2B5B] rounded-r-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
-          <p class="font-bold text-[#0F2B5B] mb-1">Ketentuan Penilaian &amp; Kisi-Kisi:</p>
-          <p>Setiap jawaban benar bernilai <strong>5 poin</strong>, sedangkan salah atau kosong bernilai <strong>0 poin</strong>. Materi mencakup dasar hukum bela negara (Pasal 27 ayat (3) &amp; Pasal 30 UUD NRI 1945, UU No. 23 Tahun 2019), nilai dasar bela negara, sistem pertahanan semesta, serta penerapan nonfisik di era modern.</p>
-        </div>
-
         <div class="space-y-2">
-          <label for="participantName" class="block text-sm font-bold text-[#0F2B5B]">
-            Nama Peserta
-          </label>
-          <input
-            type="text"
-            id="participantName"
-            placeholder="Masukkan nama lengkap..."
-            class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:border-[#0F2B5B] text-sm sm:text-base transition"
-            autocomplete="off"
-          />
-          <p id="nameError" class="text-xs text-red-600 font-medium hidden">
-            Silakan masukkan nama peserta terlebih dahulu sebelum memulai simulasi.
-          </p>
+          <label for="participantName" class="block text-sm font-bold text-[#0F2B5B]">Nama Peserta</label>
+          <input type="text" id="participantName" placeholder="Masukkan nama lengkap..." class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-sm sm:text-base" autocomplete="off" />
+          <p id="nameError" class="text-xs text-red-600 font-medium hidden">Silakan masukkan nama peserta terlebih dahulu.</p>
         </div>
-
         <div class="flex flex-col sm:flex-row gap-3">
-          <a
-            href="latihan-eksklusif.html"
-            class="sm:w-auto px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm text-center transition"
-          >
-            &larr; Daftar Latihan
-          </a>
-          <button
-            id="btnStart"
-            type="button"
-            class="flex-1 py-4 rounded-xl bg-[#0F2B5B] hover:bg-[#1B3F7C] text-white font-bold text-base shadow-lg border-b-4 border-[#D4AF37] transition flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>Mulai Simulasi</span>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </button>
+          <a href="latihan-eksklusif.html" class="px-5 py-4 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm text-center">&larr; Daftar Latihan</a>
+          <button id="btnStart" type="button" class="flex-1 py-4 rounded-xl bg-[#0F2B5B] hover:bg-[#1B3F7C] text-white font-bold text-base border-b-4 border-[#D4AF37] cursor-pointer">Mulai Simulasi &rarr;</button>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- HALAMAN 2: UJIAN CAT -->
   <section id="screenExam" class="hidden flex-1 flex flex-col">
     <header class="sticky top-0 z-30 bg-[#0F2B5B] text-white shadow-md border-b-4 border-[#D4AF37]">
       <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <p class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#F0D57A] truncate">
-            Seputar PPKn &bull; Soal Bela Negara 1
-          </p>
-          <h2 class="text-sm sm:text-lg font-extrabold truncate">
-            Bela Negara &mdash; <span id="displayParticipantName" class="font-semibold text-slate-200"></span>
-          </h2>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-[#F0D57A] truncate">Seputar PPKn • Bela Negara</p>
+          <h2 class="text-sm sm:text-lg font-extrabold truncate">Peserta: <span id="displayParticipantName" class="font-semibold text-slate-200"></span></h2>
         </div>
-
-        <div class="flex items-center gap-2 bg-[#0A1E40] px-3 sm:px-4 py-2 rounded-xl border border-[#D4AF37]/50 shrink-0">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span id="timerDisplay" class="font-mono font-bold text-base sm:text-xl tracking-wider text-white">30:00</span>
-        </div>
+        <div class="bg-[#0A1E40] px-3.5 py-2 rounded-xl border border-[#D4AF37]/50 font-mono font-bold text-base sm:text-xl" id="timerDisplay">30:00</div>
       </div>
     </header>
-
     <div class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <div class="lg:col-span-8 flex flex-col">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex-1 flex flex-col">
-          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span id="questionNumberBadge" class="px-3 py-1 rounded-lg bg-[#0F2B5B] text-white text-xs sm:text-sm font-bold">
-                Soal 1 dari 25
-              </span>
-              <span id="questionAspectBadge" class="px-2.5 py-1 rounded-lg bg-[#D4AF37]/20 text-[#8A6D12] text-[11px] font-bold uppercase tracking-wide">
-                Dasar Hukum
-              </span>
-            </div>
-            <span id="answeredCounterText" class="text-xs font-semibold text-slate-500">
-              Terjawab: 0/25
-            </span>
+      <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="questionNumberBadge" class="px-3 py-1 rounded-lg bg-[#0F2B5B] text-white text-xs sm:text-sm font-bold">Soal 1 dari 25</span>
+            <span id="questionAspectBadge" class="px-2.5 py-1 rounded-lg bg-[#D4AF37]/20 text-[#8A6D12] text-[11px] font-bold uppercase">Bela Negara</span>
           </div>
-
-          <div class="p-5 sm:p-7 flex-1 space-y-6">
-            <p id="questionStem" class="text-slate-800 text-sm sm:text-base leading-relaxed font-medium text-justify"></p>
-            <div id="optionsContainer" class="space-y-3"></div>
-          </div>
-
-          <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-            <button
-              id="btnPrev"
-              type="button"
-              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              &larr; Sebelumnya
-            </button>
-
-            <button
-              id="btnDoubt"
-              type="button"
-              class="px-4 py-2.5 rounded-xl border-2 border-[#D4AF37] bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#92400E] font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-2"
-            >
-              <span id="doubtIcon" class="w-3 h-3 rounded-sm border border-[#B28F20] inline-block"></span>
-              <span>Ragu-Ragu</span>
-            </button>
-
-            <div class="flex items-center gap-2">
-              <button
-                id="btnNext"
-                type="button"
-                class="px-4 py-2.5 rounded-xl bg-[#0F2B5B] hover:bg-[#1B3F7C] text-white font-semibold text-xs sm:text-sm transition cursor-pointer"
-              >
-                Selanjutnya &rarr;
-              </button>
-              <button
-                id="btnFinish"
-                type="button"
-                class="px-4 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#B28F20] text-[#0F2B5B] font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-sm"
-              >
-                Selesai Ujian
-              </button>
-            </div>
+          <span id="answeredCounterText" class="text-xs font-semibold text-slate-500">Terjawab: 0/25</span>
+        </div>
+        <div class="p-5 sm:p-7 flex-1 space-y-6">
+          <p id="questionStem" class="text-slate-800 text-sm sm:text-base leading-relaxed font-medium text-justify"></p>
+          <div id="optionsContainer" class="space-y-3"></div>
+        </div>
+        <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button id="btnPrev" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-xs sm:text-sm disabled:opacity-40">&larr; Sebelumnya</button>
+          <button id="btnDoubt" type="button" class="px-4 py-2.5 rounded-xl border-2 border-[#D4AF37] bg-[#FFFBEB] text-[#92400E] font-bold text-xs sm:text-sm flex items-center gap-2"><span id="doubtIcon" class="w-3 h-3 rounded-sm border border-[#B28F20] inline-block"></span><span>Ragu-Ragu</span></button>
+          <div class="flex items-center gap-2">
+            <button id="btnNext" type="button" class="px-4 py-2.5 rounded-xl bg-[#0F2B5B] text-white font-semibold text-xs sm:text-sm">Selanjutnya &rarr;</button>
+            <button id="btnFinish" type="button" class="px-4 py-2.5 rounded-xl bg-[#D4AF37] text-[#0F2B5B] font-extrabold text-xs sm:text-sm">Selesai Ujian</button>
           </div>
         </div>
       </div>
-
-      <aside class="lg:col-span-4">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 lg:sticky lg:top-24">
-          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-            <h3 class="font-bold text-[#0F2B5B] text-sm sm:text-base">Navigasi Nomor Soal</h3>
-            <span class="text-xs font-semibold text-slate-500">1–25</span>
-          </div>
-
-          <div id="questionGrid" class="grid grid-cols-5 gap-2.5"></div>
-
-          <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5 text-[11px] font-medium text-slate-600">
-            <div class="flex items-center gap-2">
-              <span class="w-4 h-4 rounded bg-slate-200 border border-slate-300 inline-block"></span>
-              <span>Belum Dijawab</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-4 h-4 rounded bg-[#0F2B5B] inline-block"></span>
-              <span>Sudah Dijawab</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-4 h-4 rounded bg-[#D4AF37] inline-block"></span>
-              <span>Ragu-Ragu</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-4 h-4 rounded bg-white ring-2 ring-[#0F2B5B] border border-[#0F2B5B] inline-block"></span>
-              <span>Sedang Aktif</span>
-            </div>
-          </div>
-
-          <button
-            id="btnFinishSidebar"
-            type="button"
-            class="mt-5 w-full py-3 rounded-xl bg-[#0F2B5B] hover:bg-[#1B3F7C] text-white font-bold text-sm border-b-4 border-[#D4AF37] transition cursor-pointer"
-          >
-            Kumpulkan &amp; Lihat Hasil
-          </button>
-        </div>
+      <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 h-fit">
+        <h3 class="font-bold text-[#0F2B5B] text-sm mb-3">Navigasi Nomor Soal</h3>
+        <div id="questionGrid" class="grid grid-cols-5 gap-2"></div>
+        <button id="btnFinishSidebar" type="button" class="mt-5 w-full py-3 rounded-xl bg-[#0F2B5B] text-white font-bold text-sm border-b-4 border-[#D4AF37]">Kumpulkan &amp; Lihat Hasil</button>
       </aside>
     </div>
   </section>
 
-  <!-- HALAMAN 3: HASIL & PEMBAHASAN -->
   <section id="screenResult" class="hidden flex-1 py-6 px-4">
     <div class="max-w-4xl mx-auto space-y-6">
       <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
         <div class="bg-[#0F2B5B] px-6 py-8 text-center border-b-4 border-[#D4AF37]">
-          <p class="text-xs font-bold uppercase tracking-widest text-[#F0D57A] mb-2">
-            Hasil Evaluasi Soal Bela Negara 1
-          </p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-            Materi: Bela Negara
-          </h2>
-          <p class="text-slate-200 text-sm mt-1">
-            Peserta: <span id="resultName" class="font-bold text-white"></span>
-          </p>
-
-          <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <div class="bg-[#0A1E40] rounded-2xl px-8 py-4 border border-[#D4AF37]/50">
-              <p class="text-xs text-slate-300 uppercase tracking-wider font-semibold">Skor Akhir</p>
-              <p class="text-4xl sm:text-5xl font-black text-[#D4AF37] mt-1">
-                <span id="resultScore">0</span><span class="text-xl text-slate-400 font-bold"> / 125</span>
-              </p>
-              <p id="resultPercent" class="text-xs text-slate-300 mt-1 font-semibold">0%</p>
-            </div>
-
-            <div class="text-center sm:text-left">
-              <span id="resultStatusBadge" class="inline-block px-5 py-2 rounded-full text-sm font-extrabold uppercase tracking-wider">
-                LULUS
-              </span>
-              <p class="text-xs text-slate-300 mt-2 max-w-xs">
-                Ambang batas kelulusan: <strong>75%</strong> (minimal 19 benar atau skor 95 dari 125 poin).
-              </p>
-            </div>
-          </div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#F0D57A]">Hasil Evaluasi Simulasi CAT TWK</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Materi: Bela Negara</h2>
+          <p class="text-slate-200 text-sm mt-1">Peserta: <span id="resultName" class="font-bold text-white"></span></p>
+          <p class="text-4xl sm:text-5xl font-black text-[#D4AF37] mt-4"><span id="resultScore">0</span><span class="text-xl text-slate-300"> / 125</span></p>
+          <p id="resultPercent" class="text-xs text-slate-200 mt-1"></p>
+          <span id="resultStatusBadge" class="inline-block mt-4 px-5 py-2 rounded-full text-sm font-extrabold uppercase"></span>
         </div>
-
         <div class="p-6">
           <div class="grid grid-cols-3 gap-3 text-center mb-6">
-            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
-              <p class="text-xs font-semibold text-emerald-700 uppercase">Benar</p>
-              <p id="countCorrect" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
-            </div>
-            <div class="bg-red-50 border border-red-200 rounded-2xl p-3.5">
-              <p class="text-xs font-semibold text-red-700 uppercase">Salah</p>
-              <p id="countWrong" class="text-2xl font-extrabold text-red-700 mt-1">0</p>
-            </div>
-            <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3.5">
-              <p class="text-xs font-semibold text-slate-600 uppercase">Kosong</p>
-              <p id="countEmpty" class="text-2xl font-extrabold text-slate-700 mt-1">0</p>
-            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5"><p class="text-xs font-semibold text-emerald-700 uppercase">Benar</p><p id="countCorrect" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p></div>
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-3.5"><p class="text-xs font-semibold text-red-700 uppercase">Salah</p><p id="countWrong" class="text-2xl font-extrabold text-red-700 mt-1">0</p></div>
+            <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3.5"><p class="text-xs font-semibold text-slate-600 uppercase">Kosong</p><p id="countEmpty" class="text-2xl font-extrabold text-slate-700 mt-1">0</p></div>
           </div>
-
           <div class="flex flex-col sm:flex-row gap-3 justify-center">
-            <button
-              id="btnRestart"
-              type="button"
-              class="px-6 py-3 rounded-xl bg-[#0F2B5B] hover:bg-[#1B3F7C] text-white font-bold text-sm border-b-4 border-[#D4AF37] transition cursor-pointer"
-            >
-              Ulangi Simulasi
-            </button>
-            <a
-              href="latihan-eksklusif.html"
-              class="px-6 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm text-center transition"
-            >
-              Kembali ke Daftar Latihan
-            </a>
+            <button id="btnRestart" type="button" class="px-6 py-3 rounded-xl bg-[#0F2B5B] text-white font-bold text-sm border-b-4 border-[#D4AF37] cursor-pointer">Ulangi Simulasi</button>
+            <a href="latihan-eksklusif.html" class="px-6 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm text-center">Kembali ke Daftar Latihan</a>
           </div>
         </div>
       </div>
-
-      <div class="space-y-4">
-        <div class="flex items-center justify-between px-1">
-          <h3 class="text-lg sm:text-xl font-extrabold text-[#0F2B5B]">
-            Pembahasan Lengkap (25 Soal)
-          </h3>
-          <span class="text-xs font-semibold text-slate-500">Seputar PPKn</span>
-        </div>
-        <div id="reviewContainer" class="space-y-4"></div>
-      </div>
+      <div id="reviewContainer" class="space-y-4"></div>
     </div>
   </section>
 
-  <footer class="py-4 text-center text-xs text-slate-500">
-    &copy; 2026 <strong class="text-[#0F2B5B]">Seputar PPKn</strong> &bull; Ruang Belajar Eksklusif Pelanggan
-  </footer>
-
   <script>
-    const QUESTIONS = [
-      {
-        id: 1,
-        aspect: "Dasar Hukum",
-        stem: "Pasal 27 ayat (3) UUD NRI Tahun 1945 menyatakan bahwa setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara. Dalam konteks regulasi turunan, ketentuan tersebut dijabarkan lebih lanjut melalui Undang-Undang tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara yang mengatur empat bentuk keikutsertaan warga negara. Manakah pernyataan yang paling tepat menggambarkan sifat kewajiban bela negara tersebut?",
-        options: [
-          "Kewajiban yang hanya berlaku bagi warga negara yang berprofesi sebagai aparatur sipil negara dan anggota TNI/Polri.",
-          "Hak sekaligus kewajiban konstitusional seluruh warga negara yang diwujudkan sesuai kapasitas, peran, dan ketentuan hukum.",
-          "Kewajiban sukarela yang baru aktif apabila negara berada dalam status darurat militer atau perang terbuka.",
-          "Kewajiban yang dapat dialihkan kepada pihak swasta melalui pembayaran pajak tahunan tanpa keterlibatan warga.",
-          "Hak istimewa bagi kelompok masyarakat tertentu yang memiliki riwayat pengabdian di lembaga pertahanan."
-        ],
-        answer: 1,
-        explanation: "<strong>Mengapa B benar:</strong> Bela negara adalah hak dan kewajiban konstitusional seluruh warga negara (Pasal 27 ayat (3) UUD NRI 1945) dan dilaksanakan sesuai peran, profesi, serta peraturan perundang-undangan. <strong>Analisis jebakan:</strong> Opsi A, C, dan D mereduksi bela negara menjadi urusan aparat, kondisi perang semata, atau transaksi pajak."
-      },
-      {
-        id: 2,
-        aspect: "Nilai Dasar",
-        stem: "Seorang apoteker di puskesmas daerah kepulauan tetap melayani distribusi obat esensial dan vaksin meski jadwal kapal sempat tertunda cuaca buruk, sekaligus mencatat stok secara transparan agar tidak terjadi penimbunan. Nilai dasar bela negara yang paling menonjol dalam tindakan tersebut adalah...",
-        options: [
-          "Cinta tanah air dan kemampuan awal bela negara secara fisik.",
-          "Sadar berbangsa dan bernegara serta rela berkorban untuk kepentingan publik.",
-          "Setia pada Pancasila sebagai ideologi negara tanpa perlu mengikuti prosedur.",
-          "Kemampuan bela negara melalui jalur pendidikan kedinasan militer.",
-          "Rela berkorban yang mengabaikan akuntabilitas administrasi layanan."
-        ],
-        answer: 1,
-        explanation: "<strong>Mengapa B benar:</strong> Menjaga keberlanjutan layanan kesehatan publik saat kendala terjadi mencerminkan kesadaran berbangsa/bernegara dan kerelaan berkorban (waktu, tenaga, kenyamanan) demi keselamatan warga."
-      },
-      {
-        id: 3,
-        aspect: "Sistem Pertahanan",
-        stem: "Sistem pertahanan dan keamanan negara Indonesia bersifat semesta (sishankamrata). Implikasi strategis dari sifat semesta tersebut dalam menghadapi ancaman hibrida masa kini adalah...",
-        options: [
-          "TNI menjadi satu-satunya aktor yang memikul seluruh tanggung jawab mitigasi disinformasi dan keamanan siber.",
-          "Ketahanan nasional dibangun melalui sinergi TNI/Polri sebagai komponen utama dengan dukungan komponen cadangan dan pendukung secara proporsional.",
-          "Masyarakat sipil dianjurkan membentuk milisi bersenjata mandiri untuk mengamankan fasilitas publik di tiap kecamatan.",
-          "Pertahanan negara cukup mengandalkan diplomasi bilateral tanpa penguatan kesiapsiagaan wilayah.",
-          "Pemerintah daerah membubarkan unsur linmas dan relawan kebencanaan karena sudah ada komando teritorial."
-        ],
-        answer: 1,
-        explanation: "<strong>Mengapa B benar:</strong> Sishankamrata memadukan komponen utama (TNI/Polri), komponen cadangan, dan komponen pendukung sesuai aturan hukum—bukan milisi liar dan bukan menyerahkan semuanya hanya ke satu unsur."
-      },
-      {
-        id: 4,
-        aspect: "Bela Negara Nonfisik",
-        stem: "Sebuah tim pengembang aplikasi milik UMKM lokal merancang sistem keamanan data untuk koperasi nelayan agar terhindar dari pencurian identitas dan penipuan digital. Dalam kerangka bela negara, kontribusi tersebut paling tepat dikategorikan sebagai...",
-        options: [
-          "Pengabdian profesi yang memperkuat kedaulatan dan ketahanan ekonomi-digital bangsa.",
-          "Kegiatan komersial semata yang tidak memiliki kaitan dengan upaya bela negara.",
-          "Bentuk bela negara melalui keikutsertaan dalam pelatihan dasar kemiliteran.",
-          "Pengganti kewajiban mematuhi regulasi perlindungan data pribadi nasional.",
-          "Tindakan represif terhadap pelaku kejahatan siber di luar yurisdiksi hukum."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Pengabdian sesuai profesi (UU No. 23 Tahun 2019) untuk melindungi ekonomi rakyat dan keamanan siber merupakan wujud nyata bela negara nonfisik."
-      },
-      {
-        id: 5,
-        aspect: "Cinta Tanah Air",
-        stem: "Di sebuah kabupaten rawan abrasi pantai, karang taruna bersama dinas lingkungan hidup menanam mangrove dan mengedukasi wisatawan agar tidak membuang limbah plastik ke laut. Sikap tersebut menunjukkan cinta tanah air yang...",
-        options: [
-          "Bersifat simbolis melalui seremoni tahunan di pesisir.",
-          "Operasional dan berkelanjutan karena menjaga kelestarian ruang hidup serta kedaulatan ekologis.",
-          "Berfokus pada pembatasan akses warga lokal ke wilayah pantai.",
-          "Mengutamakan estetika foto kegiatan dibanding pemulihan ekosistem.",
-          "Menyerahkan seluruh perawatan pesisir kepada LSM internasional."
-        ],
-        answer: 1,
-        explanation: "<strong>Mengapa B benar:</strong> Cinta tanah air diwujudkan lewat tindakan nyata merawat lingkungan dan ruang hidup bangsa secara berkelanjutan."
-      },
-      {
-        id: 6,
-        aspect: "Kewaspadaan Nasional",
-        stem: "Menjelang agenda nasional, beredar potongan video lama yang diedit seolah-olah memicu konflik antarwarga di daerah perbatasan. Langkah warga negara yang paling mencerminkan bela negara dalam situasi tersebut adalah...",
-        options: [
-          "Membagikan ulang ke grup warga disertai peringatan agar semua orang ikut bersiaga.",
-          "Memverifikasi sumber resmi, melaporkan konten hoaks melalui kanal yang tersedia, dan menahan diri dari provokasi.",
-          "Membalas akun penyebar video dengan serangan identitas pribadi agar jera.",
-          "Menutup seluruh akses komunikasi warga desa hingga agenda nasional selesai.",
-          "Mengabaikan isu tersebut karena merasa bukan warga di wilayah perbatasan."
-        ],
-        answer: 1,
-        explanation: "<strong>Mengapa B benar:</strong> Literasi digital, verifikasi fakta, dan pelaporan kanal resmi mencegah eskalasi konflik sosial—bentuk ketahanan informasi warga negara."
-      },
-      {
-        id: 7,
-        aspect: "Rela Berkorban",
-        stem: "Seorang guru di sekolah pinggiran menolak tawaran mutasi ke kota besar yang lebih nyaman karena ingin menuntaskan program literasi dan pendampingan siswa kurang mampu di sekolahnya. Makna rela berkorban pada kasus ini adalah...",
-        options: [
-          "Mengorbankan hak cuti dan standar kesejahteraan keluarga secara membabi buta.",
-          "Mendahulukan kepentingan pengabdian dan kemajuan peserta didik di atas kenyamanan pribadi secara sadar.",
-          "Menolak seluruh bentuk pengembangan karier profesional demi mempertahankan status.",
-          "Menuntut penghargaan khusus dari pemerintah daerah atas keputusan tersebut.",
-          "Memaksakan rekan sejawat untuk mengambil keputusan yang sama."
-        ],
-        answer: 1,
-        explanation: "<strong>Mengapa B benar:</strong> Rela berkorban berarti kesediaan menempatkan kepentingan bangsa/masyarakat di atas kepentingan pribadi secara rasional dan bertanggung jawab."
-      },
-      {
-        id: 8,
-        aspect: "Dasar Hukum",
-        stem: "Dalam Pasal 30 ayat (1) dan (2) UUD NRI Tahun 1945, usaha pertahanan dan keamanan negara dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta. Perbedaan peran utama antara TNI/Polri dan rakyat dalam pasal tersebut adalah...",
-        options: [
-          "TNI dan Polri sebagai kekuatan utama, sedangkan rakyat sebagai kekuatan pendukung.",
-          "Rakyat sebagai kekuatan utama, sedangkan TNI dan Polri hanya bertugas saat bencana.",
-          "Kedua unsur memiliki kewenangan penindakan hukum dan komando tempur yang identik.",
-          "TNI mengurus keamanan dalam negeri, sedangkan Polri mengurus pertahanan perbatasan laut.",
-          "Rakyat hanya berperan melalui pengawasan anggaran pertahanan di parlemen."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Pasal 30 ayat (2) menegaskan TNI dan Kepolisian Negara RI sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung."
-      },
-      {
-        id: 9,
-        aspect: "Kemampuan Awal",
-        stem: "Kemampuan awal bela negara tidak hanya diukur dari ketahanan fisik semata. Dalam konteks kehidupan modern, indikator kemampuan awal bela negara yang paling relevan bagi generasi muda adalah...",
-        options: [
-          "Penguasaan keterampilan teknis militer dasar di luar institusi resmi.",
-          "Kesehatan fisik-mental, literasi digital, penguasaan kompetensi kerja, serta ketangguhan menghadapi krisis.",
-          "Kemampuan berdebat keras untuk mempertahankan pendapat kelompok di ruang publik.",
-          "Kepemilikan sertifikat keikutsertaan dalam organisasi kemasyarakatan tertentu.",
-          "Kemampuan menghafal seluruh pasal undang-undang tanpa memahami penerapannya."
-        ],
-        answer: 1,
-        explanation: "<strong>Mengapa B benar:</strong> Kemampuan awal bela negara mencakup kondisi jasmani dan rohani yang sehat serta kecakapan intelektual/keahlian untuk berkontribusi bagi negara."
-      },
-      {
-        id: 10,
-        aspect: "Etika Publik",
-        stem: "Seorang pegawai pengadaan barang/jasa di kementerian menolak gratifikasi dari vendor yang ingin memenangkan tender proyek infrastruktur strategis. Kaitan tindakan ini dengan bela negara adalah...",
-        options: [
-          "Menjaga ketahanan ekonomi dan kredibilitas negara dari kebocoran anggaran publik.",
-          "Menunjukkan sikap antipati terhadap pelaku usaha dalam negeri.",
-          "Mengurangi kecepatan penyerapan anggaran pembangunan tahun berjalan.",
-          "Memindahkan tanggung jawab pengawasan kepada auditor eksternal sepenuhnya.",
-          "Membatasi persaingan sehat antarpenyedia jasa konstruksi."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Menolak korupsi dan gratifikasi melindungi keuangan negara, yang merupakan fondasi penting ketahanan nasional."
-      },
-      {
-        id: 11,
-        aspect: "Nilai Dasar",
-        stem: "Pancasila sebagai ideologi negara menjadi rujukan nilai bela negara. Manakah contoh sikap yang keliru jika dikaitkan dengan 'setia pada Pancasila sebagai ideologi negara'?",
-        options: [
-          "Menyelesaikan sengketa warga melalui mediasi dan musyawarah yang adil.",
-          "Menolak praktik diskriminasi layanan publik berdasarkan latar belakang suku.",
-          "Memaksakan tafsir tunggal keyakinan kepada seluruh warga di lingkungan RT.",
-          "Mengembangkan produk inovasi yang tetap menghormati hak asasi manusia.",
-          "Menjaga kerukunan antarumat beragama saat perayaan hari besar."
-        ],
-        answer: 2,
-        explanation: "<strong>Mengapa C benar:</strong> Soal menanyakan sikap yang <em>keliru</em>. Memaksakan tafsir tunggal bertentangan dengan nilai Pancasila (keadilan, kemanusiaan, dan persatuan dalam keberagaman)."
-      },
-      {
-        id: 12,
-        aspect: "Ketahanan Ekonomi",
-        stem: "Ketika harga bahan baku impor melonjak, sebuah asosiasi perajin tenun daerah berinovasi menggunakan pewarna alami lokal dan memperluas pemasaran daring tanpa menurunkan kualitas produk. Dampak bela negara dari langkah ini adalah...",
-        options: [
-          "Menghapus kebutuhan ekspor produk kreatif nasional ke pasar global.",
-          "Memperkuat kemandirian ekonomi dan daya saing produk dalam negeri di tengah guncangan global.",
-          "Menurunkan standar mutu demi menekan biaya produksi serendah mungkin.",
-          "Mengalihkan seluruh fungsi pembinaan UMKM kepada pemerintah pusat.",
-          "Mengurangi penyerapan tenaga kerja lokal di sentra kerajinan."
-        ],
-        answer: 1,
-        explanation: "<strong>Mengapa B benar:</strong> Kemandirian ekonomi dan pelestarian karya lokal memperkuat ketahanan nasional di sektor ekonomi."
-      },
-      {
-        id: 13,
-        aspect: "Kesiapsiagaan",
-        stem: "Sebuah sekolah di zona rawan gempa rutin mengadakan simulasi evakuasi, menyiapkan jalur keluar yang jelas, serta mendata siswa berkebutuhan khusus agar mendapat pendampingan. Praktik ini mencerminkan bela negara karena...",
-        options: [
-          "Membangun budaya tangguh bencana sebagai bagian dari perlindungan warga negara.",
-          "Menggantikan peran BPBD dalam menetapkan status darurat daerah.",
-          "Mengurangi jam pelajaran akademik secara permanen demi kegiatan lapangan.",
-          "Membatasi partisipasi orang tua dalam perencanaan keselamatan sekolah.",
-          "Menjadikan kesiapsiagaan hanya sebagai formalitas akreditasi."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Kesiapsiagaan menghadapi bencana melindungi keselamatan jiwa warga dan memperkuat ketahanan sosial."
-      },
-      {
-        id: 14,
-        aspect: "Perbatasan & Kedaulatan",
-        stem: "Di wilayah perbatasan darat maupun laut, keberadaan pos lintas batas yang terpadu, layanan kesehatan yang layak, serta akses pasar bagi warga sekitar berfungsi sebagai...",
-        options: [
-          "Simbol seremonial kedaulatan tanpa pengaruh terhadap perilaku ekonomi warga.",
-          "Instrumen penguatan kehadiran negara agar warga perbatasan merasa terlindungi dan berdaya.",
-          "Alat pembatas interaksi sosial budaya dengan masyarakat di wilayah tetangga.",
-          "Pengganti patroli keamanan maritim dan udara oleh aparat berwenang.",
-          "Proyek jangka pendek yang hanya dibutuhkan saat musim pemilu."
-        ],
-        answer: 1,
-        explanation: "<strong>Mengapa B benar:</strong> Kehadiran negara lewat pelayanan publik dan kesejahteraan di beranda depan memperkuat loyalitas serta kedaulatan wilayah."
-      },
-      {
-        id: 15,
-        aspect: "Sadar Berbangsa",
-        stem: "Mahasiswa perantauan aktif mengikuti pemilu sesuai ketentuan, membayar pajak penghasilan dari pekerjaan paruh waktunya, dan ikut menjaga kebersihan lingkungan kos. Unsur bela negara yang paling tepat tercermin dari ketiganya adalah...",
-        options: [
-          "Kesadaran berbangsa dan bernegara melalui pemenuhan hak serta kewajiban warga negara.",
-          "Rela berkorban secara fisik di garis depan pertahanan.",
-          "Pengabdian melalui jalur pendidikan kedinasan pertahanan.",
-          "Penolakan terhadap seluruh bentuk interaksi lintas budaya.",
-          "Pengutamaan kepentingan organisasi daerah asal di atas aturan kampus."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Partisipasi demokratis, kepatuhan pajak, dan ketertiban sosial adalah wujud konkret kesadaran berbangsa dan bernegara."
-      },
-      {
-        id: 16,
-        aspect: "Bela Negara Nonfisik",
-        stem: "Seorang peneliti pertanian mengembangkan varietas padi tahan salinitas untuk membantu petani di lahan pesisir yang terdampak perubahan iklim. Dalam perspektif bela negara, inovasi ini paling erat kaitannya dengan...",
-        options: [
-          "Ketahanan pangan sebagai pilar penting ketahanan nasional.",
-          "Pengalihan fungsi lahan pertanian menjadi kawasan industri tertutup.",
-          "Ketergantungan penuh pada benih impor bersertifikat luar negeri.",
-          "Penurunan peran penyuluh pertanian di tingkat desa.",
-          "Pengurangan diversifikasi pangan lokal masyarakat."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Riset yang memperkuat kedaulatan dan ketahanan pangan merupakan kontribusi strategis dalam bela negara nonfisik."
-      },
-      {
-        id: 17,
-        aspect: "Toleransi & Persatuan",
-        stem: "Saat terjadi konflik sosial akibat isu provokatif di sebuah kota, tokoh lintas agama dan pemuda setempat menggelar dialog damai serta mengawal distribusi bantuan logistik secara terbuka. Tindakan ini berperan menjaga bela negara karena...",
-        options: [
-          "Meredam disintegrasi sosial dan memulihkan kohesi masyarakat tanpa menunggu eskalasi lebih luas.",
-          "Mengambil alih kewenangan penyidikan tindak pidana dari aparat penegak hukum.",
-          "Menutup ruang pemberitaan media massa mengenai peristiwa tersebut.",
-          "Menuntut ganti rugi materiil kepada kelompok warga tertentu secara sepihak.",
-          "Membentuk zona eksklusif bagi tiap kelompok agar tidak berpapasan."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Menjaga kohesi sosial dan mencegah konflik horizontal adalah bagian penting pertahanan nirmiliter."
-      },
-      {
-        id: 18,
-        aspect: "Hukum & Konstitusi",
-        stem: "Seorang pengemudi angkutan umum tetap mematuhi rambu lalu lintas dan batas kecepatan meskipun jalanan sedang sepi pada malam hari. Kaitan perilaku sederhana ini dengan bela negara adalah...",
-        options: [
-          "Membiasakan disiplin hukum sebagai fondasi ketertiban dan keselamatan bersama.",
-          "Menunjukkan ketidakpedulian terhadap efisiensi waktu perjalanan.",
-          "Hanya relevan bagi petugas pengatur lalu lintas di persimpangan.",
-          "Menggantikan kebutuhan rambu dan marka jalan di kawasan perkotaan.",
-          "Menjadi syarat administratif untuk memperpanjang masa berlaku KTP."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Disiplin mematuhi hukum dalam keseharian membangun budaya tertib yang menopang stabilitas negara."
-      },
-      {
-        id: 19,
-        aspect: "Diplomasi & Budaya",
-        stem: "Komunitas seni dan akademisi Indonesia memperkenalkan musik tradisional, bahasa, serta kuliner nusantara melalui pertukaran budaya internasional dengan tetap menjaga keaslian sumbernya. Nilai bela negara yang menonjol adalah...",
-        options: [
-          "Memperkuat diplomasi lunak (soft power) dan kebanggaan identitas bangsa di kancah global.",
-          "Mengganti identitas nasional dengan tren budaya populer luar negeri.",
-          "Membatasi akses generasi muda terhadap karya seni daerah sendiri.",
-          "Menjadikan budaya hanya sebagai komoditas tanpa pelindungan hak cipta.",
-          "Menghapuskan peran kedutaan besar dalam promosi budaya."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Diplomasi budaya yang berakar pada identitas asli memperkuat posisi tawar dan citra positif bangsa."
-      },
-      {
-        id: 20,
-        aspect: "Ancaman Siber",
-        stem: "Instansi layanan publik menerapkan autentikasi ganda, pencadangan data terenkripsi, dan pelatihan keamanan siber berkala bagi pegawainya. Langkah ini mencerminkan bela negara di ranah...",
-        options: [
-          "Pertahanan siber dan perlindungan infrastruktur informasi vital negara.",
-          "Pertahanan fisik konvensional di wilayah perbatasan.",
-          "Peningkatan anggaran seremonial tanpa dampak operasional.",
-          "Penghapusan layanan digital demi menghindari risiko teknis.",
-          "Pengalihan tanggung jawab privasi data kepada pengguna akhir."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Perlindungan data dan layanan publik digital merupakan bagian krusial bela negara di era transformasi digital."
-      },
-      {
-        id: 21,
-        aspect: "Pendidikan Karakter",
-        stem: "Dalam pembelajaran PPKn, guru menugaskan siswa meneliti kasus pelanggaran hak anak di lingkungan sekitar lalu menyusun kampanye edukasi berbasis fakta. Pendekatan ini memperkuat bela negara karena...",
-        options: [
-          "Menumbuhkan kepekaan sosial, nalar kritis, dan tanggung jawab warga negara sejak dini.",
-          "Menggantikan fungsi lembaga perlindungan anak dalam menangani kasus.",
-          "Mendorong siswa menghakimi pihak tertentu di media sosial.",
-          "Membatasi pembahasan konstitusi hanya pada hafalan pasal.",
-          "Menghilangkan kerja sama kelompok dalam proses belajar."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Bela negara tumbuh melalui kesadaran kritis dan kepedulian nyata terhadap pemenuhan hak warga negara."
-      },
-      {
-        id: 22,
-        aspect: "Kedaulatan Sumber Daya",
-        stem: "Nelayan tradisional melaporkan praktik penangkapan ikan ilegal menggunakan alat tangkap merusak di zona konservasi kepada aparat pengawas kelautan. Peran nelayan tersebut dalam bela negara adalah...",
-        options: [
-          "Berpartisipasi aktif menjaga kelestarian sumber daya laut dan kedaulatan perairan nasional.",
-          "Melakukan tindakan main hakim sendiri terhadap kapal yang melintas.",
-          "Menghalangi seluruh aktivitas kapal riset resmi milik negara.",
-          "Mengalihkan kewenangan zonasi laut kepada asosiasi lokal.",
-          "Mengabaikan batas wilayah tangkap demi hasil jangka pendek."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Pelaporan pelanggaran secara sah mendukung penegakan hukum dan perlindungan sumber daya maritim."
-      },
-      {
-        id: 23,
-        aspect: "Keseimbangan Hak & Kewajiban",
-        stem: "Seorang warga menuntut perbaikan jalan rusak yang membahayakan keselamatan pengguna jalan, sambil tetap aktif mengikuti musyawarah RT dan membayar pajak daerah tepat waktu. Sikap ini menunjukkan...",
-        options: [
-          "Keseimbangan antara hak menuntut pelayanan publik dan kewajiban berpartisipasi serta berkontribusi.",
-          "Sikap oposisi destruktif yang menolak seluruh program pemerintah.",
-          "Ketergantungan penuh pada bantuan darurat tanpa kemandirian warga.",
-          "Pengabaian terhadap mekanisme resmi penyampaian aspirasi.",
-          "Pemisahan mutlak antara warga negara dan penyelenggara negara."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Warga negara yang matang menuntut hak secara konstitusional sekaligus menunaikan kewajibannya."
-      },
-      {
-        id: 24,
-        aspect: "Solidaritas Nasional",
-        stem: "Saat terjadi banjir bandang di provinsi lain, relawan medis, komunitas logistik, dan pelajar menggalang dana serta perlengkapan bayi secara terkoordinasi dengan posko resmi. Hal ini mencerminkan...",
-        options: [
-          "Solidaritas kebangsaan dan gotong royong lintas daerah yang memperkokoh persatuan.",
-          "Persaingan popularitas antar-komunitas di tengah situasi darurat.",
-          "Penumpukan bantuan tanpa memperhatikan kebutuhan riil di lokasi.",
-          "Pengambilalihan komando distribusi dari otoritas penanggulangan bencana.",
-          "Pembatasan bantuan hanya untuk daerah yang memiliki hubungan kekerabatan."
-        ],
-        answer: 0,
-        explanation: "<strong>Mengapa A benar:</strong> Solidaritas lintas daerah yang terkoordinasi memperkuat ketahanan sosial dan semangat bela negara."
-      },
-      {
-        id: 25,
-        aspect: "Evaluasi Komprehensif",
-        stem: "Manakah kesimpulan paling tepat mengenai hubungan antara bela negara dan profesionalisme aparatur sipil negara maupun warga negara pada umumnya?",
-        options: [
-          "Bela negara hanya relevan saat masa rekrutmen dan tidak memengaruhi etos kerja harian.",
-          "Profesionalisme yang berintegritas, berorientasi pelayanan publik, dan taat konstitusi merupakan wujud nyata bela negara.",
-          "Bela negara menuntut pengabaian prosedur administrasi demi mempercepat target.",
-          "Warga negara non-aparatur cukup menjalankan bela negara melalui simbolisme bendera.",
-          "Tanggung jawab bela negara sepenuhnya berada di luar ruang lingkup pekerjaan sehari-hari."
-        ],
-        answer: 1,
-        explanation: "<strong>Mengapa B benar:</strong> Profesionalisme yang berintegritas dan taat konstitusi adalah manifestasi paling konsisten dari bela negara dalam kehidupan modern."
-      }
-    ];
-
+    const STORAGE_KEY = 'seputar_ppkn_cat_twk_belanegara_v1';
     const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E'];
     const TOTAL_DURATION_SECONDS = 30 * 60;
     const POINTS_PER_CORRECT = 5;
     const PASSING_SCORE = 95;
 
-    let state = {
-      name: '',
-      currentIndex: 0,
-      answers: new Array(QUESTIONS.length).fill(null),
-      doubts: new Array(QUESTIONS.length).fill(false),
-      timeLeft: TOTAL_DURATION_SECONDS,
-      timerInterval: null
-    };
+    function escapeHtml(v = '') {
+      return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
 
-    const screenHome = document.getElementById('screenHome');
-    const screenExam = document.getElementById('screenExam');
-    const screenResult = document.getElementById('screenResult');
-    const inputName = document.getElementById('participantName');
-    const nameError = document.getElementById('nameError');
-    const displayParticipantName = document.getElementById('displayParticipantName');
-    const timerDisplay = document.getElementById('timerDisplay');
-    const questionNumberBadge = document.getElementById('questionNumberBadge');
-    const questionAspectBadge = document.getElementById('questionAspectBadge');
-    const answeredCounterText = document.getElementById('answeredCounterText');
-    const questionStem = document.getElementById('questionStem');
-    const optionsContainer = document.getElementById('optionsContainer');
-    const questionGrid = document.getElementById('questionGrid');
-    const btnPrev = document.getElementById('btnPrev');
-    const btnNext = document.getElementById('btnNext');
-    const btnDoubt = document.getElementById('btnDoubt');
-    const doubtIcon = document.getElementById('doubtIcon');
+    const QUESTIONS = [
+      { id: 1, aspect: 'Cinta Tanah Air', stem: 'Menjaga kelestarian hutan mangrove di pesisir desa agar tidak terabrasi merupakan wujud bela negara melalui...', options: ['Kepemilikan senjata', 'Pelestarian lingkungan hidup sebagai ruang hidup bangsa', 'Pembatasan akses warga', 'Penutupan pelabuhan', 'Pengalihan fungsi lahan'], answer: 1, explanation: 'Perlindungan ekosistem dan ruang hidup merupakan bagian nyata dari cinta tanah air.' },
+      { id: 2, aspect: 'Sadar Berbangsa & Bernegara', stem: 'Membayar pajak tepat waktu dan menggunakan layanan publik secara tertib mencerminkan...', options: ['Kepatuhan administratif semata', 'Kesadaran berbangsa dan bernegara yang menopang kapasitas negara', 'Kewajiban golongan tertentu', 'Pengurangan hak sipil', 'Formalitas tahunan'], answer: 1, explanation: 'Kewajiban konstitusional memperkuat kemandirian pembiayaan pembangunan.' },
+      { id: 3, aspect: 'Setia pada Pancasila', stem: 'Menolak paham ekstremisme yang memaksakan kehendak dengan kekerasan di lingkungan kampus menunjukkan...', options: ['Sikap apatis', 'Kesetiaan pada Pancasila sebagai ideologi negara', 'Penolakan terhadap kritik', 'Eksklusivisme kelompok', 'Netralitas pasif'], answer: 1, explanation: 'Bela negara nonfisik mencakup perlindungan nilai konstitusional dan demokrasi.' },
+      { id: 4, aspect: 'Rela Berkorban', stem: 'Relawan kesehatan bertugas di daerah terpencil selama masa krisis dengan mengorbankan kenyamanan pribadi. Nilai yang menonjol adalah...', options: ['Rela berkorban untuk kepentingan bangsa dan kemanusiaan', 'Pencarian popularitas', 'Kompetisi profesi', 'Penghindaran tugas rutin', 'Kewajiban komersial'], answer: 0, explanation: 'Rela berkorban berarti mendahulukan kepentingan bersama di atas kenyamanan pribadi.' },
+      { id: 5, aspect: 'Kemampuan Awal Bela Negara', stem: 'Menjaga kebugaran fisik, literasi digital, dan kesiapsiagaan bencana di keluarga merupakan bagian dari...', options: ['Tugas eksklusif TNI', 'Kemampuan awal bela negara secara fisik dan mental', 'Kegiatan seremonial sekolah', 'Kebijakan darurat militer', 'Pengganti hukum'], answer: 1, explanation: 'Kemampuan awal bela negara mencakup kesehatan jasmani, rohani, dan kecakapan adaptif.' },
+      { id: 6, aspect: 'Dasar Hukum', stem: 'Hak dan kewajiban setiap warga negara untuk ikut serta dalam usaha pertahanan dan keamanan negara diatur dalam...', options: ['Pasal 27 ayat (3) dan Pasal 30 ayat (1) UUD NRI 1945', 'Pasal 18 ayat (1)', 'Pasal 23A', 'Pasal 34 ayat (2)', 'Pasal 36'], answer: 0, explanation: 'Pasal 27 ayat (3) menegaskan hak dan kewajiban bela negara; Pasal 30 mengatur hankamrata.' },
+      { id: 7, aspect: 'Sishankamrata', stem: 'Sistem pertahanan dan keamanan rakyat semesta menempatkan TNI sebagai...', options: ['Komponen pendukung', 'Komponen utama', 'Komponen cadangan', 'Lembaga sipil', 'Pengawas anggaran'], answer: 1, explanation: 'Dalam sistem pertahanan negara, TNI menjadi komponen utama yang didukung komponen cadangan dan pendukung.' },
+      { id: 8, aspect: 'Komponen Cadangan', stem: 'Keikutsertaan warga negara dalam Komponen Cadangan (Komcad) bersifat...', options: ['Paksaan tanpa seleksi', 'Sukarela setelah memenuhi syarat dan pelatihan', 'Khusus pejabat daerah', 'Menggantikan status PNS', 'Hanya untuk usia pensiun'], answer: 1, explanation: 'Komcad dibentuk secara sukarela untuk memperkuat komponen utama saat dibutuhkan.' },
+      { id: 9, aspect: 'Ancaman Nonmiliter', stem: 'Serangan siber terhadap infrastruktur data publik dan maraknya disinformasi termasuk kategori...', options: ['Ancaman militer bersenjata', 'Ancaman nonmiliter/hibrida yang perlu dihadapi dengan ketahanan siber & literasi', 'Pelanggaran lalu lintas', 'Sengketa perdata biasa', 'Masalah internal swasta'], answer: 1, explanation: 'Ancaman kontemporer banyak hadir di ranah informasi, ekonomi, dan teknologi.' },
+      { id: 10, aspect: 'Bela Negara di Ruang Digital', stem: 'Sebagai kreator atau pengguna media sosial, tindakan bela negara paling relevan saat terjadi krisis adalah...', options: ['Menyebarkan ulang kabar belum terverifikasi', 'Memverifikasi fakta, meredam provokasi, dan membagikan informasi resmi', 'Memblokir semua kanal berita', 'Menyerang akun berbeda pendapat', 'Mengabaikan dampak sosial'], answer: 1, explanation: 'Ketahanan informasi menjaga stabilitas sosial dan kepercayaan publik.' },
+      { id: 11, aspect: 'Ekonomi & Kemandirian', stem: 'Membangun rantai pasok pangan lokal dan mengurangi ketergantungan impor komoditas strategis mendukung...', options: ['Proteksionisme ilegal', 'Ketahanan nasional di bidang ekonomi', 'Monopoli daerah', 'Penurunan standar mutu', 'Isolasi perdagangan'], answer: 1, explanation: 'Kemandirian pangan dan energi memperkuat daya tahan negara.' },
+      { id: 12, aspect: 'Profesi & Pengabdian', stem: 'Guru yang mengajar dengan penuh dedikasi di wilayah 3T menunjukkan bahwa bela negara...', options: ['Hanya relevan saat perang', 'Dapat diwujudkan melalui pengabdian profesi secara jujur dan berkualitas', 'Menuntut fasilitas mewah', 'Terbatas pada aparat keamanan', 'Bersifat insidental'], answer: 1, explanation: 'Setiap profesi memiliki ruang kontribusi strategis bagi kemajuan bangsa.' },
+      { id: 13, aspect: 'Penegakan Hukum', stem: 'Menolak praktik suap saat mengurus perizinan usaha merupakan bentuk bela negara karena...', options: ['Memperlambat birokrasi', 'Menjaga kedaulatan hukum dan keadilan ekonomi', 'Mengurangi pendapatan daerah', 'Menghindari pajak', 'Membatasi investasi'], answer: 1, explanation: 'Integritas hukum melindungi negara dari pelemahan tata kelola.' },
+      { id: 14, aspect: 'Mitigasi Bencana', stem: 'Warga aktif mengikuti simulasi evakuasi dan membentuk posko tanggap darurat bersama BPBD. Sikap ini mencerminkan...', options: ['Ketergantungan penuh pada pusat', 'Kesiapsiagaan dan solidaritas bela negara', 'Pengabaian tata ruang', 'Komersialisasi bantuan', 'Eksklusivitas warga'], answer: 1, explanation: 'Ketangguhan komunitas mempercepat pemulihan pascabencana.' },
+      { id: 15, aspect: 'Budaya & Identitas', stem: 'Mendokumentasikan dan mengajarkan aksara atau kearifan lokal kepada generasi muda berperan dalam...', options: ['Menghambat modernisasi', 'Menjaga ketahanan sosiokultural bangsa', 'Memecah persatuan nasional', 'Menutup akses global', 'Menyeragamkan bahasa'], answer: 1, explanation: 'Pelestarian budaya memperkuat akar identitas di tengah arus globalisasi.' },
+      { id: 16, aspect: 'Rela Berkorban', stem: 'Dalam kerja bakti membersihkan drainase menjelang musim hujan, warga yang sibuk memilih...', options: ['Absen tanpa kabar', 'Menyumbang logistik/konsumsi atau menjadwalkan kontribusi pengganti yang nyata', 'Mengkritik panitia di media sosial', 'Menutup akses jalan', 'Menunggu petugas saja'], answer: 1, explanation: 'Kontribusi dapat disesuaikan dengan kapasitas selama tetap mendukung tujuan bersama.' },
+      { id: 17, aspect: 'Konsep Konstitusional', stem: 'Makna frasa "wajib" dalam kewajiban bela negara bagi warga negara adalah...', options: ['Wajib angkat senjata bagi semua orang tanpa kecuali', 'Kewajiban moral, hukum, dan partisipasi sesuai peran serta ketentuan perundang-undangan', 'Wajib menjadi anggota partai', 'Wajib meninggalkan pekerjaan sipil', 'Wajib membayar denda tahunan'], answer: 1, explanation: 'Bela negara mencakup spektrum luas sesuai kapasitas dan aturan hukum yang berlaku.' },
+      { id: 18, aspect: 'Keamanan Perbatasan', stem: 'Pembangunan pos lintas batas yang terpadu dengan layanan ekonomi warga perbatasan bertujuan...', options: ['Mempersulit mobilitas sah', 'Memperkuat kedaulatan sekaligus kesejahteraan di beranda negara', 'Mengurangi pengawasan', 'Mengalihkan aset negara', 'Menutup perdagangan'], answer: 1, explanation: 'Kesejahteraan warga perbatasan adalah benteng sosial kedaulatan wilayah.' },
+      { id: 19, aspect: 'Etika Demokrasi', stem: 'Mengawal proses pemilu secara damai dan melaporkan pelanggaran lewat jalur resmi mencerminkan...', options: ['Ketidakpercayaan pada negara', 'Partisipasi bela negara dalam menjaga legitimasi demokrasi', 'Politik praktis', 'Intimidasi pemilih', 'Boikot konstitusi'], answer: 1, explanation: 'Demokrasi yang sehat memperkuat stabilitas politik nasional.' },
+      { id: 20, aspect: 'Kesehatan Masyarakat', stem: 'Ikut serta dalam kampanye vaksinasi dan sanitasi lingkungan secara berbasis bukti ilmiah mendukung...', options: ['Ketahanan sumber daya manusia bangsa', 'Pembatasan hak individu', 'Komersialisasi obat', 'Pengabaian privasi', 'Diskriminasi sosial'], answer: 0, explanation: 'Kesehatan publik menentukan produktivitas dan daya tahan negara.' },
+      { id: 21, aspect: 'Inovasi & Riset', stem: 'Peneliti mengembangkan teknologi hemat energi berbasis potensi lokal. Dalam kerangka bela negara, hal ini berarti...', options: ['Mengurangi relevansi industri', 'Meningkatkan kemandirian teknologi dan daya saing strategis', 'Menghindari standar keamanan', 'Menutup kolaborasi ilmiah', 'Mengabaikan pasar'], answer: 1, explanation: 'Penguasaan iptek menopang kedaulatan di era modern.' },
+      { id: 22, aspect: 'Toleransi Sosial', stem: 'Mencegah konflik antarkelompok pemuda lewat dialog dan kegiatan olahraga bersama menunjukkan...', options: ['Pengabaian masalah hukum', 'Penguatan kohesi sosial sebagai fondasi ketahanan nasional', 'Kompromi atas pelanggaran', 'Penyeragaman paksa', 'Pembatasan ruang publik'], answer: 1, explanation: 'Kohesi sosial yang kuat menekan kerentanan konflik horizontal.' },
+      { id: 23, aspect: 'Anti-Hoaks & Separatisme', stem: 'Upaya paling efektif menangkal narasi yang merongrong keutuhan NKRI di kalangan pelajar adalah...', options: ['Pelarangan diskusi', 'Pendidikan kewarganegaraan kritis, literasi sejarah, dan keteladanan', 'Sanksi tanpa penjelasan', 'Penutupan perpustakaan', 'Doktrin hafalan kosong'], answer: 1, explanation: 'Pemahaman substantif lebih tahan uji dibanding sekadar larangan.' },
+      { id: 24, aspect: 'Pengelolaan Sumber Daya', stem: 'Menolak penambangan ilegal yang merusak daerah aliran sungai mencerminkan...', options: ['Penghambatan investasi sah', 'Perlindungan kedaulatan ekologis dan keselamatan warga', 'Kepentingan kelompok tertentu', 'Pengabaian aturan daerah', 'Penurunan PAD jangka panjang'], answer: 1, explanation: 'Keberlanjutan lingkungan menjadi prasyarat keselamatan generasi mendatang.' },
+      { id: 25, aspect: 'Kesimpulan Nilai', stem: 'Perbedaan utama bela negara fisik dan nonfisik terletak pada...', options: ['Nilai tujuannya yang bertentangan', 'Bentuk perwujudannya—pertahanan bersenjata vs pengabdian profesi, hukum, sosial, dan budaya', 'Status kewarganegaraan pelakunya', 'Keberadaan dasar hukumnya', 'Tingkat kepentingannya'], answer: 1, explanation: 'Keduanya saling melengkapi dalam menjaga keutuhan dan kemajuan NKRI.' }
+    ];
 
-    const customModal = document.getElementById('customModal');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalMessage = document.getElementById('modalMessage');
-    const modalActions = document.getElementById('modalActions');
+    let state = { name: '', currentIndex: 0, answers: Array(25).fill(null), doubts: Array(25).fill(false), timeLeft: TOTAL_DURATION_SECONDS, timerInterval: null };
+    const $ = id => document.getElementById(id);
+    const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ name: state.name, currentIndex: state.currentIndex, answers: state.answers, doubts: state.doubts, timeLeft: state.timeLeft })); } catch (_) {}
+    }
+    function clearSavedState() { try { localStorage.removeItem(STORAGE_KEY); } catch (_) {} }
 
     function showModal(title, message, buttons) {
-      modalTitle.textContent = title;
-      modalMessage.textContent = message;
-      modalActions.innerHTML = '';
-      buttons.forEach(btn => {
-        const el = document.createElement('button');
-        el.type = 'button';
-        el.textContent = btn.label;
-        el.className = btn.className;
-        el.addEventListener('click', () => {
-          closeModal();
-          if (btn.onClick) btn.onClick();
-        });
-        modalActions.appendChild(el);
+      $('modalTitle').textContent = title; $('modalMessage').textContent = message; $('modalActions').innerHTML = '';
+      buttons.forEach(b => {
+        const el = document.createElement('button'); el.type = 'button'; el.textContent = b.label; el.className = b.className;
+        el.addEventListener('click', () => { $('customModal').classList.add('hidden'); $('customModal').classList.remove('flex'); if (b.onClick) b.onClick(); });
+        $('modalActions').appendChild(el);
       });
-      customModal.classList.remove('hidden');
-      customModal.classList.add('flex');
-    }
-
-    function closeModal() {
-      customModal.classList.add('hidden');
-      customModal.classList.remove('flex');
-    }
-
-    function formatTime(seconds) {
-      const m = Math.floor(seconds / 60);
-      const s = seconds % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      $('customModal').classList.remove('hidden'); $('customModal').classList.add('flex');
     }
 
     function startTimer() {
       clearInterval(state.timerInterval);
-      timerDisplay.textContent = formatTime(state.timeLeft);
+      $('timerDisplay').textContent = fmt(state.timeLeft);
       state.timerInterval = setInterval(() => {
-        state.timeLeft--;
-        timerDisplay.textContent = formatTime(Math.max(0, state.timeLeft));
-
-        if (state.timeLeft <= 300) {
-          timerDisplay.classList.add('text-red-400');
-        } else {
-          timerDisplay.classList.remove('text-red-400');
-        }
-
-        if (state.timeLeft <= 0) {
-          clearInterval(state.timerInterval);
-          finishExam(true);
-        }
+        state.timeLeft = Math.max(0, state.timeLeft - 1);
+        $('timerDisplay').textContent = fmt(state.timeLeft);
+        saveState();
+        if (state.timeLeft <= 0) { clearInterval(state.timerInterval); finishExam(true); }
       }, 1000);
-    }
-
-    function renderGrid() {
-      questionGrid.innerHTML = '';
-      QUESTIONS.forEach((_, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = idx + 1;
-
-        const isCurrent = idx === state.currentIndex;
-        const isAnswered = state.answers[idx] !== null;
-        const isDoubt = state.doubts[idx];
-
-        let classes = 'h-10 rounded-lg font-bold text-sm transition cursor-pointer flex items-center justify-center ';
-        if (isDoubt) {
-          classes += 'bg-[#D4AF37] text-[#0F2B5B] border border-[#B28F20] ';
-        } else if (isAnswered) {
-          classes += 'bg-[#0F2B5B] text-white border border-[#0F2B5B] ';
-        } else {
-          classes += 'bg-slate-100 text-slate-600 border border-slate-300 hover:bg-slate-200 ';
-        }
-        if (isCurrent) {
-          classes += 'ring-2 ring-offset-2 ring-[#0F2B5B] scale-105 ';
-        }
-
-        btn.className = classes;
-        btn.addEventListener('click', () => {
-          state.currentIndex = idx;
-          renderQuestion();
-        });
-        questionGrid.appendChild(btn);
-      });
     }
 
     function renderQuestion() {
       const q = QUESTIONS[state.currentIndex];
-      const answeredCount = state.answers.filter(a => a !== null).length;
-
-      questionNumberBadge.textContent = `Soal ${state.currentIndex + 1} dari ${QUESTIONS.length}`;
-      questionAspectBadge.textContent = q.aspect;
-      answeredCounterText.textContent = `Terjawab: ${answeredCount}/${QUESTIONS.length}`;
-      questionStem.textContent = `${state.currentIndex + 1}. ${q.stem}`;
-
-      doubtIcon.className = state.doubts[state.currentIndex]
-        ? 'w-3 h-3 rounded-sm bg-[#B28F20] border border-[#B28F20] inline-block'
-        : 'w-3 h-3 rounded-sm border border-[#B28F20] inline-block';
-
-      optionsContainer.innerHTML = '';
+      $('questionNumberBadge').textContent = `Soal ${state.currentIndex + 1} dari 25`;
+      $('questionAspectBadge').textContent = q.aspect;
+      $('answeredCounterText').textContent = `Terjawab: ${state.answers.filter(a => a !== null).length}/25`;
+      $('questionStem').textContent = `${state.currentIndex + 1}. ${q.stem}`;
+      $('doubtIcon').className = state.doubts[state.currentIndex] ? 'w-3 h-3 rounded-sm bg-[#B28F20] border border-[#B28F20] inline-block' : 'w-3 h-3 rounded-sm border border-[#B28F20] inline-block';
+      $('optionsContainer').innerHTML = '';
       q.options.forEach((optText, optIdx) => {
-        const isSelected = state.answers[state.currentIndex] === optIdx;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `option-card w-full text-left p-4 rounded-xl border-2 flex items-start gap-3.5 cursor-pointer ${
-          isSelected
-            ? 'border-[#0F2B5B] bg-[#0F2B5B]/5 shadow-sm'
-            : 'border-slate-200 bg-white hover:border-[#D4AF37] hover:bg-slate-50'
-        }`;
-
-        btn.innerHTML = `
-          <span class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center font-extrabold text-sm ${
-            isSelected
-              ? 'bg-[#0F2B5B] text-[#F0D57A]'
-              : 'bg-slate-100 text-slate-700 border border-slate-300'
-          }">${OPTION_LABELS[optIdx]}</span>
-          <span class="text-sm sm:text-base text-slate-800 leading-relaxed pt-0.5">${optText}</span>
-        `;
-
-        btn.addEventListener('click', () => {
-          state.answers[state.currentIndex] = optIdx;
-          renderQuestion();
-        });
-        optionsContainer.appendChild(btn);
+        const sel = state.answers[state.currentIndex] === optIdx;
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = `option-card w-full text-left p-4 rounded-xl border-2 flex items-start gap-3.5 cursor-pointer ${sel ? 'border-[#0F2B5B] bg-[#0F2B5B]/5' : 'border-slate-200 bg-white'}`;
+        btn.innerHTML = `<span class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center font-extrabold text-sm ${sel ? 'bg-[#0F2B5B] text-[#F0D57A]' : 'bg-slate-100'}">${OPTION_LABELS[optIdx]}</span><span class="text-sm sm:text-base">${escapeHtml(optText)}</span>`;
+        btn.addEventListener('click', () => { state.answers[state.currentIndex] = optIdx; saveState(); renderQuestion(); });
+        $('optionsContainer').appendChild(btn);
       });
-
-      btnPrev.disabled = state.currentIndex === 0;
-      btnNext.classList.toggle('hidden', state.currentIndex === QUESTIONS.length - 1);
-      renderGrid();
-    }
-
-    function confirmFinish() {
-      const emptyCount = state.answers.filter(a => a === null).length;
-      const doubtCount = state.doubts.filter(Boolean).length;
-      let msg = 'Apakah Anda yakin ingin mengakhiri simulasi dan melihat skor akhir?';
-      if (emptyCount > 0 || doubtCount > 0) {
-        msg = `Masih terdapat ${emptyCount} soal belum dijawab dan ${doubtCount} soal ditandai ragu-ragu. Yakin ingin menyelesaikan ujian sekarang?`;
-      }
-
-      showModal('Selesaikan Ujian', msg, [
-        {
-          label: 'Batal',
-          className: 'px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-100 cursor-pointer'
-        },
-        {
-          label: 'Ya, Selesai',
-          className: 'px-4 py-2 rounded-lg bg-[#0F2B5B] text-white text-sm font-bold hover:bg-[#1B3F7C] cursor-pointer',
-          onClick: () => finishExam(false)
-        }
-      ]);
+      $('btnPrev').disabled = state.currentIndex === 0;
+      $('btnNext').classList.toggle('hidden', state.currentIndex === 24);
+      $('questionGrid').innerHTML = '';
+      QUESTIONS.forEach((_, idx) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = idx + 1;
+        b.className = `h-10 rounded-lg font-bold text-sm ${state.doubts[idx] ? 'bg-[#D4AF37] text-[#0F2B5B]' : state.answers[idx] !== null ? 'bg-[#0F2B5B] text-white' : 'bg-slate-100 text-slate-600'} ${idx === state.currentIndex ? 'ring-2 ring-[#0F2B5B]' : ''}`;
+        b.addEventListener('click', () => { state.currentIndex = idx; saveState(); renderQuestion(); });
+        $('questionGrid').appendChild(b);
+      });
     }
 
     function finishExam(isAuto = false) {
-      clearInterval(state.timerInterval);
-
-      let correct = 0;
-      let wrong = 0;
-      let empty = 0;
-
+      clearInterval(state.timerInterval); clearSavedState();
+      let correct = 0, wrong = 0, empty = 0;
+      $('reviewContainer').innerHTML = '';
       QUESTIONS.forEach((q, idx) => {
-        const userAns = state.answers[idx];
-        if (userAns === null) empty++;
-        else if (userAns === q.answer) correct++;
-        else wrong++;
+        const u = state.answers[idx]; const ok = u === q.answer;
+        if (u === null) empty++; else if (ok) correct++; else wrong++;
+        const card = document.createElement('div'); card.className = 'bg-white rounded-2xl border border-slate-200 p-5 space-y-2';
+        card.innerHTML = `<div class="flex justify-between font-bold text-sm"><span>Soal ${idx + 1} (${escapeHtml(q.aspect)})</span><span class="${ok ? 'text-emerald-700' : 'text-red-700'}">${u === null ? 'KOSONG' : ok ? 'BENAR (+5)' : 'SALAH (0)'}</span></div><p class="text-sm">${escapeHtml(q.stem)}</p><p class="text-xs text-slate-600">Jawaban: ${u === null ? 'Kosong' : OPTION_LABELS[u] + '. ' + escapeHtml(q.options[u])} | Kunci: <strong>${OPTION_LABELS[q.answer]}. ${escapeHtml(q.options[q.answer])}</strong></p><p class="text-xs bg-amber-50 p-3 rounded-lg border-l-4 border-[#D4AF37]">${escapeHtml(q.explanation)}</p>`;
+        $('reviewContainer').appendChild(card);
       });
-
       const score = correct * POINTS_PER_CORRECT;
-      const percent = Math.round((correct / QUESTIONS.length) * 100);
-      const isPassed = score >= PASSING_SCORE;
-
-      document.getElementById('resultName').textContent = state.name;
-      document.getElementById('resultScore').textContent = score;
-      document.getElementById('resultPercent').textContent = `${percent}% Benar (${correct} dari ${QUESTIONS.length})`;
-      document.getElementById('countCorrect').textContent = correct;
-      document.getElementById('countWrong').textContent = wrong;
-      document.getElementById('countEmpty').textContent = empty;
-
-      const statusBadge = document.getElementById('resultStatusBadge');
-      if (isPassed) {
-        statusBadge.textContent = 'LULUS AMBANG BATAS';
-        statusBadge.className = 'inline-block px-5 py-2 rounded-full text-sm font-extrabold uppercase tracking-wider bg-emerald-500 text-white shadow';
-      } else {
-        statusBadge.textContent = 'BELUM LULUS';
-        statusBadge.className = 'inline-block px-5 py-2 rounded-full text-sm font-extrabold uppercase tracking-wider bg-red-500 text-white shadow';
-      }
-
-      const reviewContainer = document.getElementById('reviewContainer');
-      reviewContainer.innerHTML = '';
-
-      QUESTIONS.forEach((q, idx) => {
-        const userAns = state.answers[idx];
-        const isCorrect = userAns === q.answer;
-        const isEmpty = userAns === null;
-
-        let badgeClass = 'bg-slate-200 text-slate-700';
-        let badgeText = 'KOSONG';
-        if (!isEmpty) {
-          badgeClass = isCorrect ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-red-100 text-red-800 border border-red-300';
-          badgeText = isCorrect ? 'BENAR (+5)' : 'SALAH (0)';
-        }
-
-        const userAnsText = isEmpty ? '<span class="italic text-slate-500">Tidak dijawab</span>' : `<strong>${OPTION_LABELS[userAns]}.</strong> ${q.options[userAns]}`;
-        const keyAnsText = `<strong>${OPTION_LABELS[q.answer]}.</strong> ${q.options[q.answer]}`;
-
-        const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden';
-        card.innerHTML = `
-          <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-[#0F2B5B] text-sm">Soal ${idx + 1}</span>
-              <span class="text-[11px] font-semibold text-[#8A6D12] bg-[#D4AF37]/20 px-2.5 py-0.5 rounded-full">${q.aspect}</span>
-            </div>
-            <span class="px-3 py-0.5 rounded-full text-xs font-extrabold ${badgeClass}">${badgeText}</span>
-          </div>
-          <div class="p-5 space-y-4">
-            <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed text-justify">${q.stem}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-              <div class="p-3 rounded-xl border ${isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-red-50/60 border-red-200'}">
-                <p class="font-bold text-slate-500 uppercase text-[10px] mb-1">Jawaban Anda</p>
-                <p class="text-slate-800">${userAnsText}</p>
-              </div>
-              <div class="p-3 rounded-xl border bg-[#0F2B5B]/5 border-[#0F2B5B]/20">
-                <p class="font-bold text-[#0F2B5B] uppercase text-[10px] mb-1">Kunci Jawaban Benar</p>
-                <p class="text-slate-900">${keyAnsText}</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-xl bg-amber-50/70 border-l-4 border-[#D4AF37] text-xs sm:text-sm text-slate-700 leading-relaxed text-justify">
-              ${q.explanation}
-            </div>
-          </div>
-        `;
-        reviewContainer.appendChild(card);
-      });
-
-      screenExam.classList.add('hidden');
-      screenResult.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      if (isAuto) {
-        showModal('Waktu Habis', 'Durasi ujian 30 menit telah berakhir. Jawaban Anda otomatis dikumpulkan dan dinilai.', [
-          {
-            label: 'Lihat Hasil',
-            className: 'px-4 py-2 rounded-lg bg-[#0F2B5B] text-white text-sm font-bold hover:bg-[#1B3F7C] cursor-pointer'
-          }
-        ]);
-      }
+      $('resultName').textContent = state.name; $('resultScore').textContent = score;
+      $('resultPercent').textContent = `${Math.round((correct / 25) * 100)}% Benar (${correct}/25)`;
+      $('countCorrect').textContent = correct; $('countWrong').textContent = wrong; $('countEmpty').textContent = empty;
+      const badge = $('resultStatusBadge'); badge.textContent = score >= PASSING_SCORE ? 'LULUS AMBANG BATAS' : 'BELUM LULUS';
+      badge.className = `inline-block mt-4 px-5 py-2 rounded-full text-sm font-extrabold uppercase text-white ${score >= PASSING_SCORE ? 'bg-emerald-500' : 'bg-red-500'}`;
+      $('screenExam').classList.add('hidden'); $('screenResult').classList.remove('hidden');
+      if (isAuto) showModal('Waktu Habis', 'Jawaban otomatis dikumpulkan.', [{ label: 'Lihat Hasil', className: 'px-4 py-2 rounded-lg bg-[#0F2B5B] text-white text-sm font-bold' }]);
     }
 
-    document.getElementById('btnStart').addEventListener('click', () => {
-      const nameVal = inputName.value.trim();
-      if (!nameVal) {
-        nameError.classList.remove('hidden');
-        inputName.focus();
-        return;
+    function enterExam() {
+      $('displayParticipantName').textContent = state.name;
+      $('screenHome').classList.add('hidden'); $('screenExam').classList.remove('hidden');
+      renderQuestion(); startTimer();
+    }
+
+    $('btnStart').addEventListener('click', () => {
+      const n = $('participantName').value.trim();
+      if (!n) { $('nameError').classList.remove('hidden'); return; }
+      $('nameError').classList.add('hidden');
+      state = { name: n, currentIndex: 0, answers: Array(25).fill(null), doubts: Array(25).fill(false), timeLeft: TOTAL_DURATION_SECONDS, timerInterval: null };
+      saveState(); enterExam();
+    });
+    $('btnPrev').addEventListener('click', () => { if (state.currentIndex > 0) { state.currentIndex--; saveState(); renderQuestion(); } });
+    $('btnNext').addEventListener('click', () => { if (state.currentIndex < 24) { state.currentIndex++; saveState(); renderQuestion(); } });
+    $('btnDoubt').addEventListener('click', () => { state.doubts[state.currentIndex] = !state.doubts[state.currentIndex]; saveState(); renderQuestion(); });
+    const askFinish = () => showModal('Selesaikan Ujian', 'Yakin ingin mengumpulkan jawaban sekarang?', [
+      { label: 'Batal', className: 'px-4 py-2 rounded-lg border text-sm' },
+      { label: 'Ya, Selesai', className: 'px-4 py-2 rounded-lg bg-[#0F2B5B] text-white text-sm font-bold', onClick: () => finishExam(false) }
+    ]);
+    $('btnFinish').addEventListener('click', askFinish); $('btnFinishSidebar').addEventListener('click', askFinish);
+    $('btnRestart').addEventListener('click', () => { clearSavedState(); $('screenResult').classList.add('hidden'); $('screenHome').classList.remove('hidden'); });
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const s = JSON.parse(raw);
+        if (s && s.name && Array.isArray(s.answers) && s.timeLeft > 0) {
+          state = { ...state, ...s, timerInterval: null };
+          showModal('Lanjutkan Simulasi?', `Progres atas nama ${s.name} tersimpan. Lanjutkan?`, [
+            { label: 'Mulai Baru', className: 'px-4 py-2 rounded-lg border text-sm', onClick: clearSavedState },
+            { label: 'Lanjutkan', className: 'px-4 py-2 rounded-lg bg-[#0F2B5B] text-white text-sm font-bold', onClick: enterExam }
+          ]);
+        }
       }
-      nameError.classList.add('hidden');
-      state.name = nameVal;
-      state.currentIndex = 0;
-      state.answers = new Array(QUESTIONS.length).fill(null);
-      state.doubts = new Array(QUESTIONS.length).fill(false);
-      state.timeLeft = TOTAL_DURATION_SECONDS;
-
-      displayParticipantName.textContent = state.name;
-      screenHome.classList.add('hidden');
-      screenExam.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      renderQuestion();
-      startTimer();
-    });
-
-    inputName.addEventListener('input', () => {
-      if (inputName.value.trim()) nameError.classList.add('hidden');
-    });
-
-    btnPrev.addEventListener('click', () => {
-      if (state.currentIndex > 0) {
-        state.currentIndex--;
-        renderQuestion();
-      }
-    });
-
-    btnNext.addEventListener('click', () => {
-      if (state.currentIndex < QUESTIONS.length - 1) {
-        state.currentIndex++;
-        renderQuestion();
-      }
-    });
-
-    btnDoubt.addEventListener('click', () => {
-      state.doubts[state.currentIndex] = !state.doubts[state.currentIndex];
-      renderQuestion();
-    });
-
-    document.getElementById('btnFinish').addEventListener('click', confirmFinish);
-    document.getElementById('btnFinishSidebar').addEventListener('click', confirmFinish);
-
-    document.getElementById('btnRestart').addEventListener('click', () => {
-      screenResult.classList.add('hidden');
-      screenHome.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    } catch (_) {}
   </script>
 </body>
 </html>
